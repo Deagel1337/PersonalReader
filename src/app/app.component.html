@@ -1,7 +1,2 @@
-<h1>Personal Reader</h1>
-<div class="card-container">
-    <div class="card" *ngFor="let textBlock of textBlocks">
-        <app-text-preview-card [textSource]="textBlock"></app-text-preview-card>
-    </div>
-</div>
-<router-outlet />
+<app-reader-toolbar></app-reader-toolbar>
+<router-outlet/>

@@ -1,3 +1,9 @@
 import { Routes } from '@angular/router';
+import { TextBookmarkComponent } from './text-bookmark/text-bookmark.component';
+import { TextViewComponent } from './text-view/text-view.component';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+    {path:'',component: TextViewComponent},
+    {path:'home',component: TextViewComponent},
+    {path:'bookmark',component: TextBookmarkComponent},
+];
