@@ -1,0 +1,10 @@
+.text-preview-card {
+    width: auto;
+    background-color: white;
+    text-align: center;
+}
+
+.text-preivew-card-header {
+    text-align: center;
+    display: inline-block;
+}

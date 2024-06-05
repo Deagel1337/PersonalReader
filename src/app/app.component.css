@@ -1,0 +1,8 @@
+.card-container {
+    display: flex;
+    flex-direction: row;
+}
+
+.card {
+    margin-left: 10px;
+}
