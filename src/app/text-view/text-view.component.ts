@@ -17,11 +17,25 @@ import { TextblockService } from '../textblock.service';
 export class TextViewComponent {
   textBlocks: TextBlock[] = [];
   textBlockService: TextblockService;
+  chapters: TextBlock[] = [];
+
   constructor(textBlockService: TextblockService){
     this.textBlockService = textBlockService;
   }
 
   ngOnInit(): void {
-    this.textBlocks = this.textBlockService.getTextBlocks();
+   this.textBlockService
+   .getChapters()
+   .subscribe({
+    next: (data: any) => {
+      this.chapters = data;
+    },
+    error: (err) => {
+      console.error(err);
+    },
+    complete: () => {
+      console.log("Fetching complete")
+    }
+   });
   }
 }

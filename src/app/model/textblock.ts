@@ -1,12 +1,11 @@
 export class TextBlock {
-
-    textBlockId: number;
     author: string;
-    text: string;
+    title: string;
+    chapterTitle: string;
 
-    constructor(textBlockId: number, author: string, text: string){
-        this.textBlockId=textBlockId;
+    constructor(author: string, title: string, chapterTitle: string){
         this.author=author;
-        this.text=text;
+        this.title=title;
+        this.chapterTitle=chapterTitle;
     }
 }

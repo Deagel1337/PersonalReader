@@ -28,15 +28,16 @@ export interface DialogData {
 })
 
 export class TextPreviewCardComponent {
-  @Input() textSource : TextBlock = new TextBlock(0,"NULL","NULL");
+  @Input() textSource : TextBlock = new TextBlock("NULL","NULL","NULL");
   author: string = "";
-  description: string = "Empty Description";
+  title: string = "Empty Title";
+  chapterTitle: string ="No Chapter Title"
 
   constructor(public dialog: MatDialog) {}
 
   openDialog(): void {
     const dialogRef = this.dialog.open(TextDialogComponent, {
-      data: {author: this.author, description: this.description},
+      data: {author: this.author, description: this.title},
     });
 
     dialogRef.afterClosed().subscribe(result => {

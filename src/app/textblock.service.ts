@@ -1,21 +1,26 @@
 import { Injectable } from '@angular/core';
 import { TextBlock } from './model/textblock';
+import { HttpClient } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class TextblockService {
+  ROOT_URL="http://127.0.0.1:3000";
+  constructor(private httpClient:HttpClient) { 
+  }
 
-  constructor() { }
-
+  public getChapters() {
+    return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/scribblehub`);
+  }
   public getTextBlocks() {
     let textBlocks: TextBlock[];
     
     textBlocks = [
-      new TextBlock(1,"Test","Somebody once told me!"),
-      new TextBlock(2,"Test2","Baby don't hurt me no more"),
-      new TextBlock(3,"Tes3","Bravo 6 going dark"),
+      new TextBlock("Author1","Test","Somebody once told me!"),
+      new TextBlock("Author2","Test2","Baby don't hurt me no more"),
+      new TextBlock("Author3","Tes3","Bravo 6 going dark"),
     ]
 
     return textBlocks;

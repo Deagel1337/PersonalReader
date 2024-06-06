@@ -1,10 +1,14 @@
 .text-preview-card {
     width: auto;
-    background-color: white;
+    background-color:lightgray;
     text-align: center;
 }
 
 .text-preivew-card-header {
     text-align: center;
     display: inline-block;
+}
+
+.card-action {
+    align-self: center;
 }

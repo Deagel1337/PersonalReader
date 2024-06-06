@@ -1,10 +1,10 @@
 <mat-card class="text-preview-card">
-    <mat-card-title class="text-preivew-card-header">{{textSource.author}}</mat-card-title>
-    <mat-card-content>{{textSource.text | previewText: 20}}</mat-card-content>
+    <mat-card-title class="text-preivew-card-header">{{textSource.title}}</mat-card-title>
+    <mat-card-content>{{textSource.chapterTitle | previewText: 40}}</mat-card-content>
     <mat-card-actions class="card-action">
         <button mat-button>MARK</button>
         <button mat-button (click)="openDialog()">DESCRIPTION</button>
         <button mat-button>SELECT</button>
     </mat-card-actions>
-    <mat-card-footer>{{textSource.textBlockId}}</mat-card-footer>
+    <mat-card-footer>{{textSource.author}}</mat-card-footer>
 </mat-card>
