@@ -24,7 +24,8 @@ export class TextDialogComponent {
   constructor(
     public dialogRef: MatDialogRef<TextDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: DialogData,
-  ) {}
+  ) {
+  }
 
   onNoClick(): void {
     this.dialogRef.close();

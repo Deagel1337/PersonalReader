@@ -32,6 +32,7 @@ export class TextViewComponent {
     },
     error: (err) => {
       console.error(err);
+      this.chapters = this.textBlockService.getTextBlocks();
     },
     complete: () => {
       console.log("Fetching complete")
