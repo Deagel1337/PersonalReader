@@ -12,3 +12,9 @@
 .card-action {
     align-self: center;
 }
+
+img {
+    height:71px;
+    width:50px;
+    align-self: center;
+}

@@ -29,6 +29,7 @@ export class TextViewComponent {
    .subscribe({
     next: (data: any) => {
       this.chapters = data;
+      console.log(this.chapters)
     },
     error: (err) => {
       console.error(err);

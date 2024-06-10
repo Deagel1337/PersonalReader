@@ -18,9 +18,9 @@ export class TextblockService {
     let textBlocks: TextBlock[];
     
     textBlocks = [
-      new TextBlock("Author1","Test","Somebody once told me!","Smash was the only true Shrek!"),
-      new TextBlock("Author2","Test2","Baby don't hurt me no more","Get Rick Rolled MF"),
-      new TextBlock("Author3","Tes3","Bravo 6 going dark","Nobody expects the spanisch bravo 6 team"),
+      new TextBlock("Author1","Test","Somebody once told me!","","Smash was the only true Shrek!"),
+      new TextBlock("Author2","Test2","Baby don't hurt me no more","","Get Rick Rolled MF"),
+      new TextBlock("Author3","Tes3","Bravo 6 going dark","","Nobody expects the spanisch bravo 6 team"),
     ]
 
     return textBlocks;
