@@ -24,19 +24,24 @@ export class TextViewComponent {
   }
 
   ngOnInit(): void {
-   this.textBlockService
-   .getChapters()
-   .subscribe({
-    next: (data: any) => {
-      this.chapters = data;
-    },
-    error: (err) => {
-      console.error(err);
-      this.chapters = this.textBlockService.getTextBlocks();
-    },
-    complete: () => {
-      console.log("Fetching complete")
+    if(!sessionStorage.getItem('currentChapters')){
+      this.textBlockService
+      .getChapters()
+      .subscribe({
+       next: (data: any) => {
+         this.chapters = data;
+         sessionStorage.setItem('currentChapters',this.chapters.toString());
+       },
+       error: (err) => {
+         console.error(err);
+         this.chapters = this.textBlockService.getTextBlocks();
+       },
+       complete: () => {
+         console.log("Fetching complete")
+       }
+      });
+    } else {
+      this.chapters = JSON.parse(sessionStorage.getItem('currentChapters'));
     }
-   });
-  }
+  } 
 }

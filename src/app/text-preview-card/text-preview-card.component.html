@@ -5,7 +5,9 @@
     <mat-card-actions class="card-action">
         <button mat-button>MARK</button>
         <button mat-button (click)="openDialog()">DESCRIPTION</button>
-        <button mat-button>SELECT</button>
+        <button mat-button>
+            <a routerLink="/reader">READ</a>
+        </button>
     </mat-card-actions>
     <mat-card-footer>{{textSource.author}}</mat-card-footer>
 </mat-card>
