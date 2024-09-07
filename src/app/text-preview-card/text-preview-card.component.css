@@ -51,3 +51,6 @@ img {
     border-width: 1px;
     height:40px;
 }
+.custom-button:focus {
+    background-color: grey;
+}

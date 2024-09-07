@@ -10,6 +10,7 @@ import {
 } from '@angular/material/dialog';
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
 import { NgIf } from '@angular/common';
+import { TextblockService } from '../textblock.service';
 
 export interface DialogData {
   author: string;
@@ -48,7 +49,7 @@ export class TextPreviewCardComponent {
     this.description = this.textSource.description;
     this.imageURL = "../assets/example.jpg";
   }
-  constructor(public dialog: MatDialog) {
+  constructor(public dialog: MatDialog, private textBlockService: TextblockService) {
     
   }
 
@@ -60,5 +61,20 @@ export class TextPreviewCardComponent {
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed');
     });
+  }
+
+  bookmarkChapter(): void {
+    try {
+      this.textBlockService.saveData({
+        author: this.author,
+        title: this.title,
+        chapterTitle: this.chapterTitle,
+        image: this.imageURL
+      });
+      console.log("Bookmarked")
+    }
+    catch {
+      console.error("Couldnt Bookmark");
+    }
   }
 }

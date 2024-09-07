@@ -10,10 +10,8 @@
         <p>{{author}}</p>
     </div>
     <div class="card-action">
-        <button class="custom-button">Bookmark</button>
+        <button class="custom-button" (click)="bookmarkChapter()">Bookmark</button>
         <button class="custom-button" (click)="openDialog()">Description</button>
-        <button class="custom-button" routerLink="/reader">
-            Read
-        </button>
+        <button class="custom-button" routerLink="/reader">Read</button>
     </div>
 </div>

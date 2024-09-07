@@ -10,7 +10,13 @@ export class TextblockService {
   ROOT_URL="http://127.0.0.1:3000";
   constructor(private httpClient:HttpClient) { 
   }
+  public saveData(data:any){
+    this.httpClient.post(`${this.ROOT_URL}/save-test-bookmark`,data);
 
+  }
+  public getTestChapters() {
+    return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/get-test-data`);
+  }
   public getChapters() {
     return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/scribblehub`);
   }

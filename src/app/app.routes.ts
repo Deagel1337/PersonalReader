@@ -6,5 +6,5 @@ export const routes: Routes = [
     {path:'',component: TextViewComponent},
     {path:'home',component: TextViewComponent},
     {path:'bookmark',component: TextBookmarkComponent},
-    {path:'reader',component: TextReaderComponent}
+    {path:'reader',component: TextReaderComponent},
 ];
