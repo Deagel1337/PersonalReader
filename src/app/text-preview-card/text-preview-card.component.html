@@ -1,13 +1,19 @@
-<mat-card class="text-preview-card">
-    <mat-card-title class="text-preivew-card-header">{{textSource.title}}</mat-card-title>
-    <mat-card-content>{{textSource.chapterTitle | previewText: 40}}</mat-card-content>
-    <img mat-card-image [src]="textSource.image" alt="Here should be a picture!">
-    <mat-card-actions class="card-action">
-        <button mat-button>MARK</button>
-        <button mat-button (click)="openDialog()">DESCRIPTION</button>
-        <button mat-button>
-            <a routerLink="/reader">READ</a>
+<div class="text-preview-card">
+    <div>
+        <!-- <img *ngIf="imageCondition" mat-card-image [src]="textSource.image" alt="Hier sollte ein Bild sein!"/> -->
+        <img src="example.jpg" alt="Hier sollte ein Bild sein!" />
+
+    </div>
+    <div class="textStuff">
+        <h5 class="text-preivew-card-header">{{title}}</h5>
+        <p>{{chapterTitle | previewText: 40}}</p>
+        <p>{{author}}</p>
+    </div>
+    <div class="card-action">
+        <button class="custom-button">Bookmark</button>
+        <button class="custom-button" (click)="openDialog()">Description</button>
+        <button class="custom-button" routerLink="/reader">
+            Read
         </button>
-    </mat-card-actions>
-    <mat-card-footer>{{textSource.author}}</mat-card-footer>
-</mat-card>
+    </div>
+</div>

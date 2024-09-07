@@ -3,6 +3,7 @@ import { Component } from '@angular/core';
 import { TextPreviewCardComponent } from '../text-preview-card/text-preview-card.component';
 import { TextBlock } from '../model/textblock';
 import { TextblockService } from '../textblock.service';
+import { MatListModule } from '@angular/material/list';
 
 @Component({
   selector: 'app-text-view',
@@ -10,6 +11,7 @@ import { TextblockService } from '../textblock.service';
   imports: [
     CommonModule,
     TextPreviewCardComponent,
+    MatListModule
   ],
   templateUrl: './text-view.component.html',
   styleUrl: './text-view.component.css'
@@ -24,24 +26,19 @@ export class TextViewComponent {
   }
 
   ngOnInit(): void {
-    if(!sessionStorage.getItem('currentChapters')){
       this.textBlockService
       .getChapters()
       .subscribe({
        next: (data: any) => {
          this.chapters = data;
-         sessionStorage.setItem('currentChapters',this.chapters.toString());
        },
        error: (err) => {
-         console.error(err);
+         console.error("Couldnt fetch, sorry!");
          this.chapters = this.textBlockService.getTextBlocks();
        },
        complete: () => {
          console.log("Fetching complete")
        }
       });
-    } else {
-      this.chapters = JSON.parse(sessionStorage.getItem('currentChapters'));
-    }
   } 
 }

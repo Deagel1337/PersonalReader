@@ -9,6 +9,7 @@ import {
   MatDialogActions
 } from '@angular/material/dialog';
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
+import { NgIf } from '@angular/common';
 
 export interface DialogData {
   author: string;
@@ -23,7 +24,8 @@ export interface DialogData {
     MatButtonModule,
     PreviewTextPipe,
     MatDialogActions,
-    RouterLink
+    RouterLink,
+    NgIf
   ],
   templateUrl: './text-preview-card.component.html',
   styleUrl: './text-preview-card.component.css'
@@ -35,19 +37,28 @@ export class TextPreviewCardComponent {
   title: string = "Empty Title";
   chapterTitle: string = "No Chapter Title";
   description: string = "Empty Description";
-  imageURL: string = "";
-  
+  imageURL: string = '';
+
+  ngOnInit(): void {
+    //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
+    //Add 'implements OnInit' to the class.
+    this.author = this.textSource.author;
+    this.title = this.textSource.title;
+    this.chapterTitle = this.textSource.chapterTitle;
+    this.description = this.textSource.description;
+    this.imageURL = "../assets/example.jpg";
+  }
   constructor(public dialog: MatDialog) {
+    
   }
 
   openDialog(): void {
     const dialogRef = this.dialog.open(TextDialogComponent, {
-      data: {author: this.textSource.author, description: this.textSource.description},
+      data: {author: this.author, description: this.description},
     });
 
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed');
-      this.author = result;
     });
   }
 }

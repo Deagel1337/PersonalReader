@@ -1,7 +1,13 @@
 .text-preview-card {
-    width: auto;
-    background-color:lightgray;
-    text-align: center;
+    background-color: lightgray;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    position: relative;
+    padding: 10px;
+    width: 96.5%;
+    margin-left: 10px;
+
 }
 
 .text-preivew-card-header {
@@ -10,11 +16,38 @@
 }
 
 .card-action {
-    align-self: center;
+    position: absolute;
+    right: 10px; /* Abstand vom rechten Rand */
+    top: 50%; /* Zentrieren vertikal */
+    transform: translateY(-50%); /* Richtiges vertikales Zentrieren */
+    display:flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 img {
-    height:71px;
-    width:50px;
+    height: 100px;
+    width: 100px;
     align-self: center;
+    margin-left: 10px;
+}
+
+.textStuff {
+    margin-left: 10px;
+    text-align: left;
+}
+
+.custom-button {
+    background-color: gainsboro;
+    border-radius: 10px;
+    border-width: 1px;
+    height:38px;
+
+}
+
+.custom-button:hover {
+    background-color: white;
+    border-radius: 10px;
+    border-width: 1px;
+    height:40px;
 }
