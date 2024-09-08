@@ -48,8 +48,9 @@ export class TextPreviewCardComponent {
     this.title = this.textSource.title;
     this.chapterTitle = this.textSource.chapterTitle;
     this.description = this.textSource.description;
-    this.imageURL = "example.jpg";
+    this.imageURL = this.textSource.image;
     this.novelURL = this.textSource.novelURL;
+    console.log(this.textSource);
   }
   
   constructor(public dialog: MatDialog, private textBlockService: TextblockService) {
