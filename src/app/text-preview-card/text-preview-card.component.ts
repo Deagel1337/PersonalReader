@@ -33,12 +33,13 @@ export interface DialogData {
 })
 
 export class TextPreviewCardComponent {
-  @Input() textSource : TextBlock = new TextBlock("NULL","NULL","NULL","NULL","NULL","NULL");
-  author: string = "";
+  @Input() textSource : TextBlock = new TextBlock("NULL","NULL","NULL","NULL","NULL","NULL","NULL");
+  author: string = '';
   title: string = "Empty Title";
   chapterTitle: string = "No Chapter Title";
   description: string = "Empty Description";
   imageURL: string = '';
+  novelURL: string = '';
 
   ngOnInit(): void {
     //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
@@ -47,8 +48,10 @@ export class TextPreviewCardComponent {
     this.title = this.textSource.title;
     this.chapterTitle = this.textSource.chapterTitle;
     this.description = this.textSource.description;
-    this.imageURL = "../assets/example.jpg";
+    this.imageURL = "example.jpg";
+    this.novelURL = this.textSource.novelURL;
   }
+  
   constructor(public dialog: MatDialog, private textBlockService: TextblockService) {
     
   }
@@ -72,6 +75,7 @@ export class TextPreviewCardComponent {
         title: this.title,
         chapterTitle: this.chapterTitle,
         image: this.imageURL,
+        novelURL: this.novelURL,
       });
     }
     catch {

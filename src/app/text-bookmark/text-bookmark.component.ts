@@ -2,6 +2,8 @@ import { Component, OnInit } from '@angular/core';
 import { TextblockService } from '../textblock.service';
 import { MatListModule } from '@angular/material/list';
 import { CommonModule } from '@angular/common';
+import { MatDialog } from '@angular/material/dialog';
+import { TextBlock } from '../model/textblock';
 
 @Component({
   selector: 'app-text-bookmark',
@@ -17,8 +19,15 @@ import { CommonModule } from '@angular/common';
 export class TextBookmarkComponent implements OnInit{
   chapters: any[] = [];
   chapterUUIDs: { [key: string]: string } = {};
-  constructor(private textBlockService: TextblockService){}
+  constructor(public dialog: MatDialog,private textBlockService: TextblockService){}
 
+  openOverviewDialog(novel: TextBlock): void{
+    const dialogRef = this.dialog.open(TextBookmarkComponent,{
+      data:{
+        
+      }
+    })
+  }
   createUUID(): `${string}-${string}-${string}-${string}-${string}` {
     return crypto.randomUUID();
   }
