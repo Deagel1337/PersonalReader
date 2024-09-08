@@ -1,27 +1,46 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { TextblockService } from '../textblock.service';
+import { MatListModule } from '@angular/material/list';
+import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-text-bookmark',
   standalone: true,
-  imports: [],
+  imports: [
+    MatListModule,
+    CommonModule
+  ],
   templateUrl: './text-bookmark.component.html',
   styleUrl: './text-bookmark.component.css'
 })
 
 export class TextBookmarkComponent implements OnInit{
-  author: string = "";
-  title: string = "";
-  chapterTitle: string = "";
+  chapters: any[] = [];
+  chapterUUIDs: { [key: string]: string } = {};
+  constructor(private textBlockService: TextblockService){}
 
-  constructor(private route: ActivatedRoute){}
+  createUUID(): `${string}-${string}-${string}-${string}-${string}` {
+    return crypto.randomUUID();
+  }
+
+  deleteEntry(title: string): void {
+    this.textBlockService.deleteChapterEntry(title);
+    document.getElementById(this.chapterUUIDs[title])?.remove();
+  }
 
   ngOnInit(): void {
-    this.route.queryParams.subscribe((params) => {
-      this.author = params['author'];
-      this.title = params['title'];
-      this.chapterTitle = params['chapterTitle'];
-    })
+    this.textBlockService.getTestChapters().subscribe({
+      next: (data:any) =>{
+        this.chapters = data;
+      },
+      error: (err) => {
+        console.error(err)
+      },
+    });
+
+    this.chapters.forEach((chapter) => {
+      this.chapterUUIDs[chapter.title]=this.createUUID();
+    });
   }
 
 }

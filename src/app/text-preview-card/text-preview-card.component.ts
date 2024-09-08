@@ -52,6 +52,8 @@ export class TextPreviewCardComponent {
   constructor(public dialog: MatDialog, private textBlockService: TextblockService) {
     
   }
+  
+  
 
   openDialog(): void {
     const dialogRef = this.dialog.open(TextDialogComponent, {
@@ -69,9 +71,8 @@ export class TextPreviewCardComponent {
         author: this.author,
         title: this.title,
         chapterTitle: this.chapterTitle,
-        image: this.imageURL
+        image: this.imageURL,
       });
-      console.log("Bookmarked")
     }
     catch {
       console.error("Couldnt Bookmark");

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { TextBlock } from './model/textblock';
-import { HttpClient } from '@angular/common/http';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 @Injectable({
   providedIn: 'root'
@@ -10,10 +10,27 @@ export class TextblockService {
   ROOT_URL="http://127.0.0.1:3000";
   constructor(private httpClient:HttpClient) { 
   }
-  public saveData(data:any){
-    this.httpClient.post(`${this.ROOT_URL}/save-test-bookmark`,data);
 
+  public saveData(data: any) {
+      this.httpClient.post(`${this.ROOT_URL}/save-test-bookmark`, data)
+          .subscribe(response => {
+              console.log('Data saved successfully', response);
+          }, error => {
+              console.error('Error saving data', error);
+          });
   }
+
+  public deleteChapterEntry(title: string) {
+    const jsonBody = {title:title};
+    const httpOptions = {
+      body: jsonBody,
+  };
+
+  this.httpClient
+  .request("DELETE",`${this.ROOT_URL}/delete-test-entry`,httpOptions)
+  .subscribe(response=>{console.log(response)},error=>{console.error(error)});
+  }
+
   public getTestChapters() {
     return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/get-test-data`);
   }
