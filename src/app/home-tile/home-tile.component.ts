@@ -12,7 +12,6 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
   ],
   templateUrl: './home-tile.component.html',
   styleUrl: './home-tile.component.css',
-
 })
 export class HomeTileComponent {
   @Input("title") title: string = "Not Set";

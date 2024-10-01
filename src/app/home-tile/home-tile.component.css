@@ -2,3 +2,17 @@
   text-decoration: none;
   color: black;
 }
+
+.child-tile-container {
+  border: 1px solid black;
+  border-radius: 5px;
+  background-color: azure;
+  display: flex;
+  flex-flow:column;
+  justify-content: center; /* Horizontally centers */
+  align-items: center;
+}
+
+.child-tile-container:hover {
+  background-color: antiquewhite;
+}
