@@ -6,6 +6,7 @@ import { HomeViewComponent } from './home-view/home-view.component';
 import { ChapterScrapperViewComponent } from './chapter-scrapper-view/chapter-scrapper-view.component';
 import { NovelCollectionViewComponent } from './novel-collection-view/novel-collection-view.component';
 export const routes: Routes = [
+    {path:'',component: HomeViewComponent},
     {path:'hot-chapters',component: TextViewComponent},
     {path:'home',component: HomeViewComponent},
     {path:'bookmark',component: TextBookmarkComponent},
