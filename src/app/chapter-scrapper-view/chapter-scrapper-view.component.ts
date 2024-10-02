@@ -3,11 +3,15 @@ import { FormsModule } from '@angular/forms';
 import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
 import { ChapterContent } from '../model/chapterContent';
 import { TextReaderComponent } from '../text-reader/text-reader.component';
-
+import { CookieService } from 'ngx-cookie-service';
+import { RouterLink } from '@angular/router';
 @Component({
   selector: 'app-chapter-scrapper-view',
   standalone: true,
-  imports: [FormsModule, TextReaderComponent],
+  imports: [
+    FormsModule, 
+    TextReaderComponent,
+    RouterLink],
   templateUrl: './chapter-scrapper-view.component.html',
   styleUrl: './chapter-scrapper-view.component.css'
 })
@@ -16,7 +20,8 @@ export class ChapterScrapperViewComponent {
   href: string = "";
   scribbleHubScrapperService: ScribblehubScrapperService;
   chapterContent:ChapterContent = new ChapterContent(["Test"]);
-  constructor(scribbleHubScrapperService: ScribblehubScrapperService) {
+
+  constructor(scribbleHubScrapperService: ScribblehubScrapperService, private cookieService: CookieService) {
     this.scribbleHubScrapperService = scribbleHubScrapperService;
   }
   
@@ -26,5 +31,6 @@ export class ChapterScrapperViewComponent {
     .map((chapterContent: ChapterContent)=>{
        this.chapterContent.chapterContent = chapterContent.chapterContent;
     });
+    localStorage.setItem("paragraphs",JSON.stringify(this.chapterContent.chapterContent));
   }
 }

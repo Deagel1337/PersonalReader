@@ -5,7 +5,8 @@
 <h3>ChapterContent</h3>
 @if(chapterContent.chapterContent.length > 1){
   <div>
-    <app-text-reader [textContent]="chapterContent.chapterContent"></app-text-reader>
+    <a routerLink="/reader">Click me to Read!</a>
+    <!-- <app-text-reader [textContent]="chapterContent.chapterContent"></app-text-reader> -->
   </div>
 } @else {
   <p>Scrape a chapter today</p>

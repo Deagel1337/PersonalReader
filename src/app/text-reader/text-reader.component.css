@@ -1,3 +1,7 @@
-.text-reader-container {
-    background-color: white;
+.text-reader-container > p {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.text-reader-container + p {
+    font-size: larger;
 }

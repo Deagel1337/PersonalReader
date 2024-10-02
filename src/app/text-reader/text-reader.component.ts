@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component } from '@angular/core';
 
 @Component({
   selector: 'app-text-reader',
@@ -7,19 +7,21 @@ import { Component, Input } from '@angular/core';
   templateUrl: './text-reader.component.html',
   styleUrl: './text-reader.component.css'
 })
+
 export class TextReaderComponent {
-  @Input("textContent") textContent: string[] = [];
+  textContent: string[] | null = [];
   paragraphs: string[] = [];
   
   constructor() {
   }
 
   ngOnInit(): void {
+    this.textContent = JSON.parse(localStorage.getItem("paragraphs")??"");
     this.renderParagraphs();
   }
   
   *generateParagraphs(): Generator<string> {
-    for (const element of this.textContent) {
+    for (const element of this.textContent??[]) {
       yield element;
     }
   }
