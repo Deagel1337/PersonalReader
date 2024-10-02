@@ -1,11 +1,12 @@
 h1 {
   text-align:center;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 .grid {
+  margin-right: 10px;
   display:grid;
   text-wrap:pretty;
-  margin-right: 10px;
   margin-left: 10px;
   grid-template-columns: 1fr 1fr 1fr 1fr;
   grid-template-rows: 80% 80% 1fr 1fr;
