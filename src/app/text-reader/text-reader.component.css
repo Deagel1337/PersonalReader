@@ -1,7 +1,15 @@
 .text-reader-container > p {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+    font-size: 30px;
 }
 
-.text-reader-container + p {
-    font-size: larger;
+.text-reader-paragraph {
+    color:beige;
+    padding-bottom: 10px;
+    text-wrap:pretty;
+    line-height: normal;
+}
+
+.text-reader-paragraph:first-child {
+    font-size: xx-large;
 }

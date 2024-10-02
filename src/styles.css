@@ -4,7 +4,8 @@ html, body { height: 100%;}
 body { 
     margin: 0; 
     font-family: Roboto, "Helvetica Neue", sans-serif;
-    background-image: linear-gradient(rgba(0, 0, 0, 0.687), rgba(255, 255, 0, 0.5));
+    background-color: #424242;
+    background-repeat: round;
 }
 .blured-image {
     position: relative; /* Make sure it's not covering other elements */

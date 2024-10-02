@@ -1,6 +1,7 @@
+<div class="blur-image"></div>
 <div class="text-reader-container">
     @for(paragraph of paragraphs; track paragraph){
-        <p>{{paragraph}}</p>
+        <p class="text-reader-paragraph">{{paragraph}}</p>
     } @empty {
         <p>No Chapter was Fetched!</p>
     }
