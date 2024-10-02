@@ -1,14 +1,18 @@
 .tile-link {
   text-decoration: none;
-  color: black;
+  color: white;
+}
+
+.tile-link:hover {
+  font-size: larger;
 }
 
 .child-tile-container {
   border: 1px solid black;
   border-radius: 5px;
-  background-color: azure;
   display: flex;
   flex-flow:column;
+  background-image: url('../assets/GeneratedHomeTileImageHotNewChapters.jpg');
   justify-content: center; /* Horizontally centers */
   align-items: center;
 }

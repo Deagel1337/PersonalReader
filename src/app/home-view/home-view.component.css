@@ -1,29 +1,19 @@
 h1 {
   text-align:center;
-  margin-left: 10px;
 }
 
-.tile-container {
-  margin-left: 10px;
-  margin-right: 10px;
-  height: 30%;
-}
-
-.tile-container:hover > .tile-link {
-  font-size: larger;
-  background-color: black;
-}
 .grid {
   display:grid;
   text-wrap:pretty;
   margin-right: 10px;
   margin-left: 10px;
   grid-template-columns: 1fr 1fr 1fr 1fr;
-  grid-template-rows: 200% 100% 1fr 1fr;
+  grid-template-rows: 80% 80% 1fr 1fr;
   text-align:center;
   column-gap: 10px;
   row-gap: 10px;
 }
+
 .grid-item-1 {
   grid-column: 1 / span 4;
   grid-row: 1 / 1;
