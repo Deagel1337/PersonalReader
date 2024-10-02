@@ -19,7 +19,7 @@ export class TextViewComponent {
   textBlocks: TextBlock[] = [];
   textBlockService: TextblockService;
   chapters: TextBlock[] = [];
-  dev: boolean = false;
+  dev: boolean = true;
   constructor(textBlockService: TextblockService){
     this.textBlockService = textBlockService;
   }

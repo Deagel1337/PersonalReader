@@ -1,6 +1,10 @@
-<h1>Input The Link To The Chapter To Read The Chapter Here!</h1>
-<form [action]="">
-  <label for="chapterInput">Chapter Link  </label>
-  <input type="text" id="linkToChapterInput" name="chapterInput"><br>
-  <input type="submit" value="Yoink Chapter">
-</form>
+<h2>Input The Link To The Chapter To Read The Chapter Here!</h2>
+<input id="chapterInput" name="href" [(ngModel)]="href"><br>
+<button mat-buttontext (click)="yoinkChapterContent()">Yoink Chapter</button>
+
+<h3>ChapterContent</h3>
+<div>
+  <p>
+    {{chapterContent.chapterContent}}
+  </p>
+</div>

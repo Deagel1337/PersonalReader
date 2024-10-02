@@ -7,7 +7,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 })
 
 export class TextblockService {
-  ROOT_URL="http://127.0.0.1:3000";
+  ROOT_URL="http://127.0.0.1:3000/api/v1";
   constructor(private httpClient:HttpClient) { 
   }
 
@@ -15,8 +15,6 @@ export class TextblockService {
       this.httpClient.post(`${this.ROOT_URL}/save-test-bookmark`, data)
           .subscribe(response => {
               console.log('Data saved successfully', response);
-          }, error => {
-              console.error('Error saving data', error);
           });
   }
 
@@ -28,11 +26,11 @@ export class TextblockService {
 
   this.httpClient
   .request("DELETE",`${this.ROOT_URL}/delete-test-entry`,httpOptions)
-  .subscribe(response=>{console.log(response)},error=>{console.error(error)});
+  .subscribe(response=>{console.log(response)});
   }
 
   public getTestChapters() {
-    return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/get-test-data`);
+    return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/test-data`);
   }
   public getChapters() {
     return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/scribblehub`);
