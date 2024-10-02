@@ -2,13 +2,16 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
 import { ChapterContent } from '../model/chapterContent';
+import { TextReaderComponent } from '../text-reader/text-reader.component';
+
 @Component({
   selector: 'app-chapter-scrapper-view',
   standalone: true,
-  imports: [FormsModule],
+  imports: [FormsModule, TextReaderComponent],
   templateUrl: './chapter-scrapper-view.component.html',
   styleUrl: './chapter-scrapper-view.component.css'
 })
+
 export class ChapterScrapperViewComponent {
   href: string = "";
   scribbleHubScrapperService: ScribblehubScrapperService;
