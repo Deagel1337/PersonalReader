@@ -1,4 +1,19 @@
 /* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html, body { height: 100%;}
+body { 
+    margin: 0; 
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.687), rgba(255, 255, 0, 0.5));
+}
+.blured-image {
+    position: relative; /* Make sure it's not covering other elements */
+    background-image: url("./app/assets/GeneratedHomeTileImageHotNewChapters.jpg");
+    filter: blur(8px);
+    -webkit-filter: blur(8px);
+    height: 100%; 
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    z-index: -1; /* Ensure it stays behind other elements */
+}
