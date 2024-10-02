@@ -3,8 +3,8 @@ import { FormsModule } from '@angular/forms';
 import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
 import { ChapterContent } from '../model/chapterContent';
 import { TextReaderComponent } from '../text-reader/text-reader.component';
-import { CookieService } from 'ngx-cookie-service';
 import { RouterLink } from '@angular/router';
+
 @Component({
   selector: 'app-chapter-scrapper-view',
   standalone: true,
@@ -21,16 +21,20 @@ export class ChapterScrapperViewComponent {
   scribbleHubScrapperService: ScribblehubScrapperService;
   chapterContent:ChapterContent = new ChapterContent(["Test"]);
 
-  constructor(scribbleHubScrapperService: ScribblehubScrapperService, private cookieService: CookieService) {
+  constructor(scribbleHubScrapperService: ScribblehubScrapperService) {
     this.scribbleHubScrapperService = scribbleHubScrapperService;
   }
   
   async yoinkChapterContent(): Promise<void> {
-    (await this.scribbleHubScrapperService
-      .yoinkChapterContent(this.href))
-    .map((chapterContent: ChapterContent)=>{
-       this.chapterContent.chapterContent = chapterContent.chapterContent;
-    });
-    localStorage.setItem("paragraphs",JSON.stringify(this.chapterContent.chapterContent));
+    if(JSON.parse(localStorage.getItem("paragraphs")??"") !== "") {
+      (await this.scribbleHubScrapperService
+        .yoinkChapterContent(this.href))
+      .map((chapterContent: ChapterContent)=>{
+         this.chapterContent.chapterContent = chapterContent.chapterContent;
+      });
+      localStorage.setItem("paragraphs",JSON.stringify(this.chapterContent.chapterContent));
+    } else {
+      this.chapterContent = new ChapterContent(JSON.parse(localStorage.getItem("paragraphs")??""));
+    }
   }
 }
