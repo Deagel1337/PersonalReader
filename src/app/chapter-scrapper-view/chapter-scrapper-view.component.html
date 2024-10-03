@@ -1,13 +1,14 @@
-<h2>Input The Link To The Chapter To Read The Chapter Here!</h2>
-<input id="chapterInput" name="href" [(ngModel)]="href"><br>
-<button mat-buttontext (click)="yoinkChapterContent()">Yoink Chapter</button>
-
-<h3>ChapterContent</h3>
-@if(chapterContent.chapterContent.length > 1){
-  <div>
-    <a routerLink="/reader">Click me to Read!</a>
-    <!-- <app-text-reader [textContent]="chapterContent.chapterContent"></app-text-reader> -->
+<div class="chapter-scrapper-view-component">
+  <h2 class="chapter-scrapper-view-header">Input The Link To The Chapter To Get The Chapter Here!</h2>
+  <div class="chapter-scrapper-view-container">
+    <input id="chapterInput" name="href" [(ngModel)]="href" placeholder="Enter ScribbleHub URL"/>
+    <button (click)="yoinkChapterContent()">Yoink Chapter</button>
   </div>
-} @else {
-  <p>Scrape a chapter today</p>
-}
+
+  @if(chapterContent.chapterContent.length > 1){
+    <h4>Go read here!</h4>
+    <div class="chapter-scrapper-view-form">
+      <a routerLink="/reader">Click me to Read!</a>
+    </div>
+  }
+</div>

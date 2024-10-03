@@ -1,0 +1,59 @@
+.chapter-scrapper-view-header {
+    text-align: center;
+    color: beige;
+}
+
+.chapter-scrapper-view-form {
+    display: flex;
+    align-content: center;
+    justify-content: center;
+}
+
+.chapter-scrapper-view-container {
+    display: flex;
+    flex-direction: column;
+    background-color: grey;
+    opacity: 50%;
+    border: 1px solid black;
+    border-radius: 5px;
+    align-self: center;
+    width: 50%;
+    height:50%;
+}
+
+.chapter-scrapper-view-container > input, button {
+    position:absolute;
+    top:40%;
+}
+
+.chapter-scrapper-view-container > input {
+    width:30%;
+    align-self: center;
+    margin-bottom: 5px;
+    top: 35%;
+    border-radius: 5px;
+    border: 2px solid ;
+    background: transparent;
+    transition: border-color 0.2s;
+    background-color: linear-gradient(#4975ddea,#FFF);
+    font-size: 20px;
+    height: 30px;
+
+  &::placeholder {
+    color: transparent;
+  }
+}
+
+.chapter-scrapper-view-container > button {
+    align-self: center;
+    width: 30.5%;
+    background-color: #FFF;
+    border-radius: 5px;
+    height: 5%;
+}
+
+.chapter-scrapper-view-component {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
