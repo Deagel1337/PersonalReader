@@ -18,7 +18,41 @@
     border-radius: 5px;
     align-self: center;
     width: 50%;
-    height:50%;
+    height: 50%;
+}
+
+.chapter-scrapper-view-form {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    -webkit-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    margin-top: 10px;
+    border-radius: 5px;
+    text-align: center;
+    font-family: Verdana, Geneva, Tahoma, sans-serif;
+}
+
+.chapter-scrapper-view-form > a {
+    display: flex;
+    flex-direction: column;
+    flex-basis: content;
+    text-decoration: none;
+    color: beige;
+    font-size: larger;
+    background-color: inherit;
+}
+
+.chapter-scrapper-view-form > a:hover {
+    color:white;
+    font-size: x-large;
+    box-shadow: 0px 0px 20px 20px #306fe5;
+    border-radius: 5px;
+    width:120%;
+    height: 120%;
+    transform: translate(-10%);
 }
 
 .chapter-scrapper-view-container > input, button {
