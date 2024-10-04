@@ -8,7 +8,7 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 
 export class TextblockService {
   ROOT_URL="http://127.0.0.1:3000/api/v1";
-  constructor(private httpClient:HttpClient) { 
+  constructor(private httpClient:HttpClient) {
   }
 
   public saveData(data: any) {
@@ -33,11 +33,11 @@ export class TextblockService {
     return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/test-data`);
   }
   public getChapters() {
-    return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/scribblehub`);
+    return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/chapters`);
   }
   public getTextBlocks() {
     let textBlocks: TextBlock[];
-    
+
     textBlocks = [
       new TextBlock("Author1","Test","Somebody once told me!","example.jpg","Smash was the only true Shrek!","Paste here the whole shrek text",""),
       new TextBlock("Author2","Test2","Baby don't hurt me no more","./example.jpg","Get Rick Rolled MF","Paste here something",""),
@@ -58,7 +58,7 @@ export class TextblockService {
       new TextBlock("Author3","Tes3","Bravo 6 going dark","./example.jpg","Nobody expects the spanisch bravo 6 team","Rainbowsiege6 sucks",""),
       new TextBlock("Author3","Tes3","Bravo 6 going dark","./example.jpg","Nobody expects the spanisch bravo 6 team","Rainbowsiege6 sucks",""),
       new TextBlock("Author3","Tes3","Bravo 6 going dark","./example.jpg","Nobody expects the spanisch bravo 6 team","Rainbowsiege6 sucks",""),
-    ],""
+    ]
 
     return textBlocks;
   }

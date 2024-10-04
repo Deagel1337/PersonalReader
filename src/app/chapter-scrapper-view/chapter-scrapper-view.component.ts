@@ -9,7 +9,7 @@ import { RouterLink } from '@angular/router';
   selector: 'app-chapter-scrapper-view',
   standalone: true,
   imports: [
-    FormsModule, 
+    FormsModule,
     TextReaderComponent,
     RouterLink],
   templateUrl: './chapter-scrapper-view.component.html',
@@ -24,12 +24,12 @@ export class ChapterScrapperViewComponent {
   constructor(scribbleHubScrapperService: ScribblehubScrapperService) {
     this.scribbleHubScrapperService = scribbleHubScrapperService;
   }
-  
+
   async yoinkChapterContent(): Promise<void> {
     if(JSON.parse(localStorage.getItem("paragraphs")??"") !== "") {
       (await this.scribbleHubScrapperService
         .yoinkChapterContent(this.href))
-      .map((chapterContent: ChapterContent)=>{
+      .forEach((chapterContent: ChapterContent)=>{
          this.chapterContent.chapterContent = chapterContent.chapterContent;
       });
       localStorage.setItem("paragraphs",JSON.stringify(this.chapterContent.chapterContent));
