@@ -46,6 +46,7 @@ img {
 .textStuff {
     margin-left: 10px;
     text-align: left;
+    text-wrap: wrap;
 }
 
 .custom-button {
