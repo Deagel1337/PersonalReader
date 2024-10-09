@@ -1,13 +1,23 @@
 .text-preview-card {
-    background-color: lightgray;
     display: flex;
     flex-direction: row;
     align-items: center;
     position: relative;
     padding: 10px;
-    width: 96.5%;
+    width: 95%;
     margin-left: 10px;
     margin-bottom: 10px;
+    border: 1px solid black;
+    border-radius: 5px;
+    background-image: url('../assets/ButtonBackground.svg');
+    background-size: cover; 
+    color: white;
+    backdrop-filter: opacity(10%);
+}
+
+.text-preview-card:hover {
+    animation: card-glowup 0.4s;
+    transition: box-shadow 0.2s ease, transform 0.2s ease;
 
 }
 
@@ -39,18 +49,47 @@ img {
 }
 
 .custom-button {
-    background-color: gainsboro;
-    border-radius: 10px;
+    border-radius: 5px;
     border-width: 1px;
     height:38px;
+    opacity: 70%;
+    background-color: transparent;
 }
 
 .custom-button:hover {
-    background-color: white;
-    border-radius: 10px;
-    border-width: 1px;
-    height:40px;
+    background-color: transparent;
+    opacity: 110%;
+    animation: wiggle-button 0.4s infinite;
 }
+
 .custom-button:active {
     background-color: grey;
+}
+
+@keyframes wiggle-button {
+    10%,
+    50% {
+        transform: rotate(-5deg);
+    }
+    75% {
+        transform: rotate(5deg);
+    }
+}
+@keyframes card-glowup {
+    0% {
+        box-shadow: 0 0 0 white; /* Start mit keinem Schatten */
+        transform: scale(1.01);
+    }
+    50% {
+        box-shadow: 0 0 25px var(--clr);
+        transform: scale(0.95); /* Skalierung nach innen */
+    }
+    75% {
+        box-shadow: 0 0 25px rgb(221, 216, 216); /* Sanfter Schatten */
+        transform: scale(1.01);
+    }
+    100% {
+        box-shadow: 0 0 0 rgb(221, 216, 216); /* Zurück zu keinem Schatten */
+        transform: scale(1); /* Skalierung nach innen */
+    }
 }

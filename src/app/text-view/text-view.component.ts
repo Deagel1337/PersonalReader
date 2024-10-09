@@ -40,6 +40,7 @@ export class TextViewComponent {
           console.log("Fetching complete")
         }
         });
+        console.log(this.chapters)
       }
       else {
         this.textBlockService

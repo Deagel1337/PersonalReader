@@ -33,7 +33,10 @@ export class TextblockService {
     return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/test-data`);
   }
   public getChapters() {
-    return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/chapters`);
+    const headers = new HttpHeaders()
+  .set('href', 'https://scribblehub.com/');
+
+    return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/chapters`,{ headers });
   }
   public getTextBlocks() {
     let textBlocks: TextBlock[];
