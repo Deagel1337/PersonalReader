@@ -13,25 +13,26 @@ h1 {
     display:grid;
     text-wrap:pretty;
     margin-left: 10px;
-    grid-template-columns: 200px 20px 200px 200px;
-    grid-template-rows: 212.5px 212.5px 212.5px 212.5px;
+    grid-template-columns: repeat(7, 200px);
+    grid-template-rows: repeat(12,212.5px);
     text-align:center;
     column-gap: 10px;
     row-gap: 10px;
+    max-height:100%;
   }
 
   .grid-item-1 {
-    grid-column: 1 / span 4;
+    grid-column: 1 / span 8;
     grid-row: 1 / span 2;
   }
 
   .grid-item-2 {
-    grid-column: 1 / span 2;
+    grid-column: 1 / span 4;
     grid-row: 3 / span 2;
   }
 
   .grid-item-3 {
-    grid-column: 3 / span 2;
+    grid-column: 5 / span 4;
     grid-row: 3 / span 2;
   }
 }
