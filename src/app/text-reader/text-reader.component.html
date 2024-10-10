@@ -3,6 +3,7 @@
     @for(paragraph of paragraphs; track paragraph){
         <p class="text-reader-paragraph">{{paragraph}}</p>
     } @empty {
-        <p>No Chapter was Fetched!</p>
+      <app-custom-loader/>
+        <p>Loading!</p>
     }
 </div>

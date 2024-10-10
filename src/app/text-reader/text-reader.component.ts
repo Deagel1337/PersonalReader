@@ -2,11 +2,12 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ChapterContent } from '../model/chapterContent';
 import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
+import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 
 @Component({
   selector: 'app-text-reader',
   standalone: true,
-  imports: [],
+  imports: [CustomLoaderComponent],
   templateUrl: './text-reader.component.html',
   styleUrls: ['./text-reader.component.css']  // Corrected property name
 })
@@ -17,8 +18,8 @@ export class TextReaderComponent implements OnInit {
   href: string = '';
 
   constructor(
-    private router: Router, 
-    private scribbleHubScrapperService: ScribblehubScrapperService
+    private readonly router: Router,
+    private readonly scribbleHubScrapperService: ScribblehubScrapperService
   ) {
     const navigation = this.router.getCurrentNavigation();
     if (navigation?.extras.state) {
@@ -48,7 +49,7 @@ export class TextReaderComponent implements OnInit {
       }
     }
   }
-  
+
   *generateParagraphs(): Generator<string> {
     for (const element of this.textContent ?? []) {
       yield element;
