@@ -4,13 +4,15 @@ import { TextPreviewCardComponent } from '../text-preview-card/text-preview-card
 import { TextBlock } from '../model/textblock';
 import { TextblockService } from '../textblock.service';
 import { MatListModule } from '@angular/material/list';
+import { CustomLoaderComponent } from '../custom-loader/custom-loader.component';
 @Component({
   selector: 'app-text-view',
   standalone: true,
   imports: [
     CommonModule,
     TextPreviewCardComponent,
-    MatListModule
+    MatListModule,
+    CustomLoaderComponent
   ],
   templateUrl: './text-view.component.html',
   styleUrl: './text-view.component.css'
@@ -20,8 +22,19 @@ export class TextViewComponent {
   textBlockService: TextblockService;
   chapters: TextBlock[] = [];
   dev: boolean = false;
+  showLoader: boolean = true;
+
   constructor(textBlockService: TextblockService){
     this.textBlockService = textBlockService;
+  }
+  
+  hideLoader(): void {
+    // Loader soll versteckt werden
+    const loadingElement = document.getElementById('loading');
+      
+    if (loadingElement) {
+      loadingElement.style.display = 'none';
+    }
   }
 
   ngOnInit(): void {
@@ -30,6 +43,7 @@ export class TextViewComponent {
         .getChapters()
         .subscribe({
         next: (data: any) => {
+          if(data) this.hideLoader();
           this.chapters = data;
         },
         error: (err) => {

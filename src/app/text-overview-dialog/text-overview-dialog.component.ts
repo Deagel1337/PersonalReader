@@ -21,18 +21,22 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
     RouterLink,
     RouterLinkActive,
     RouterOutlet,
-    CommonModule],
+    CommonModule,
+  ],
   templateUrl: './text-overview-dialog.component.html',
   styleUrl: './text-overview-dialog.component.css'
 })
 export class TextOverviewDialogComponent {
+  showLoader: boolean = true;
+
   constructor(
     public dialogRef: MatDialogRef<TextOverviewDialogComponent>, 
-    @Inject(MAT_DIALOG_DATA) public data: any,
+    @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-    console.log(data.chapters)
+    if(data) {
+    }
   }
-  
+
   onNoClick(): void {
     this.dialogRef.close();
   }

@@ -1,4 +1,5 @@
-<div class="overview-container">
+
+<div class="overview-container" *ngIf="showLoader">
     <h2 mat-dialog-title class="text-overview-header">Novel Overview</h2>
     <mat-dialog-content class="overview-content" style="width:800px;">
         <ul>
@@ -8,5 +9,4 @@
             </li>
         </ul>
     </mat-dialog-content>
-
 </div>
