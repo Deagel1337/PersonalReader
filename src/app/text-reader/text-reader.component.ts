@@ -1,27 +1,56 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { ChapterContent } from '../model/chapterContent';
+import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
 
 @Component({
   selector: 'app-text-reader',
   standalone: true,
   imports: [],
   templateUrl: './text-reader.component.html',
-  styleUrl: './text-reader.component.css'
+  styleUrls: ['./text-reader.component.css']  // Corrected property name
 })
 
-export class TextReaderComponent {
+export class TextReaderComponent implements OnInit {
   textContent: string[] | null = [];
   paragraphs: string[] = [];
-  
-  constructor() {
+  href: string = '';
+
+  constructor(
+    private router: Router, 
+    private scribbleHubScrapperService: ScribblehubScrapperService
+  ) {
+    const navigation = this.router.getCurrentNavigation();
+    if (navigation?.extras.state) {
+      this.href = navigation.extras.state['header'];
+    }
   }
 
-  ngOnInit(): void {
-    this.textContent = JSON.parse(localStorage.getItem("paragraphs")??"");
-    this.renderParagraphs();
+  async ngOnInit() {
+    // Check for localStorage availability and retrieve stored paragraphs if available
+    if (typeof localStorage !== 'undefined') {
+      const storedContent = localStorage.getItem('paragraphs');
+      this.textContent = storedContent ? JSON.parse(storedContent) : null;
+    } else {
+      this.textContent = ["Nothing"];
+    }
+
+    // Use textContent if it's valid, otherwise fetch from the service
+    if (this.textContent && this.textContent.length > 0) {
+      this.renderParagraphs();
+    } else {
+      try {
+        const chapterContents = await this.scribbleHubScrapperService.yoinkChapterContent(this.href);
+        this.paragraphs = chapterContents.map((content: ChapterContent) => content.chapterContent).flat();
+      } catch (error) {
+        console.error("Error fetching chapter content:", error);
+        this.paragraphs = ["Failed to load content."];
+      }
+    }
   }
   
   *generateParagraphs(): Generator<string> {
-    for (const element of this.textContent??[]) {
+    for (const element of this.textContent ?? []) {
       yield element;
     }
   }
@@ -29,12 +58,13 @@ export class TextReaderComponent {
   renderParagraphs(): void {
     const generator = this.generateParagraphs();
     let result = generator.next();
-    
-    while(!result.done && result.value !== undefined) {
+
+    while (!result.done) {
       this.paragraphs.push(result.value);
       result = generator.next();
     }
-    if(result.value !== undefined) {
+
+    if (this.paragraphs.length === 0) {
       this.paragraphs.push("Nothing Received");
     }
   }

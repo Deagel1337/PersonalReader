@@ -2,12 +2,9 @@
   <h2 class="chapter-scrapper-view-header">Input The Link To The Chapter To Get The Chapter Here!</h2>
   <div class="chapter-scrapper-view-container">
     <input id="chapterInput" name="href" [(ngModel)]="href" placeholder="Enter ScribbleHub URL"/>
-    <button (click)="yoinkChapterContent()">Yoink Chapter</button>
-    @if(chapterContent.chapterContent.length > 1){
-      <div class="chapter-scrapper-view-form">
-        <h4>Go read here!</h4>
-        <a routerLink="/reader">Click me to Read!</a>
-      </div>
-    }
+    <button name="yoinkChapterButton" class="yoink-button">
+      <a routerLink="/reader" [state]="{ header: href }">Yoink Chapter</a>
+
+    </button>
   </div>
 </div>

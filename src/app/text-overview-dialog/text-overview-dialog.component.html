@@ -4,7 +4,7 @@
         <ul *ngFor="let chapterDetail of data.chapters">
             <li>
                 <h4>{{chapterDetail.chapterText}}</h4>
-                <a  [routerLink]="/reader" [state]="{header:''}">{{chapterDetail.href}}</a>
+                <a routerLink="/reader" [state]="{ header: chapterDetail.href }" (click)="onNoClick()">Read Me!</a>
             </li>
         </ul>
     </mat-dialog-content>

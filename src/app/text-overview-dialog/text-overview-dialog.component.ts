@@ -6,8 +6,9 @@ import { MatDialogActions,
   MatDialogRef, 
   MatDialogTitle, 
   MAT_DIALOG_DATA, } from '@angular/material/dialog';
-import { OverviewChapterDetails } from '../model/novelOverviewData';
 import { CommonModule } from '@angular/common';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
 @Component({
   selector: 'app-text-overview-dialog',
   standalone: true,
@@ -17,6 +18,9 @@ import { CommonModule } from '@angular/common';
     MatDialogActions,
     MatDialogClose,
     MatButtonModule,
+    RouterLink,
+    RouterLinkActive,
+    RouterOutlet,
     CommonModule],
   templateUrl: './text-overview-dialog.component.html',
   styleUrl: './text-overview-dialog.component.css'
@@ -28,6 +32,7 @@ export class TextOverviewDialogComponent {
   ) {
     console.log(data.chapters)
   }
+  
   onNoClick(): void {
     this.dialogRef.close();
   }

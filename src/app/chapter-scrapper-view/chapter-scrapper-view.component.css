@@ -91,3 +91,12 @@
     flex-direction: column;
     height: 100%;
 }
+
+.yoink-button a {
+    text-decoration: none;
+    color:black;
+}
+
+.yoink-button:hover {
+    background-color: aliceblue;
+}
