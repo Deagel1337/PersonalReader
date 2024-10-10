@@ -1,8 +1,8 @@
 <div class="overview-container">
-    <h2 mat-dialog-title>Novel Overview</h2>
-    <mat-dialog-content class="overview-content" >
-        <ul *ngFor="let chapterDetail of data.chapters">
-            <li>
+    <h2 mat-dialog-title class="text-overview-header">Novel Overview</h2>
+    <mat-dialog-content class="overview-content" style="width:800px;">
+        <ul>
+            <li *ngFor="let chapterDetail of data.chapters">
                 <h4>{{chapterDetail.chapterText}}</h4>
                 <a routerLink="/reader" [state]="{ header: chapterDetail.href }" (click)="onNoClick()">Read Me!</a>
             </li>

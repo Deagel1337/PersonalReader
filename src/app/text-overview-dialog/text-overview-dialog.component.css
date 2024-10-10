@@ -1,0 +1,41 @@
+.overview-container li {
+    list-style: none;
+    background-color: white;
+    width: 68%;
+    border-radius: 5px;
+    margin-bottom: 5px;
+    opacity: 30%;
+
+}
+
+.overview-container ul {
+    padding-inline-start: 0%;
+}
+
+.overview-container ul li a {
+    text-decoration: none;
+    color: black;
+    align-self: center;
+    font-size: 30px;
+    text-align: center;
+    
+}
+
+.overview-container ul li a:hover {
+    font-size: 35px;
+    box-shadow: 5px;
+}
+
+.overview-container h2 {
+    opacity: 100%;
+    text-align: center;
+}
+
+.overview-container li h4 {
+    color: black;
+    padding-inline-start: 2em;
+}
+
+.text-overview-header {
+    text-align: center;
+}
