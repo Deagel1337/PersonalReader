@@ -15,6 +15,7 @@
   background-image: url('../assets/GeneratedHomeTileImageHotNewChapters.jpg');
   justify-content: center; /* Horizontally centers */
   align-items: center;
+  height: 100%;
 }
 
 .child-tile-container:hover {
