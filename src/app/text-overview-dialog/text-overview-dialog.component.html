@@ -1,0 +1,12 @@
+<div class="overview-container">
+    <h2 mat-dialog-title>Novel Overview</h2>
+    <mat-dialog-content class="overview-content" >
+        <ul *ngFor="let chapterDetail of data.chapters">
+            <li>
+                <h4>{{chapterDetail.chapterText}}</h4>
+                <a  [routerLink]="/reader" [state]="{header:''}">{{chapterDetail.href}}</a>
+            </li>
+        </ul>
+    </mat-dialog-content>
+
+</div>

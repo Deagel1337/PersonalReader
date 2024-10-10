@@ -11,6 +11,9 @@ import {
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
 import { NgIf } from '@angular/common';
 import { TextblockService } from '../textblock.service';
+import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
+import { NovelOverviewData, OverviewChapterDetails } from '../model/novelOverviewData';
+import { Observable } from 'rxjs';
 
 export interface DialogData {
   author: string;
@@ -50,23 +53,48 @@ export class TextPreviewCardComponent {
     this.description = this.textSource.description;
     this.imageURL = this.textSource.image;
     this.novelURL = this.textSource.novelURL;
-    console.log(this.textSource);
   }
   
   constructor(public dialog: MatDialog, private textBlockService: TextblockService) {
     
   }
   
-  
-
   openDialog(): void {
     const dialogRef = this.dialog.open(TextDialogComponent, {
-      data: {author: this.author, description: this.description},
+      data: {
+        author: this.author, 
+        description: this.description
+      },
     });
 
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed');
     });
+  }
+
+  async openChapterDialog(): Promise<void> {
+      // Daten für die Übersicht aus dem Backend holen
+      let chaptersDetails: Array<OverviewChapterDetails> = new Array<OverviewChapterDetails>();
+      this.textBlockService.getNovelOverviewData(this.novelURL).subscribe(
+        {
+          next: (value) => {
+            value.forEach((chapterDetail)=>{
+              chaptersDetails.push(chapterDetail);
+            });
+
+            // Daten dem Dialog übergeben
+            const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
+              data: {
+                chapters: chaptersDetails
+              }
+            });
+            dialogRef.afterClosed().subscribe(result => {
+              console.log('The dialog was closed');
+            });
+          },
+          error: (err) => console.error(err),
+        }
+    );
   }
 
   bookmarkChapter(): void {

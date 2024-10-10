@@ -1,6 +1,8 @@
 import { Injectable } from '@angular/core';
 import { TextBlock } from './model/textblock';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { NovelOverviewData, OverviewChapterDetails } from './model/novelOverviewData';
+import { Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -11,33 +13,45 @@ export class TextblockService {
   constructor(private httpClient:HttpClient) {
   }
 
+  public getNovelOverviewData(novelOverviewLink: string): Observable<Array<OverviewChapterDetails>> {
+    const headers = new HttpHeaders()
+    .set('href', novelOverviewLink);
+
+    return this.httpClient.get<Array<OverviewChapterDetails>>(`${this.ROOT_URL}/novels/get-novel-chapters`,{headers});
+  }
+
   public saveData(data: any) {
-      this.httpClient.post(`${this.ROOT_URL}/save-test-bookmark`, data)
-          .subscribe(response => {
-              console.log('Data saved successfully', response);
-          });
+    this.httpClient.post(`${this.ROOT_URL}/save-test-bookmark`, data)
+    .subscribe(response => {
+        console.log('Data saved successfully', response);
+    });
   }
 
   public deleteChapterEntry(title: string) {
     const jsonBody = {title:title};
     const httpOptions = {
       body: jsonBody,
-  };
+    };
 
-  this.httpClient
-  .request("DELETE",`${this.ROOT_URL}/delete-test-entry`,httpOptions)
-  .subscribe(response=>{console.log(response)});
+    this.httpClient
+    .request("DELETE",`${this.ROOT_URL}/delete-test-entry`,httpOptions)
+    .subscribe(response=>{console.log(response)});
   }
 
   public getTestChapters() {
     return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/test-data`);
   }
+
   public getChapters() {
     const headers = new HttpHeaders()
-  .set('href', 'https://scribblehub.com/');
+    .set('href', 'https://scribblehub.com/');
 
     return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/chapters`,{ headers });
   }
+
+  // Test Funktion fürs Entwicklen
+  // TO-DO: Muss noch entfernt werden oder anders gelöst werden. 
+  // Ich muss da noch etwas implementieren, dass die Wartezeit angibt
   public getTextBlocks() {
     let textBlocks: TextBlock[];
 

@@ -90,7 +90,7 @@ img {
         transform: scale(1.01);
     }
     100% {
-        box-shadow: 0 0 0 rgb(221, 216, 216); /* Zurück zu keinem Schatten */
+        box-shadow: 0 0 0; /* Zurück zu keinem Schatten */
         transform: scale(1); /* Skalierung nach innen */
     }
 }
