@@ -41,16 +41,13 @@ h1 {
 @media only screen and (min-width: 905px) and (max-width: 1239px) {
   /* Stil für iPads */
   .grid {
-    margin-top: 10px;
-    margin-right: 10px;
+    margin: 10px 10px 10px 10px;
     display:grid;
     text-wrap:pretty;
-    margin-left: 10px;
     grid-template-columns: repeat(4, 1fr);
-    grid-template-rows: repeat(6, 158px);
+    grid-template-rows: repeat(6, 152px);
     text-align:center;
-    column-gap: 10px;
-    row-gap: 10px;
+    gap: 10px 10px;
   }
 
   .grid-item-1 {
