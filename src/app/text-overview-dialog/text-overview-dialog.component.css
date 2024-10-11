@@ -1,41 +1,52 @@
-.overview-container li {
-    list-style: none;
-    background-color: white;
-    width: 68%;
-    border-radius: 5px;
-    margin-bottom: 5px;
-    opacity: 30%;
+.app-text-overview-dialog {
+    width: 100%;
+}
 
+.overview-container > h2{
+    text-align: center;
+}
+
+mat-dialog-content {
+    width: 100%;
+    max-width: 100%;
 }
 
 .overview-container ul {
+    display: table;
     padding-inline-start: 0%;
+}
+
+.overview-container ul li {
+    list-style: none;
+    display: table-row;
+    width: auto;
+    border: 1px solid white;
+    border-radius: 5px;
+    left: 20%;
+    opacity: 0.8;
 }
 
 .overview-container ul li a {
     text-decoration: none;
-    color: black;
-    align-self: center;
-    font-size: 30px;
+    color: white;
+    vertical-align: middle;
+}
+
+.overview-container ul li h4 {
+    display: table-cell;
+    padding-right: 20px; /* Fügt Abstand zwischen Titel und Link hinzu */
+    vertical-align: middle; /* Zentriert den Text vertikal */
+}
+
+#mat-dialog-title {
+    font-size: larger;
     text-align: center;
-    
 }
 
 .overview-container ul li a:hover {
-    font-size: 35px;
-    box-shadow: 5px;
+    opacity: 80%;
 }
 
-.overview-container h2 {
-    opacity: 100%;
-    text-align: center;
-}
-
-.overview-container li h4 {
-    color: black;
-    padding-inline-start: 2em;
-}
-
-.text-overview-header {
-    text-align: center;
+.overview-container ul li a:focus {
+    opacity: 110%;
 }
