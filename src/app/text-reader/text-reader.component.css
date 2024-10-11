@@ -1,15 +1,74 @@
+.text-reader-container {
+    display: grid;
+    grid-template-columns: 0.1fr 1fr 0.1fr;
+    height: 100vh; /* Make the container full viewport height */
+}
+
+.grid-item {
+    grid-column: 2 / span 1;
+}
+
+.left-bar {
+    background-color: rgba(124, 121, 121, 0.455);
+    grid-column: 1;
+    position: relative;
+    height: 100%; /* Full container height */
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    border-left: 1px solid black;
+}
+
+.right-bar {
+    grid-column: 3;
+    background-color: rgba(124, 121, 121, 0.455);
+    border-right: 1px solid black;
+}
+
 .text-reader-container > p {
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 30px;
 }
 
 .text-reader-paragraph {
-    color:beige;
+    color: beige;
     padding-bottom: 10px;
-    text-wrap:pretty;
+    padding-left: 10px;
+    text-wrap: pretty;
     line-height: normal;
 }
 
 .text-reader-paragraph:first-child {
     font-size: xx-large;
 }
+
+.loading-text {
+    position: absolute;
+    top: 45%;
+    left: 45%;
+}
+
+.top-button, .down-button {
+    border-radius: 100%;
+    border: 1px solid white
+}
+
+.top-button:hover, .down-button:hover {
+    opacity: 80%;
+    scale: 1.4;
+}
+
+.top-button {
+    left: 10px;
+    z-index: 1000;
+    position: fixed;
+    top: 45%;
+}
+
+.down-button {
+    bottom: 45%; 
+    left: 10px; 
+    z-index: 1000;
+    position: fixed;
+}
+

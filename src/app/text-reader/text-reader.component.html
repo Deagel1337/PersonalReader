@@ -1,9 +1,16 @@
 <div class="blur-image"></div>
 <div class="text-reader-container">
-    @for(paragraph of paragraphs; track paragraph){
-        <p class="text-reader-paragraph">{{paragraph}}</p>
-    } @empty {
-      <app-custom-loader/>
-        <p>Loading!</p>
-    }
+    <div class="reader-tools-container left-bar">
+        <button class="top-button" (click)="scrollToTop()">↑</button>
+        <button class="down-button" (click)="scrollToBottom()">↓</button>
+    </div>
+    <div  class="text-reader-paragraph-container grid-item">
+        <app-custom-loader *ngIf="!paragraphs || paragraphs.length === 0"></app-custom-loader>
+        
+        <!-- Display paragraphs when available -->
+        <p *ngFor="let paragraph of paragraphs; trackBy: trackByParagraph" class="text-reader-paragraph">
+            {{ paragraph }}
+        </p>
+    </div>
+    <div class="right-bar"></div>
 </div>

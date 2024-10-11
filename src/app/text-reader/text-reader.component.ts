@@ -3,19 +3,22 @@ import { Router } from '@angular/router';
 import { ChapterContent } from '../model/chapterContent';
 import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
 import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
-
+import { CommonModule } from '@angular/common';
 @Component({
   selector: 'app-text-reader',
   standalone: true,
-  imports: [CustomLoaderComponent],
+  imports: [
+    CustomLoaderComponent,
+    CommonModule
+  ],
   templateUrl: './text-reader.component.html',
   styleUrls: ['./text-reader.component.css']  // Corrected property name
 })
-
 export class TextReaderComponent implements OnInit {
   textContent: string[] | null = [];
   paragraphs: string[] = [];
   href: string = '';
+  idCounter: number = Math.random();
 
   constructor(
     private readonly router: Router,
@@ -68,5 +71,20 @@ export class TextReaderComponent implements OnInit {
     if (this.paragraphs.length === 0) {
       this.paragraphs.push("Nothing Received");
     }
+  }
+
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  scrollToBottom(): void {
+    window.scrollTo({
+      top: document.body.scrollHeight, // Scrolls to the bottom of the page
+      behavior: 'smooth' // Enables smooth scrolling
+    });
+  }
+
+  trackByParagraph(index: number, paragraph: string): string {
+    return `${index}-${paragraph}`;
   }
 }
