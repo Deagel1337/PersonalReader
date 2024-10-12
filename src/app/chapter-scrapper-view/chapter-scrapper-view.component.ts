@@ -19,7 +19,7 @@ import { RouterLink } from '@angular/router';
 export class ChapterScrapperViewComponent {
   href: string = "";
   scribbleHubScrapperService: ScribblehubScrapperService;
-  chapterContent:ChapterContent = new ChapterContent(["Test"]);
+  chapterContent:ChapterContent = new ChapterContent(["Test"],"","");
 
   constructor(scribbleHubScrapperService: ScribblehubScrapperService) {
     this.scribbleHubScrapperService = scribbleHubScrapperService;
@@ -27,14 +27,11 @@ export class ChapterScrapperViewComponent {
 
   async yoinkChapterContent(): Promise<void> {
     if(JSON.parse(localStorage.getItem("paragraphs")??"") !== "") {
-      (await this.scribbleHubScrapperService
-        .yoinkChapterContent(this.href))
-      .forEach((chapterContent: ChapterContent)=>{
-         this.chapterContent.chapterContent = chapterContent.chapterContent;
-      });
+      this.chapterContent.chapterContent = await this.scribbleHubScrapperService.yoinkChapterContent(this.href).then((chapter: Array<ChapterContent>)=>chapter[0].chapterContent);
+      
       localStorage.setItem("paragraphs",JSON.stringify(this.chapterContent.chapterContent));
     } else {
-      this.chapterContent = new ChapterContent(JSON.parse(localStorage.getItem("paragraphs")??""));
+      this.chapterContent = new ChapterContent(JSON.parse(localStorage.getItem("paragraphs")??"",),"","");
     }
   }
 }

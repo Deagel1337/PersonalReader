@@ -19,6 +19,8 @@ export class TextReaderComponent implements OnInit {
   paragraphs: string[] = [];
   href: string = '';
   idCounter: number = Math.random();
+  prevChapterLink: string = "";
+  nextChapterLink: string = "";
 
   constructor(
     private readonly router: Router,
@@ -36,7 +38,7 @@ export class TextReaderComponent implements OnInit {
       const storedContent = localStorage.getItem('paragraphs');
       this.textContent = storedContent ? JSON.parse(storedContent) : null;
     } else {
-      this.textContent = ["Nothing"];
+      this.textContent = [""];
     }
 
     // Use textContent if it's valid, otherwise fetch from the service
@@ -44,8 +46,10 @@ export class TextReaderComponent implements OnInit {
       this.renderParagraphs();
     } else {
       try {
-        const chapterContents = await this.scribbleHubScrapperService.yoinkChapterContent(this.href);
-        this.paragraphs = chapterContents.map((content: ChapterContent) => content.chapterContent).flat();
+        const chapterContent = await this.scribbleHubScrapperService.yoinkChapterContent(this.href);
+        this.paragraphs = chapterContent.chapterContent;
+        this.prevChapterLink = chapterContent.prevLink;
+        this.nextChapterLink = chapterContent.nextLink;
       } catch (error) {
         console.error("Error fetching chapter content:", error);
         this.paragraphs = ["Failed to load content."];

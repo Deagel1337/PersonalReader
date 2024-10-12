@@ -3,13 +3,13 @@
   "configurations": [
     {
       "profile": "dev",
-      "name": "ng serve (Firefox)",
-      "type": "firefox",  // Ändern auf Firefox
+      "name": "ng serve (Chrome)",
+      "type": "chrome",  // Ändern auf Firefox
       "request": "launch",
       "preLaunchTask": "npm: start",
       "url": "http://localhost:4200/",
       "webRoot": "${workspaceFolder}",
-      "firefoxExecutable": "/snap/bin/firefox"  // Optional: Firefox-Installation angeben
+      "firefoxExecutable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"  // Optional: Firefox-Installation angeben
     },
     {
       "name": "ng test (Firefox)",
