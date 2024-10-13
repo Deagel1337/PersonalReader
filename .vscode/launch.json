@@ -2,15 +2,14 @@
   "version": "0.2.0",
   "configurations": [
     {
-      "profile": "dev",
       "name": "ng serve (Chrome)",
-      "type": "chrome",  // Ändern auf Firefox
+      "type": "chrome",
       "request": "launch",
       "preLaunchTask": "npm: start",
       "url": "http://localhost:4200/",
-      "webRoot": "${workspaceFolder}",
-      "firefoxExecutable": "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"  // Optional: Firefox-Installation angeben
-    },
+      "webRoot": "${workspaceFolder}"
+  }
+  ,
     {
       "name": "ng test (Firefox)",
       "type": "firefox",  // Ändern auf Firefox

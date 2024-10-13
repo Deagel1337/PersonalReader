@@ -1,83 +1,91 @@
 .text-reader-container {
-    display: grid;
-    grid-template-columns: 0.1fr 1fr 0.1fr;
-    height: 100vh; /* Make the container full viewport height */
+  display: grid;
+  grid-template-columns: 0.1fr 1fr 0.1fr;
+  height: 100vh;
 }
 
 .grid-item {
-    grid-column: 2 / span 1;
+  grid-column: 2 / span 1;
+  overflow-y: auto;
 }
 
 .left-bar {
-    background-color: rgba(124, 121, 121, 0.455);
-    grid-column: 1;
-    position: relative;
-    height: 100%; /* Full container height */
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-    border-left: 1px solid black;
+  background-color: rgba(124, 121, 121, 0.455);
+  grid-column: 1;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-left: 1px solid black;
 }
 
 .right-bar {
-    grid-column: 3;
-    background-color: rgba(124, 121, 121, 0.455);
-    border-right: 1px solid black;
+  grid-column: 3;
+  background-color: rgba(124, 121, 121, 0.455);
+  border-right: 1px solid black;
+  height: 100vh;
 }
 
-.text-reader-container > p {
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-    font-size: 30px;
+.text-reader-paragraph-wrapper {
+  overflow-y: auto;
+  height: 100%;
 }
 
 .text-reader-paragraph {
-    color: beige;
-    padding-bottom: 10px;
-    padding-left: 10px;
-    text-wrap: pretty;
-    line-height: normal;
-}
-
-.text-reader-paragraph:first-child {
-    font-size: xx-large;
+  color: beige;
+  padding-bottom: 10px;
+  padding-left: 10px;
+  line-height: normal;
 }
 
 .loading-text {
-    position: absolute;
-    top: 45%;
-    left: 45%;
+  position: absolute;
+  top: 45%;
+  left: 45%;
+}
+
+.reader-tools-container {
+  display: grid;
+  grid-template-columns: repeat(2, 0.5fr);
+  grid-template-rows: repeat(3, 0.33fr);
+  padding-left: 5px;
+  padding-right: 5px;
 }
 
 .top-button, .down-button, .last-chapter-button, .next-chapter-button {
-    border-radius: 100%;
-    border: 1px solid white;
-    z-index: 1000;
-    position: fixed;
+  border-radius: 100%;
+  border: 1px solid white;
+  width: 30px;
+  height: 30px;
 }
 
 .top-button:hover, .down-button:hover, .last-chapter-button:hover, .next-chapter-button:hover {
-    opacity: 80%;
-    scale: 1.4;
+  opacity: 80%;
+  scale: 1.4;
 }
 
 .top-button {
-    left: 10px;
-
-    top: 45%;
+  grid-column: 1 / span 2;
+  grid-row: 2;
+  align-self: self-start;
+  justify-self: center;
 }
 
 .down-button {
-    bottom: 45%;
-    left: 10px;
-    z-index: 1000;
-    position: fixed;
+  grid-row: 2;
+  grid-column: 1 / span 2;
+  align-self: self-end;
+  justify-self: center;
 }
 
 .next-chapter-button {
-    bottom: 10%;
+  grid-row: 2;
+  grid-column: 2;
+  justify-self: end;
+  align-self: center;
 }
 
 .last-chapter-button {
-    bottom: 5%;
+  grid-row: 2;
+  grid-column: 1;
+  align-self: center;
 }
-

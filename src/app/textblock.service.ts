@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { TextBlock } from './model/textblock';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { NovelOverviewData, OverviewChapterDetails } from './model/novelOverviewData';
+import { OverviewChapterDetails } from './model/novelOverviewData';
 import { Observable } from 'rxjs';
 
 @Injectable({
@@ -50,7 +50,7 @@ export class TextblockService {
   }
 
   // Test Funktion fürs Entwicklen
-  // TO-DO: Muss noch entfernt werden oder anders gelöst werden. 
+  // TO-DO: Muss noch entfernt werden oder anders gelöst werden.
   // Ich muss da noch etwas implementieren, dass die Wartezeit angibt
   public getTextBlocks() {
     let textBlocks: TextBlock[];

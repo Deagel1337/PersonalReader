@@ -1,25 +1,25 @@
-import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { ChapterContent } from '../model/chapterContent';
+import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
 import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
 import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';
 
 @Component({
   selector: 'app-text-reader',
   standalone: true,
   imports: [
     CustomLoaderComponent,
-    CommonModule, 
-    RouterLink, 
-    RouterLinkActive, 
+    CommonModule,
+    RouterLink,
+    RouterLinkActive,
     RouterOutlet
   ],
   templateUrl: './text-reader.component.html',
-  styleUrls: ['./text-reader.component.css']  // Corrected property name
+  styleUrls: ['./text-reader.component.css']
 })
 export class TextReaderComponent implements OnInit {
+  @ViewChild('paragraphContainer', { static: false }) paragraphContainer!: ElementRef;
+
   textContent: string[] | null = [];
   paragraphs: string[] = [];
   href: string = '';
@@ -55,16 +55,17 @@ export class TextReaderComponent implements OnInit {
       } catch (error) {
         console.error("Error fetching chapter content:", error);
         this.paragraphs = ["Failed to load content."];
-        
       }
     }
   }
+
   private async fetchAndSetChapterContent(href: string): Promise<void> {
     const chapterContent = (await this.scribbleHubScrapperService.yoinkChapterContent(this.href))[0];
-        this.paragraphs = chapterContent.chapterContent;
-        this.prevChapterLink = chapterContent.prevLink;
-        this.nextChapterLink = chapterContent.nextLink;
+    this.paragraphs = chapterContent.chapterContent;
+    this.prevChapterLink = chapterContent.prevLink;
+    this.nextChapterLink = chapterContent.nextLink;
   }
+
   *generateParagraphs(): Generator<string> {
     for (const element of this.textContent ?? []) {
       yield element;
@@ -86,14 +87,38 @@ export class TextReaderComponent implements OnInit {
   }
 
   scrollToTop(): void {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    this.smoothScrollTo(this.paragraphContainer.nativeElement, 0, 300); // 300ms für die Animation
   }
 
   scrollToBottom(): void {
-    window.scrollTo({
-      top: document.body.scrollHeight, // Scrolls to the bottom of the page
-      behavior: 'smooth' // Enables smooth scrolling
-    });
+    this.smoothScrollTo(this.paragraphContainer.nativeElement, this.paragraphContainer.nativeElement.scrollHeight, 300); // 300ms für die Animation
+  }
+
+  private smoothScrollTo(element: HTMLElement, target: number, duration: number) {
+    const start = element.scrollTop;
+    const change = target - start;
+    const increment = 20; // Zeitintervall in Millisekunden
+
+    let currentTime = 0;
+
+    const animateScroll = () => {
+      currentTime += increment;
+      const val = this.easeInOutQuad(currentTime, start, change, duration);
+      element.scrollTop = val;
+
+      if (currentTime < duration) {
+        requestAnimationFrame(animateScroll);
+      }
+    };
+
+    animateScroll();
+  }
+
+  private easeInOutQuad(t: number, b: number, c: number, d: number): number {
+    t /= d / 2;
+    if (t < 1) return c / 2 * t * t + b;
+    t--;
+    return -c / 2 * (t * (t - 2) - 1) + b;
   }
 
   trackByParagraph(index: number, paragraph: string): string {
@@ -101,11 +126,13 @@ export class TextReaderComponent implements OnInit {
   }
 
   async getNextChapterContent(): Promise<void> {
-    await this.fetchAndSetChapterContent(this.nextChapterLink)
+    await this.fetchAndSetChapterContent(this.nextChapterLink);
+    this.scrollToTop(); // Optional: Scrollen nach dem Laden
   }
 
   async getPrevChapterContent(): Promise<void> {
     this.paragraphs = [];
-    await this.fetchAndSetChapterContent(this.prevChapterLink)
+    await this.fetchAndSetChapterContent(this.prevChapterLink);
+    this.scrollToTop(); // Optional: Scrollen nach dem Laden
   }
 }
