@@ -3,7 +3,6 @@ import { Component } from '@angular/core';
 import { TextPreviewCardComponent } from '../text-preview-card/text-preview-card.component';
 import { TextBlock } from '../model/textblock';
 import { TextblockService } from '../textblock.service';
-import { MatListModule } from '@angular/material/list';
 import { CustomLoaderComponent } from '../custom-loader/custom-loader.component';
 
 @Component({
@@ -12,7 +11,6 @@ import { CustomLoaderComponent } from '../custom-loader/custom-loader.component'
   imports: [
     CommonModule,
     TextPreviewCardComponent,
-    MatListModule,
     CustomLoaderComponent
   ],
   templateUrl: './text-view.component.html',
@@ -28,7 +26,7 @@ export class TextViewComponent {
   constructor(textBlockService: TextblockService){
     this.textBlockService = textBlockService;
   }
-  
+
   hideLoader(): void {
     this.showLoader = false;
   }

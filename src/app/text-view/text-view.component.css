@@ -1,26 +1,17 @@
-.card-container {
-    flex-direction: row;
-    flex-wrap:wrap;
-    width:100%;
+.text-view-overall-card-container {
+  display: grid;
+  grid-column: 1;
+  row-gap: 10px;
+  padding-left: 5px;
+  padding-right: 5px;
 }
 
-.card {
-    flex-grow: 1;
-    margin-bottom: 10px;
-}
-
-ul {
-    width: 100%;
-}
-
-ul > div > li {
-    margin-bottom: 5px;
-}
-
-h1{
-    margin-left:10px;
-    margin-top: 20px;
+.text-view-headline {
     text-align: center;
     color: white;
-    font-family:'Courier New', Courier, monospace;
+    grid-row: 1;
+}
+
+.text-view-card-container {
+  grid-row: 2 / span auto;
 }

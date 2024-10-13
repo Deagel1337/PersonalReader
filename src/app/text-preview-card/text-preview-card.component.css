@@ -1,123 +1,16 @@
-@media only screen and (min-width: 1440px) {
-  .text-preview-card {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    position: relative;
-    padding: 10px;
-    margin-left: 10px;
-    margin-right: 10px;
-    margin-bottom: 10px;
-    border: 1px solid black;
-    border-radius: 5px;
-    background-image: url('../assets/ButtonBackground.svg');
-    background-size: cover;
-    color: white;
-    backdrop-filter: opacity(10%);
-  }
-
-  .text-preview-card:hover {
-      animation: card-glowup 0.4s;
-      transition: box-shadow 0.2s ease, transform 0.2s ease;
-
-  }
-
-  .text-preivew-card-header {
-      text-align: center;
-      display: inline-block;
-  }
-
-  .card-action {
-      position: absolute;
-      right: 10px; /* Abstand vom rechten Rand */
-      top: 50%; /* Zentrieren vertikal */
-      transform: translateY(-50%); /* Richtiges vertikales Zentrieren */
-      display:flex;
-      flex-direction: column;
-      gap: 10px;
-  }
-
-  img {
-      height: 100px;
-      width: 100px;
-      align-self: center;
-      margin-left: 10px;
-  }
-
-  .textStuff {
-      margin-left: 10px;
-      text-align: left;
-      text-wrap: wrap;
-  }
-
-  .custom-button {
-      border-radius: 5px;
-      border-width: 1px;
-      height:38px;
-      opacity: 70%;
-      background-color: transparent;
-  }
-
-  .custom-button:hover {
-      background-color: transparent;
-      opacity: 110%;
-      animation: wiggle-button 0.4s infinite;
-  }
-
-  .custom-button:active {
-      background-color: grey;
-  }
-
-  @keyframes wiggle-button {
-      10%,
-      50% {
-          transform: rotate(-5deg);
-      }
-      75% {
-          transform: rotate(5deg);
-      }
-  }
-  @keyframes card-glowup {
-      0% {
-          box-shadow: 0 0 0 white; /* Start mit keinem Schatten */
-          transform: scale(1.01);
-      }
-      50% {
-          box-shadow: 0 0 25px var(--clr);
-          transform: scale(0.95); /* Skalierung nach innen */
-      }
-      75% {
-          box-shadow: 0 0 25px rgb(221, 216, 216); /* Sanfter Schatten */
-          transform: scale(1.01);
-      }
-      100% {
-          box-shadow: 0 0 0; /* Zurück zu keinem Schatten */
-          transform: scale(1); /* Skalierung nach innen */
-      }
-  }
-
+.text-preview-card {
+  display: flex;
+  align-items: center;
+  position: relative;
+  padding: 10px;
+  border: 1px solid black;
+  border-radius: 5px;
+  color: white;
+  backdrop-filter: opacity(10%);
+  background-color: rgb(156, 154, 154);
 }
 
-
-/* iPad Portrait und Landscape */
-@media only screen and (min-width: 905px) and (max-width: 1239px) {
-  .text-preview-card {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    position: relative;
-    padding: 10px;
-    width: 95%;
-    margin-left: 10px;
-    margin-bottom: 10px;
-    border: 1px solid black;
-    border-radius: 5px;
-    color: white;
-    backdrop-filter: opacity(10%);
-    background-color: rgb(149, 135, 116);
-  }
-
-  .text-preivew-card-header {
+.text-preivew-card-header {
     text-align: center;
     display: inline-block;
 }
@@ -130,27 +23,34 @@
     display:flex;
     flex-direction: column;
     gap: 10px;
-  }
-
-  .textStuff {
-      margin-left: 10px;
-      text-align: left;
-      text-wrap: wrap;
-  }
-
-  .custom-button {
-      border-radius: 5px;
-      border-width: 1px;
-      height:38px;
-      opacity: 70%;
-      background-color: #55553c00;
-  }
-
-  .custom-button:hover {
-      opacity: 110%;
-  }
-
-  .custom-button:active {
-      background-color: grey;
 }
+
+img {
+    height: 100px;
+    width: 100px;
+    align-self: center;
+    margin-left: 10px;
+}
+
+.textStuff {
+    margin-left: 10px;
+    text-align: left;
+    text-wrap: wrap;
+}
+
+.custom-button {
+    border-radius: 5px;
+    border-width: 1px;
+    height:38px;
+    opacity: 70%;
+    background-color: transparent;
+}
+
+.custom-button:hover {
+    background-color: transparent;
+    opacity: 110%;
+}
+
+.custom-button:active {
+    background-color: grey;
 }
