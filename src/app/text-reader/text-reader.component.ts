@@ -4,12 +4,17 @@ import { ChapterContent } from '../model/chapterContent';
 import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
 import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { CommonModule } from '@angular/common';
+import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+
 @Component({
   selector: 'app-text-reader',
   standalone: true,
   imports: [
     CustomLoaderComponent,
-    CommonModule
+    CommonModule, 
+    RouterLink, 
+    RouterLinkActive, 
+    RouterOutlet
   ],
   templateUrl: './text-reader.component.html',
   styleUrls: ['./text-reader.component.css']  // Corrected property name
@@ -46,17 +51,20 @@ export class TextReaderComponent implements OnInit {
       this.renderParagraphs();
     } else {
       try {
-        const chapterContent = await this.scribbleHubScrapperService.yoinkChapterContent(this.href);
-        this.paragraphs = chapterContent.chapterContent;
-        this.prevChapterLink = chapterContent.prevLink;
-        this.nextChapterLink = chapterContent.nextLink;
+        await this.fetchAndSetChapterContent(this.href);
       } catch (error) {
         console.error("Error fetching chapter content:", error);
         this.paragraphs = ["Failed to load content."];
+        
       }
     }
   }
-
+  private async fetchAndSetChapterContent(href: string): Promise<void> {
+    const chapterContent = (await this.scribbleHubScrapperService.yoinkChapterContent(this.href))[0];
+        this.paragraphs = chapterContent.chapterContent;
+        this.prevChapterLink = chapterContent.prevLink;
+        this.nextChapterLink = chapterContent.nextLink;
+  }
   *generateParagraphs(): Generator<string> {
     for (const element of this.textContent ?? []) {
       yield element;
@@ -90,5 +98,14 @@ export class TextReaderComponent implements OnInit {
 
   trackByParagraph(index: number, paragraph: string): string {
     return `${index}-${paragraph}`;
+  }
+
+  async getNextChapterContent(): Promise<void> {
+    await this.fetchAndSetChapterContent(this.nextChapterLink)
+  }
+
+  async getPrevChapterContent(): Promise<void> {
+    this.paragraphs = [];
+    await this.fetchAndSetChapterContent(this.prevChapterLink)
   }
 }

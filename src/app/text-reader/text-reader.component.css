@@ -48,27 +48,36 @@
     left: 45%;
 }
 
-.top-button, .down-button {
+.top-button, .down-button, .last-chapter-button, .next-chapter-button {
     border-radius: 100%;
-    border: 1px solid white
+    border: 1px solid white;
+    z-index: 1000;
+    position: fixed;
 }
 
-.top-button:hover, .down-button:hover {
+.top-button:hover, .down-button:hover, .last-chapter-button:hover, .next-chapter-button:hover {
     opacity: 80%;
     scale: 1.4;
 }
 
 .top-button {
     left: 10px;
-    z-index: 1000;
-    position: fixed;
+
     top: 45%;
 }
 
 .down-button {
-    bottom: 45%; 
-    left: 10px; 
+    bottom: 45%;
+    left: 10px;
     z-index: 1000;
     position: fixed;
+}
+
+.next-chapter-button {
+    bottom: 10%;
+}
+
+.last-chapter-button {
+    bottom: 5%;
 }
 

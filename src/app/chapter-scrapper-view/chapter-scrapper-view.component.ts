@@ -27,11 +27,10 @@ export class ChapterScrapperViewComponent {
 
   async yoinkChapterContent(): Promise<void> {
     if(JSON.parse(localStorage.getItem("paragraphs")??"") !== "") {
-      this.chapterContent.chapterContent = await this.scribbleHubScrapperService.yoinkChapterContent(this.href).then((chapter: Array<ChapterContent>)=>chapter[0].chapterContent);
-      
+      this.chapterContent = await this.scribbleHubScrapperService.yoinkChapterContent(this.href).then((chapter: Array<ChapterContent>)=>chapter[0]);
       localStorage.setItem("paragraphs",JSON.stringify(this.chapterContent.chapterContent));
     } else {
-      this.chapterContent = new ChapterContent(JSON.parse(localStorage.getItem("paragraphs")??"",),"","");
+      this.chapterContent = new ChapterContent(JSON.parse(localStorage.getItem("paragraphs")??""),"","");
     }
   }
 }

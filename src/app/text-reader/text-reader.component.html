@@ -1,8 +1,14 @@
 <div class="blur-image"></div>
 <div class="text-reader-container">
     <div class="reader-tools-container left-bar">
-        <button class="top-button" (click)="scrollToTop()">↑</button>
-        <button class="down-button" (click)="scrollToBottom()">↓</button>
+        <div>
+            <button class="top-button" (click)="scrollToTop()">↑</button>
+            <button class="down-button" (click)="scrollToBottom()">↓</button>
+        </div>
+        <div>
+            <button class="next-chapter-button" (click)="getNextChapterContent()">→</button>
+            <button class="last-chapter-button" (click)="getPrevChapterContent()">←</button>
+        </div>
     </div>
     <div  class="text-reader-paragraph-container grid-item">
         <app-custom-loader *ngIf="!paragraphs || paragraphs.length === 0"></app-custom-loader>
