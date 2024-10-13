@@ -1,10 +1,10 @@
 <div class="blur-image"></div>
 <div class="text-reader-container">
     <div class="reader-tools-container left-bar">
-        <button type="button" class="top-button" (click)="this.scrollToTop()">↑</button>
-        <button type="button" class="down-button" (click)="this.scrollToBottom()">↓</button>
-        <button type="button" class="next-chapter-button" (click)="getNextChapterContent()">→</button>
-        <button type="button" class="last-chapter-button" (click)="getPrevChapterContent()">←</button>
+        <button type="button" class="top-button tool-button" (click)="this.scrollToTop()">↑</button>
+        <button type="button" class="down-button tool-button" (click)="this.scrollToBottom()">↓</button>
+        <button type="button" class="next-chapter-button tool-button" (click)="getNextChapterContent()">→</button>
+        <button type="button" class="last-chapter-button tool-button" (click)="getPrevChapterContent()">←</button>
     </div>
 
     <div class="grid-item text-reader-paragraph-container">
@@ -12,6 +12,7 @@
 
         <!-- Display paragraphs when available -->
         <div class="text-reader-paragraph-wrapper" #paragraphContainer>
+            <h2>{{ chapterTitle }}</h2>
             <p *ngFor="let paragraph of paragraphs; trackBy: trackByParagraph" class="text-reader-paragraph">
                 {{ paragraph }}
             </p>

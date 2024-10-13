@@ -3,6 +3,7 @@ import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
 import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';
+import { ChapterContent } from '../model/chapterContent';
 
 @Component({
   selector: 'app-text-reader',
@@ -26,6 +27,7 @@ export class TextReaderComponent implements OnInit {
   idCounter: number = Math.random();
   prevChapterLink: string = "";
   nextChapterLink: string = "";
+  chapterTitle: string = "";
 
   constructor(
     private readonly router: Router,
@@ -57,13 +59,6 @@ export class TextReaderComponent implements OnInit {
         this.paragraphs = ["Failed to load content."];
       }
     }
-  }
-
-  private async fetchAndSetChapterContent(href: string): Promise<void> {
-    const chapterContent = (await this.scribbleHubScrapperService.yoinkChapterContent(this.href))[0];
-    this.paragraphs = chapterContent.chapterContent;
-    this.prevChapterLink = chapterContent.prevLink;
-    this.nextChapterLink = chapterContent.nextLink;
   }
 
   *generateParagraphs(): Generator<string> {
@@ -126,6 +121,7 @@ export class TextReaderComponent implements OnInit {
   }
 
   async getNextChapterContent(): Promise<void> {
+    this.paragraphs = [];
     await this.fetchAndSetChapterContent(this.nextChapterLink);
     this.scrollToTop(); // Optional: Scrollen nach dem Laden
   }
@@ -134,5 +130,20 @@ export class TextReaderComponent implements OnInit {
     this.paragraphs = [];
     await this.fetchAndSetChapterContent(this.prevChapterLink);
     this.scrollToTop(); // Optional: Scrollen nach dem Laden
+  }
+
+  private async fetchAndSetChapterContent(href: string): Promise<void> {
+    let chapterContent: ChapterContent = await this.scribbleHubScrapperService.yoinkChapterContent(href);
+
+    if(chapterContent !== undefined){
+      this.href = href;
+      this.paragraphs = chapterContent.chapterContent;
+      this.prevChapterLink = chapterContent.prevLink;
+      this.nextChapterLink = chapterContent.nextLink;
+      this.chapterTitle = chapterContent.chapterTitle;
+    }
+    else {
+      this.paragraphs = [];
+    }
   }
 }

@@ -1,91 +1,137 @@
+/* Container Styles */
 .text-reader-container {
   display: grid;
   grid-template-columns: 0.1fr 1fr 0.1fr;
   height: 100vh;
 }
 
-.grid-item {
-  grid-column: 2 / span 1;
-  overflow-y: auto;
+.left-bar, .right-bar {
+  background-color: rgba(124, 121, 121, 0.455);
+  height: 100vh;
 }
 
 .left-bar {
-  background-color: rgba(124, 121, 121, 0.455);
   grid-column: 1;
   position: sticky;
   top: 0;
-  height: 100vh;
   border-left: 1px solid black;
 }
 
 .right-bar {
   grid-column: 3;
-  background-color: rgba(124, 121, 121, 0.455);
   border-right: 1px solid black;
-  height: 100vh;
 }
 
+/* Grid Item Styles */
+.grid-item {
+  grid-column: 2;
+  overflow-y: auto;
+}
+
+/* Paragraph Styles */
 .text-reader-paragraph-wrapper {
   overflow-y: auto;
   height: 100%;
 }
 
+.text-reader-paragraph-wrapper > h2 {
+  color: white;
+  padding: 5px;
+}
+
 .text-reader-paragraph {
   color: beige;
-  padding-bottom: 10px;
-  padding-left: 10px;
+  padding: 10px 0 10px 10px;
   line-height: normal;
 }
 
+/* Loading Text */
 .loading-text {
   position: absolute;
   top: 45%;
   left: 45%;
 }
 
+/* Reader Tools Container */
 .reader-tools-container {
   display: grid;
   grid-template-columns: repeat(2, 0.5fr);
-  grid-template-rows: repeat(3, 0.33fr);
-  padding-left: 5px;
-  padding-right: 5px;
+  padding: 0 5px;
 }
 
-.top-button, .down-button, .last-chapter-button, .next-chapter-button {
-  border-radius: 100%;
-  border: 1px solid white;
+/* Button Styles */
+.tool-button {
+  border-radius: 10px;
   width: 30px;
   height: 30px;
+  transition: all 0.3s; /* Smooth transition for hover effects */
+  background-color: rgba(124, 121, 121, 0.455);
+
+  border: 1px solid grey;
 }
 
-.top-button:hover, .down-button:hover, .last-chapter-button:hover, .next-chapter-button:hover {
-  opacity: 80%;
-  scale: 1.4;
+.tool-button:hover {
+  opacity: 0.8;
+  transform: scale(1.4); /* Use transform instead of scale for better performance */
 }
 
+/* Button Grid Positioning */
 .top-button {
   grid-column: 1 / span 2;
-  grid-row: 2;
-  align-self: self-start;
+  grid-row: 1;
+  align-self: end;
   justify-self: center;
 }
 
 .down-button {
-  grid-row: 2;
   grid-column: 1 / span 2;
-  align-self: self-end;
+  grid-row: 2;
   justify-self: center;
+  margin-top: 30px;
 }
 
 .next-chapter-button {
   grid-row: 2;
   grid-column: 2;
   justify-self: end;
-  align-self: center;
 }
 
 .last-chapter-button {
   grid-row: 2;
   grid-column: 1;
-  align-self: center;
+}
+
+/* Scrollbar Styles */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-button {
+  width: 0px;
+  height: 0px;
+}
+::-webkit-scrollbar-thumb {
+  background: #9a9898;
+  border: 0px none #2f2d2d;
+  border-radius: 50px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #666666;
+}
+::-webkit-scrollbar-thumb:active {
+  background: #504e4e;
+}
+::-webkit-scrollbar-track {
+  background: #747272;
+  border: 0px none #ffffff;
+  border-radius: 50px;
+}
+::-webkit-scrollbar-track:hover {
+  background: #666666;
+}
+::-webkit-scrollbar-track:active {
+  background: #333333;
+}
+::-webkit-scrollbar-corner {
+  background: transparent;
 }
