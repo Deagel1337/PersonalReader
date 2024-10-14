@@ -16,7 +16,7 @@ h1 {
   grid-template-columns: repeat(7, 200px);
   grid-template-rows: auto 200px;
   text-align:center;
-  column-gap: 10px;
+  column-gap: 15px;
   row-gap: 10px;
   max-height:100%;
 }
