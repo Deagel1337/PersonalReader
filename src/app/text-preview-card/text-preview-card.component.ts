@@ -11,6 +11,7 @@ import { TextblockService } from '../textblock.service';
 import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
 import { OverviewChapterDetails } from '../model/novelOverviewData';
 import { CustomLoaderComponent } from '../custom-loader/custom-loader.component';
+
 export interface DialogData {
   author: string;
   description: string;

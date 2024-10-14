@@ -30,6 +30,7 @@ img {
     width: 100px;
     align-self: center;
     margin-left: 10px;
+    border-radius: 5px;
 }
 
 .textStuff {

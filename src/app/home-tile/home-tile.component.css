@@ -1,23 +1,25 @@
+.home-tile-card-container {
+  max-height: 400px;
+  max-width: 200px;
+  text-wrap:wrap;
+  height: 100%;
+  border: 1px solid black;
+  background-color: rgba(124, 121, 121, 0.455);
+  border-radius: 5px;
+  display: flex;
+  flex-flow:column;
+  justify-content: center; /* Horizontally centers */
+}
+
 .tile-link {
   text-decoration: none;
   color: white;
 }
 
-.tile-link:hover {
+.tile-link .tile-title:hover {
   font-size: larger;
 }
 
-.child-tile-container {
-  border: 1px solid black;
-  border-radius: 5px;
-  display: flex;
-  flex-flow:column;
-  background-image: url('../assets/GeneratedHomeTileImageHotNewChapters.jpg');
-  justify-content: center; /* Horizontally centers */
-  align-items: center;
-  height: 100%;
-}
-
-.child-tile-container:hover {
-  background-color: antiquewhite;
+.tile-title {
+  font-size: 25px;
 }
