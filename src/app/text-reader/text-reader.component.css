@@ -6,7 +6,7 @@
 }
 
 .left-bar, .right-bar {
-  background-color: rgba(124, 121, 121, 0.455);
+  background-color: rgba(124, 121, 121, 0.7); /* Verdunkelte Version für bessere Lesbarkeit */
   height: 100vh;
 }
 
@@ -14,12 +14,12 @@
   grid-column: 1;
   position: sticky;
   top: 0;
-  border-left: 1px solid black;
+  border-left: 1px solid #9e9e9e; /* Hellerer Rand für bessere Sichtbarkeit */
 }
 
 .right-bar {
   grid-column: 3;
-  border-right: 1px solid black;
+  border-right: 1px solid #9e9e9e; /* Hellerer Rand */
 }
 
 /* Grid Item Styles */
@@ -35,12 +35,12 @@
 }
 
 .text-reader-paragraph-wrapper > h2 {
-  color: white;
+  color: #f5f5f5; /* Hellerer Farbton für den Header */
   padding: 5px;
 }
 
 .text-reader-paragraph {
-  color: beige;
+  color: #e0e0e0; /* Hellerer Farbton für den Text */
   padding: 10px 0 10px 10px;
   line-height: normal;
 }
@@ -50,6 +50,7 @@
   position: absolute;
   top: 45%;
   left: 45%;
+  color: #f5f5f5; /* Hellerer Farbton */
 }
 
 /* Reader Tools Container */
@@ -65,9 +66,9 @@
   width: 30px;
   height: 30px;
   transition: all 0.3s; /* Smooth transition for hover effects */
-  background-color: rgba(124, 121, 121, 0.455);
-
-  border: 1px solid grey;
+  background-color: rgba(156, 156, 156, 0.7); /* Helleres Grau für die Buttons */
+  border: 1px solid #9e9e9e; /* Hellerer Rand */
+  color: #f5f5f5; /* Hellerer Text für die Buttons */
 }
 
 .tool-button:hover {
@@ -106,32 +107,40 @@
   width: 8px;
   height: 8px;
 }
+
 ::-webkit-scrollbar-button {
   width: 0px;
   height: 0px;
 }
+
 ::-webkit-scrollbar-thumb {
-  background: #9a9898;
+  background: #9e9e9e; /* Hellerer Farbton für die Scrollleiste */
   border: 0px none #2f2d2d;
   border-radius: 50px;
 }
+
 ::-webkit-scrollbar-thumb:hover {
-  background: #666666;
+  background: #777777; /* Hellerer Farbton für den Hover-Effekt */
 }
+
 ::-webkit-scrollbar-thumb:active {
-  background: #504e4e;
+  background: #504e4e; /* Farbton für aktive Interaktion */
 }
+
 ::-webkit-scrollbar-track {
-  background: #747272;
+  background: #666666; /* Hellerer Farbton für die Scrollbereich */
   border: 0px none #ffffff;
   border-radius: 50px;
 }
+
 ::-webkit-scrollbar-track:hover {
-  background: #666666;
+  background: #777777; /* Hellerer Farbton für den Hover-Effekt */
 }
+
 ::-webkit-scrollbar-track:active {
-  background: #333333;
+  background: #444444; /* Farbton für aktive Interaktion */
 }
+
 ::-webkit-scrollbar-corner {
   background: transparent;
 }
