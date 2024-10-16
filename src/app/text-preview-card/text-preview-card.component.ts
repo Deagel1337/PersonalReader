@@ -80,17 +80,15 @@ export class TextPreviewCardComponent {
   }
 
   async openChapterDialog(): Promise<void> {
-      // Daten für die Übersicht aus dem Backend holen
+
+    // Daten für die Übersicht aus dem Backend holen
       this.showLoaderOnSite();
       let chaptersDetails: Array<OverviewChapterDetails> = new Array<OverviewChapterDetails>();
       this.textBlockService.getNovelOverviewData(this.novelURL).subscribe(
         {
           next: (value) => {
             if(value) this.hideLoaderOnSite();
-            value.forEach((chapterDetail)=>{
-              chaptersDetails.push(chapterDetail);
-            });
-
+            value.chapterLinks.forEach((chapter)=>chaptersDetails.push(chapter));
             // Daten dem Dialog übergeben
             const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
               data: {
@@ -99,6 +97,7 @@ export class TextPreviewCardComponent {
             });
             dialogRef.afterClosed().subscribe(result => {
               console.log('The dialog was closed');
+              this.hideLoaderOnSite();
             });
           },
           error: (err) => console.error(err),

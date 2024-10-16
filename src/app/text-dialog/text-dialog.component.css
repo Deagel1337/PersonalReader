@@ -1,5 +1,29 @@
+.dialog-container {
+  background-color: #424242; /* Hintergrundfarbe passend zur Anwendung */
+  color: white; /* Schriftfarbe */
+  border-radius: 8px; /* Abgerundete Ecken */
+  padding: 20px; /* Polsterung innerhalb des Dialogs */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Schatten für Tiefe */
+}
 
+.dialog-title {
+  text-align: center; /* Zentrieren des Titels */
+  margin: 0; /* Entfernt den Standard-Margin */
+}
 
-div{
-    background-color: white;
+.dialog-content {
+  margin-top: 15px; /* Abstand über dem Inhalt */
+  display: flex;
+  flex-direction: column; /* Vertikale Anordnung der Elemente */
+}
+
+.dialog-description-title {
+  font-weight: bold; /* Fettdruck für die Beschreibung */
+  margin-bottom: 5px; /* Abstand unter der Überschrift */
+}
+
+.dialog-description-text {
+  color: #e0e0e0; /* Hellere Farbe für den Beschreibungstext */
+  line-height: 1.5; /* Bessere Lesbarkeit durch mehr Zeilenhöhe */
+  word-wrap: break-word; /* Wörter brechen, wenn sie zu lang sind */
 }

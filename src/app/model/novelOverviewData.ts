@@ -1,6 +1,6 @@
 export type OverviewChapterDetails = {
-    chapterTitle: string,
-    chapterLink: string,
+    href: string,
+    chapterText: string,
 };
 
 export class NovelOverviewData {

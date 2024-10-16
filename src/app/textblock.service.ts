@@ -4,6 +4,17 @@ import { HttpClient, HttpHeaders } from '@angular/common/http';
 import { OverviewChapterDetails } from './model/novelOverviewData';
 import { Observable } from 'rxjs';
 
+// Test
+type NovelOverview = {
+  author: string,
+  title: string,
+  description: string,
+  chapterLinks: [{
+    href: string,
+    chapterText: string,
+  }]
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -13,11 +24,11 @@ export class TextblockService {
   constructor(private httpClient:HttpClient) {
   }
 
-  public getNovelOverviewData(novelOverviewLink: string): Observable<Array<OverviewChapterDetails>> {
+  public getNovelOverviewData(novelOverviewLink: string): Observable<NovelOverview> {
     const headers = new HttpHeaders()
     .set('href', novelOverviewLink);
 
-    return this.httpClient.get<Array<OverviewChapterDetails>>(`${this.ROOT_URL}/novels/get-novel-chapters`,{headers});
+    return this.httpClient.get<NovelOverview>(`${this.ROOT_URL}/novels/get-novel-chapters`,{headers});
   }
 
   public saveData(data: any) {

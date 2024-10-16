@@ -1,52 +1,78 @@
-.app-text-overview-dialog {
-    width: 100%;
+/*TO-DO Styles anpassen(Der Dialog mit den Chaptern sieht noch nicht passend aus)*/
+
+/* Dialog Styles */
+.dialog-container {
+  background-color: #424242; /* Hintergrundfarbe passend zur Anwendung */
+  color: white; /* Schriftfarbe */
+  border-radius: 5px; /* Abgerundete Ecken auf 5px */
+  padding: 20px; /* Polsterung innerhalb des Dialogs */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Schatten für Tiefe */
 }
 
-.overview-container > h2{
-    text-align: center;
+.dialog-title {
+  text-align: center; /* Zentrieren des Titels */
+  margin: 0; /* Entfernt den Standard-Margin */
 }
 
-mat-dialog-content {
-    width: 100%;
-    max-width: 100%;
+.dialog-content {
+  margin-top: 15px; /* Abstand über dem Inhalt */
+  display: flex;
+  flex-direction: column; /* Vertikale Anordnung der Elemente */
 }
 
-.overview-container ul {
-    display: table;
-    padding-inline-start: 0%;
+/* Description Styles */
+.dialog-description-title {
+  font-weight: bold; /* Fettdruck für die Beschreibung */
+  margin-bottom: 5px; /* Abstand unter der Überschrift */
 }
 
-.overview-container ul li {
-    list-style: none;
-    display: table-row;
-    width: auto;
-    border: 1px solid white;
-    border-radius: 5px;
-    left: 20%;
-    opacity: 0.8;
+.dialog-description-text {
+  color: #e0e0e0; /* Hellere Farbe für den Beschreibungstext */
+  line-height: 1.5; /* Bessere Lesbarkeit durch mehr Zeilenhöhe */
+  word-wrap: break-word; /* Wörter brechen, wenn sie zu lang sind */
 }
 
-.overview-container ul li a {
-    text-decoration: none;
-    color: white;
-    vertical-align: middle;
+/* Overview Container Styles */
+.overview-container {
+  max-width: 800px; /* Maximale Breite für den Container */
 }
 
-.overview-container ul li h4 {
-    display: table-cell;
-    padding-right: 20px; /* Fügt Abstand zwischen Titel und Link hinzu */
-    vertical-align: middle; /* Zentriert den Text vertikal */
+/* List Styles */
+.overview-content {
+  margin-top: 15px; /* Abstand über dem Inhalt */
+  overflow: hidden; /* Versteckt die Scrollbar */
 }
 
-#mat-dialog-title {
-    font-size: larger;
-    text-align: center;
+/* Kapitel-Liste mit max-height */
+.chapter-list {
+  max-height: 300px; /* Maximale Höhe, um den Overflow zu zeigen */
+  overflow-y: auto; /* Erlaubt vertikales Scrollen */
 }
 
-.overview-container ul li a:hover {
-    opacity: 80%;
+/* Für WebKit-Browser (Chrome, Safari) */
+.chapter-list::-webkit-scrollbar {
+  display: none; /* Versteckt die Scrollbar */
 }
 
-.overview-container ul li a:focus {
-    opacity: 110%;
+/* Stil für Links in der Liste */
+.chapter-list a {
+  color: white; /* Schriftfarbe für die Links */
+  text-decoration: none; /* Keine Unterstreichung */
+}
+
+.chapter-list a:hover {
+  text-decoration: underline; /* Unterstreichung beim Hover */
+}
+
+::-webkit-scrollbar {
+  display: none; /* Versteckt die Scrollbar */
+}
+
+h4.chapter-list {
+  width: fit-content;
+}
+
+ul.chapter-list {
+  width: fit-content;
+  text-decoration: none;
 }
