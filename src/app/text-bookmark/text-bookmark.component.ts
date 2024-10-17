@@ -3,53 +3,95 @@ import { TextblockService } from '../textblock.service';
 import { MatListModule } from '@angular/material/list';
 import { CommonModule } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
-import { TextBlock } from '../model/textblock';
+import { NovelOverview } from '../model/novelOverviewData';
+import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
+import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
+import { TextDialogComponent } from '../text-dialog/text-dialog.component';
 
 @Component({
   selector: 'app-text-bookmark',
   standalone: true,
   imports: [
     MatListModule,
-    CommonModule
-  ],
+    CommonModule,
+    CustomLoaderComponent
+],
   templateUrl: './text-bookmark.component.html',
   styleUrl: './text-bookmark.component.css'
 })
 
 export class TextBookmarkComponent implements OnInit{
-  chapters: any[] = [];
-  chapterUUIDs: { [key: string]: string } = {};
+  novels: NovelOverview[] = [];
+  novelUUIDs: { [key: string]: string } = {};
+  showLoader: boolean = false;
+
   constructor(public dialog: MatDialog,private textBlockService: TextblockService){}
 
-  openOverviewDialog(novel: TextBlock): void{
-    const dialogRef = this.dialog.open(TextBookmarkComponent,{
-      data:{
-        
-      }
-    })
+  hideLoaderOnSite(): void {
+    this.showLoader = false;
   }
+
+  showLoaderOnSite(): void {
+    this.showLoader = true;
+  }
+
   createUUID(): `${string}-${string}-${string}-${string}-${string}` {
     return crypto.randomUUID();
   }
 
   deleteEntry(title: string): void {
-    this.textBlockService.deleteChapterEntry(title);
-    document.getElementById(this.chapterUUIDs[title])?.remove();
+    this.textBlockService.deleteBookMarkNovel(title).subscribe({
+      next: (value) => console.log(value),
+      error: (err) => console.error(err)
+    });
+    document.getElementById(this.novelUUIDs[title])?.remove();
   }
 
   ngOnInit(): void {
-    this.textBlockService.getTestChapters().subscribe({
-      next: (data:any) =>{
-        this.chapters = data;
+    this.textBlockService.getBookMarkNovels().subscribe({
+      next: (data: NovelOverview[]) =>{
+        this.novels = data;
       },
       error: (err) => {
         console.error(err)
       },
     });
-
-    this.chapters.forEach((chapter) => {
-      this.chapterUUIDs[chapter.title]=this.createUUID();
+    this.novels.forEach((novel) => {
+      this.novelUUIDs[novel.title]=this.createUUID();
     });
   }
 
+
+  async openChapterDialog(novel: NovelOverview): Promise<void> {
+
+    // Daten für die Übersicht aus dem Backend holen
+    this.showLoaderOnSite();
+    if(this.novels) this.hideLoaderOnSite();
+    // Daten dem Dialog übergeben
+
+
+    const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
+      data: {
+        chapters: novel.chapterLinks,
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+      this.hideLoaderOnSite();
+    });
+  }
+
+  openDialog(novel:NovelOverview): void {
+    const dialogRef = this.dialog.open(TextDialogComponent, {
+      data: {
+        author: novel.author,
+        description: novel.description
+      },
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+    });
+  }
 }

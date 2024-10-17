@@ -1,19 +1,10 @@
 import { Injectable } from '@angular/core';
 import { TextBlock } from './model/textblock';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { OverviewChapterDetails } from './model/novelOverviewData';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { NovelOverview } from './model/novelOverviewData';
 
 // Test
-type NovelOverview = {
-  author: string,
-  title: string,
-  description: string,
-  chapterLinks: [{
-    href: string,
-    chapterText: string,
-  }]
-}
 
 @Injectable({
   providedIn: 'root'
@@ -21,7 +12,7 @@ type NovelOverview = {
 
 export class TextblockService {
   ROOT_URL="http://127.0.0.1:3000/api/v1";
-  constructor(private httpClient:HttpClient) {
+  constructor(private readonly httpClient:HttpClient) {
   }
 
   public getNovelOverviewData(novelOverviewLink: string): Observable<NovelOverview> {
@@ -51,6 +42,27 @@ export class TextblockService {
 
   public getTestChapters() {
     return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/test-data`);
+  }
+
+  public getBookMarkNovels() {
+    return this.httpClient.get<Array<NovelOverview>>(`${this.ROOT_URL}/bookmark/get-novel`);
+  }
+
+  public addBookMarkNovel() {
+    return this.httpClient.get<string>(`${this.ROOT_URL}/bookmark/add-novel`);
+  }
+
+  public deleteBookMarkNovel(title: string) {
+    const params = new HttpParams({
+      fromString:"title=title"
+    })
+
+    return this.httpClient.delete<string>(
+      `${this.ROOT_URL}/bookmark/delete-novel`,
+      {
+          params: new HttpParams().set('title', title)
+      }
+  );
   }
 
   public getChapters() {

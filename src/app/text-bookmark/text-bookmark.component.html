@@ -1,19 +1,24 @@
+<app-custom-loader *ngIf="showLoader"/>
 <h1>Bookmark</h1>
 <mat-list>
-    <div [attr.id]='chapterUUIDs[chapter.title]' class="bookmark-entry" *ngFor="let chapter of chapters">
-            <img [src]="chapter.image" alt="Bild"/>
-            <div>
-                <h5>{{chapter.title}}</h5>
-                <p>{{chapter.chapterTitle}}</p>
-                <p>{{chapter.author}}</p>
-            </div>
-            <div class="button-action">
-                <button class="custom-button" (click)="deleteEntry(chapter.title)">
-                    Delete
-                </button>
-                <button class="custom-button">
-                    <a [href]="chapter.novelURL">Overview</a>
-                </button>
-            </div>
+  <div class="bookmark-entry" *ngFor="let novel of novels">
+    <div>
+        <h5>{{novel.title}}</h5>
+        <p>{{novel.author}}</p>
     </div>
+    <div>
+      <p>{{novel.chapterLinks[0].chapterText}}</p>
+    </div>
+    <div class="button-action">
+      <button class="custom-button" (click)="openDialog(novel)">
+          Description
+      </button>
+      <button class="custom-button" (click)="deleteEntry(novel.title)">
+        Delete
+      </button>
+      <button class="custom-button" (cloick)="openChapterDialog(novel)">
+          Overview
+      </button>
+    </div>
+  </div>
 </mat-list>

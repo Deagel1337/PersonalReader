@@ -9,7 +9,7 @@ import { firstValueFrom } from 'rxjs';
 
 export class ScribblehubScrapperService {
   ROOT_URL="http://127.0.0.1:3000/api/v1";
-  constructor(private httpClient:HttpClient) { }
+  constructor(private readonly httpClient:HttpClient) { }
 
   public async yoinkChapterContent(href: string): Promise<ChapterContent> {
     const httpOptions = { href };
