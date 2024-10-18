@@ -11,8 +11,14 @@ import { NovelOverview } from './model/novelOverviewData';
 })
 
 export class TextblockService {
+<<<<<<< Updated upstream
   ROOT_URL="http://127.0.0.1:3000/api/v1";
   constructor(private readonly httpClient:HttpClient) {
+=======
+  ROOT_URL = "http://127.0.0.1:3000/api/v1";
+
+  constructor(private httpClient:HttpClient) {
+>>>>>>> Stashed changes
   }
 
   public getNovelOverviewData(novelOverviewLink: string): Observable<NovelOverview> {

@@ -19,7 +19,7 @@ import { TextDialogComponent } from '../text-dialog/text-dialog.component';
   templateUrl: './text-bookmark.component.html',
   styleUrl: './text-bookmark.component.css'
 })
-
+// TO-DO: Diese Komponente soll noch in die TextNovelsComponent umbennant werden.
 export class TextBookmarkComponent implements OnInit{
   novels: NovelOverview[] = [];
   novelUUIDs: { [key: string]: string } = {};
@@ -27,8 +27,17 @@ export class TextBookmarkComponent implements OnInit{
 
   constructor(public dialog: MatDialog,private textBlockService: TextblockService){}
 
+<<<<<<< Updated upstream
   hideLoaderOnSite(): void {
     this.showLoader = false;
+=======
+  openOverviewDialog(novel: TextBlock): void{
+    // const dialogRef = this.dialog.open(TextBookmarkComponent,{
+    //   data:{
+
+    //   }
+    // })
+>>>>>>> Stashed changes
   }
 
   showLoaderOnSite(): void {
