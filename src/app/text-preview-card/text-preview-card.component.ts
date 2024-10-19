@@ -1,16 +1,16 @@
 import { Component, Input } from '@angular/core';
-import { TextBlock } from '../model/textblock';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
-import { PreviewTextPipe } from '../preview-text.pipe';
+import { PreviewTextPipe } from '../pipes/preview-text.pipe';
 import { RouterLink } from '@angular/router';
 import { MatDialog, MatDialogActions } from '@angular/material/dialog';
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
 import { CommonModule } from '@angular/common';
-import { TextblockService } from '../textblock.service';
 import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
-import { OverviewChapterDetails } from '../model/novelOverviewData';
 import { CustomLoaderComponent } from '../custom-loader/custom-loader.component';
+import { HotChapter } from "../model/HotChapter";
+import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
+import {Novel} from "../model/Novel";
 
 export interface DialogData {
   author: string;
@@ -34,14 +34,18 @@ export interface DialogData {
 })
 
 export class TextPreviewCardComponent {
-  @Input() textSource : TextBlock = new TextBlock("NULL","NULL","NULL","NULL","NULL","NULL","NULL");
-  author: string = '';
-  title: string = "Empty Title";
-  chapterTitle: string = "No Chapter Title";
-  description: string = "Empty Description";
-  imageURL: string = '';
-  novelURL: string = '';
+  @Input() textSource : HotChapter =  {
+    novelTitle: "",
+    novelURL: "",
+    chapterLink: "",
+    chapterTitle: "",
+    author: ""
+  }
+  novelData?: Novel;
   showLoader: boolean = false;
+
+  constructor(public dialog: MatDialog, private readonly scribbleHubCrawlerService: ScribblehubCrawlerService) {
+  }
 
   hideLoaderOnSite(): void {
     this.showLoader = false;
@@ -51,72 +55,84 @@ export class TextPreviewCardComponent {
     this.showLoader = true;
   }
 
-  ngOnInit(): void {
-    //Called after the constructor, initializing input properties, and the first call to ngOnChanges.
-    //Add 'implements OnInit' to the class.
-    this.author = this.textSource.author;
-    this.title = this.textSource.title;
-    this.chapterTitle = this.textSource.chapterTitle;
-    this.description = this.textSource.description;
-    this.imageURL = this.textSource.image;
-    this.novelURL = this.textSource.novelURL;
-  }
-
-  constructor(public dialog: MatDialog, private readonly textBlockService: TextblockService) {
-
-  }
-
   openDialog(): void {
+    // Novel wird angelegt, um Daten zu speichern (Vorübergehend als Cache)
+    // TODO Aufjedenmal schauen, ob die Datenbank viel Speicher dafür verbraucht
+    if(!this.novelData) {
+      this.showLoaderOnSite();
+      this.createNovelForHotChapter();
+    }
+    this.hideLoaderOnSite();
+
+    // Dialog wird geöffnet
     const dialogRef = this.dialog.open(TextDialogComponent, {
       data: {
-        author: this.author,
-        description: this.description
+        author: this.textSource.author,
+        description: this.novelData?.description
       },
     });
 
+    // Für den Event, wenn das Dialog geschlossen wird
     dialogRef.afterClosed().subscribe(result => {
       console.log('The dialog was closed');
     });
   }
 
   async openChapterDialog(): Promise<void> {
-
     // Daten für die Übersicht aus dem Backend holen
-      this.showLoaderOnSite();
-      let chaptersDetails: Array<OverviewChapterDetails> = new Array<OverviewChapterDetails>();
-      this.textBlockService.getNovelOverviewData(this.novelURL).subscribe(
-        {
-          next: (value) => {
-            if(value) this.hideLoaderOnSite();
-            value.chapterLinks.forEach((chapter)=>chaptersDetails.push(chapter));
-            // Daten dem Dialog übergeben
-            const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
-              data: {
-                chapters: chaptersDetails
-              }
-            });
-            dialogRef.afterClosed().subscribe(result => {
-              console.log('The dialog was closed');
-              this.hideLoaderOnSite();
-            });
-          },
-          error: (err) => console.error(err),
-        }
-    );
+    this.showLoaderOnSite();
+    let novelData;
+    this.scribbleHubCrawlerService
+      .addNovelToDatabase(this.novelData?._id || "")
+      .subscribe((result: Novel) => {
+        novelData = result.chapters;
+    });
+
+    // Daten dem Dialog übergeben
+    const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
+      data: {
+        chapters: novelData
+      }
+    });
+
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+      this.hideLoaderOnSite();
+    });
   }
 
   bookmarkChapter(): void {
     try {
-      this.textBlockService.saveData({
-        author: this.author,
-        title: this.title,
-        chapterTitle: this.chapterTitle,
-        image: this.imageURL,
-        novelURL: this.novelURL,
-      });
+
     }
     catch {
       console.error("Couldnt Bookmark");
     }
+  }
+
+  private createNovelForHotChapter(): void {
+    this.scribbleHubCrawlerService
+      .addNovelToDatabase(this.textSource.novelURL)
+      .subscribe({
+        next: (novel:Novel) => {
+          if(novel) this.hideLoaderOnSite();
+
+          this.novelData = novel;
+        },
+        error: (err) => {
+          console.error(`Backend returned ${err.status}`);
+
+          this.hideLoaderOnSite();
+
+          this.novelData = {
+            _id: "",
+            author: "",
+            chapters: [],
+            description: [],
+            novelURL: "",
+            title: ""
+          };
+        }
+    });
   }
 }

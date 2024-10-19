@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
+import { ScribblehubScrapperService } from '../services/scribblehub-scrapper.service';
 import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';

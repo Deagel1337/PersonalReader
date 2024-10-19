@@ -2,8 +2,10 @@ import { CommonModule } from '@angular/common';
 import { Component } from '@angular/core';
 import { TextPreviewCardComponent } from '../text-preview-card/text-preview-card.component';
 import { TextBlock } from '../model/textblock';
-import { TextblockService } from '../textblock.service';
+import { TextblockService } from '../services/textblock.service';
 import { CustomLoaderComponent } from '../custom-loader/custom-loader.component';
+import { ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
+import {HotChapter} from "../model/HotChapter";
 
 @Component({
   selector: 'app-text-view',
@@ -18,13 +20,11 @@ import { CustomLoaderComponent } from '../custom-loader/custom-loader.component'
 })
 export class TextViewComponent {
   textBlocks: TextBlock[] = [];
-  textBlockService: TextblockService;
-  chapters: TextBlock[] = [];
+  chapters: HotChapter[] = [];
   dev: boolean = false;
   showLoader: boolean = true;
 
-  constructor(textBlockService: TextblockService){
-    this.textBlockService = textBlockService;
+  constructor(private scribbleHubWebCrawlerService: ScribblehubCrawlerService ){
   }
 
   hideLoader(): void {
@@ -32,10 +32,10 @@ export class TextViewComponent {
   }
 
   async ngOnInit(): Promise<void> {
-    this.textBlockService
-    .getChapters()
+    this.scribbleHubWebCrawlerService
+    .getHotChapters()
     .subscribe({
-    next: (data: any) => {
+    next: (data: HotChapter[]) => {
       if(data) this.hideLoader();
       this.chapters = data;
     },

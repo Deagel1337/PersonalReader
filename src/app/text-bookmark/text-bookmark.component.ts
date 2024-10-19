@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { TextblockService } from '../textblock.service';
+import { TextblockService } from '../services/textblock.service';
 import { MatListModule } from '@angular/material/list';
 import { CommonModule } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
@@ -7,6 +7,7 @@ import { NovelOverview } from '../model/novelOverviewData';
 import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
 import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
+import {TextBlock} from "../model/textblock";
 
 @Component({
   selector: 'app-text-bookmark',
@@ -27,17 +28,16 @@ export class TextBookmarkComponent implements OnInit{
 
   constructor(public dialog: MatDialog,private textBlockService: TextblockService){}
 
-<<<<<<< Updated upstream
   hideLoaderOnSite(): void {
     this.showLoader = false;
-=======
+  }
+
   openOverviewDialog(novel: TextBlock): void{
     // const dialogRef = this.dialog.open(TextBookmarkComponent,{
     //   data:{
 
     //   }
     // })
->>>>>>> Stashed changes
   }
 
   showLoaderOnSite(): void {
