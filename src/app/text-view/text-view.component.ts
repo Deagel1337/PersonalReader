@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component } from '@angular/core';
+import {Component, effect} from '@angular/core';
 import { TextPreviewCardComponent } from '../text-preview-card/text-preview-card.component';
 import { TextBlock } from '../model/textblock';
 import { TextblockService } from '../services/textblock.service';
@@ -20,11 +20,20 @@ import {HotChapter} from "../model/HotChapter";
 })
 export class TextViewComponent {
   textBlocks: TextBlock[] = [];
-  chapters: HotChapter[] = [];
+  hotChapters: HotChapter[] = [];
   dev: boolean = false;
   showLoader: boolean = true;
 
   constructor(private scribbleHubWebCrawlerService: ScribblehubCrawlerService ){
+    effect(() => {
+      const chapters = this.scribbleHubWebCrawlerService.hotChaptersSignal();
+      if (chapters) {
+        this.hotChapters = chapters;
+        if (this.hotChapters.length > 0) {
+          this.hideLoader();
+        }
+      }
+    });
   }
 
   hideLoader(): void {
@@ -32,21 +41,8 @@ export class TextViewComponent {
   }
 
   async ngOnInit(): Promise<void> {
-    this.scribbleHubWebCrawlerService
-    .getHotChapters()
-    .subscribe({
-    next: (data: HotChapter[]) => {
-      if(data) this.hideLoader();
-      this.chapters = data;
-    },
-    error: (err) => {
-      console.error(`Backend returned ${err.status}`);
-      this.chapters = [];
-      this.hideLoader();
-    },
-    complete: () => {
-      console.log("Fetching complete")
-    }
-    });
+    this.scribbleHubWebCrawlerService.fetchAndSetHotChapters();
+    console.log(this.hotChapters)
+    if(this.hotChapters) this.hideLoader();
   }
 }
