@@ -15,8 +15,9 @@ import {ChapterDetails} from "../../common/types";
 import {INovelChapter} from "../model/NovelChapter";
 
 export interface DialogData {
-  author: string;
-  description: string;
+  author?: string;
+  description?: string;
+  novelURL: string;
 }
 
 @Component({
@@ -60,57 +61,16 @@ export class TextPreviewCardComponent {
     this.showLoader = true;
   }
   openDialog(): void {
-    if (!this.novelData) {
-      this.showLoaderOnSite();
+    // Dialog wird geöffnet, nachdem die Daten erfolgreich geladen wurden
+    const dialogRef = this.dialog.open(TextDialogComponent, {
+      data: {
+        novelURL: this.textSource.novelURL,
+      },
+    });
 
-      // Warte, bis die Daten vom Backend abgerufen wurden
-      this.scribbleHubCrawlerService
-        .addNovelToDatabase(this.textSource.novelURL)
-        .subscribe({
-          next: (novel: Novel) => {
-            this.hideLoaderOnSite();
-            this.novelData = novel;
-
-            // Dialog wird geöffnet, nachdem die Daten erfolgreich geladen wurden
-            const dialogRef = this.dialog.open(TextDialogComponent, {
-              data: {
-                author: this.textSource.author,
-                description: this.novelData.description
-              },
-            });
-
-            dialogRef.afterClosed().subscribe(result => {
-              console.log('The dialog was closed');
-            });
-          },
-          error: (err) => {
-            console.error(`Backend returned ${err.status}`);
-            this.hideLoaderOnSite();
-
-            // Standarddaten bei Fehlern setzen
-            this.novelData = {
-              _id: "",
-              author: "",
-              chapters: [],
-              description: [],
-              novelURL: "",
-              title: ""
-            };
-          }
-        });
-    } else {
-      // Daten sind schon vorhanden, Dialog sofort öffnen
-      const dialogRef = this.dialog.open(TextDialogComponent, {
-        data: {
-          author: this.textSource.author,
-          description: this.novelData.description
-        },
-      });
-
-      dialogRef.afterClosed().subscribe(result => {
-        console.log('The dialog was closed');
-      });
-    }
+    dialogRef.afterClosed().subscribe(result => {
+      console.log('The dialog was closed');
+    });
   }
 
   openChapterDialog(): void {
@@ -129,6 +89,7 @@ export class TextPreviewCardComponent {
       });
     }
   }
+
   bookmarkChapter(): void {
     try {
 
