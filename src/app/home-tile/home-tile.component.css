@@ -26,6 +26,7 @@
 
 .tile-link:hover {
   transform: scale(1.1); /* Vergrößert den Link um 10% */
+  font-size: larger;
 }
 
 .tile-link .tile-title:hover {

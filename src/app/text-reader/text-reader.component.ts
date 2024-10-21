@@ -4,6 +4,10 @@ import { CustomLoaderComponent } from "../custom-loader/custom-loader.component"
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';
 import { ChapterContent } from '../model/chapterContent';
+import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
+import {Novel} from "../model/Novel";
+import {TextOverviewDialogComponent} from "../text-overview-dialog/text-overview-dialog.component";
+import {INovelChapter} from "../model/NovelChapter";
 
 @Component({
   selector: 'app-text-reader',
@@ -23,42 +27,33 @@ export class TextReaderComponent implements OnInit {
 
   textContent: string[] | null = [];
   paragraphs: string[] = [];
-  href: string = '';
+  chapterURL: string = '';
   idCounter: number = Math.random();
   prevChapterLink: string = "";
   nextChapterLink: string = "";
   chapterTitle: string = "";
+  novelId: string = "";
 
   constructor(
     private readonly router: Router,
-    private readonly scribbleHubScrapperService: ScribblehubScrapperService
+    private readonly scribblehubCrawlerService: ScribblehubCrawlerService
   ) {
     const navigation = this.router.getCurrentNavigation();
     if (navigation?.extras.state) {
-      this.href = navigation.extras.state['header'];
+      console.log(navigation.extras.state)
+      this.chapterURL = navigation.extras.state['header'].chapterURL;
+      this.novelId = navigation.extras.state['header'].novelId;
     }
   }
 
   async ngOnInit() {
-    // Check for localStorage availability and retrieve stored paragraphs if available
-    if (typeof localStorage !== 'undefined') {
-      const storedContent = localStorage.getItem('paragraphs');
-      this.textContent = storedContent ? JSON.parse(storedContent) : null;
-    } else {
-      this.textContent = [""];
-    }
-
     // Use textContent if it's valid, otherwise fetch from the service
-    if (this.textContent && this.textContent.length > 0) {
-      this.renderParagraphs();
-    } else {
       try {
-        await this.fetchAndSetChapterContent(this.href);
+        await this.fetchAndSetChapterContent(this.chapterURL, this.novelId);
       } catch (error) {
         console.error("Error fetching chapter content:", error);
         this.paragraphs = ["Failed to load content."];
       }
-    }
   }
 
   *generateParagraphs(): Generator<string> {
@@ -122,28 +117,30 @@ export class TextReaderComponent implements OnInit {
 
   async getNextChapterContent(): Promise<void> {
     this.paragraphs = [];
-    await this.fetchAndSetChapterContent(this.nextChapterLink);
+    await this.fetchAndSetChapterContent(this.nextChapterLink,this.novelId);
     this.scrollToTop(); // Optional: Scrollen nach dem Laden
   }
 
   async getPrevChapterContent(): Promise<void> {
     this.paragraphs = [];
-    await this.fetchAndSetChapterContent(this.prevChapterLink);
+    await this.fetchAndSetChapterContent(this.prevChapterLink, this.novelId);
     this.scrollToTop(); // Optional: Scrollen nach dem Laden
   }
 
-  private async fetchAndSetChapterContent(href: string): Promise<void> {
-    let chapterContent: ChapterContent = await this.scribbleHubScrapperService.yoinkChapterContent(href);
-
-    if(chapterContent !== undefined){
-      this.href = href;
-      this.paragraphs = chapterContent.chapterContent;
-      this.prevChapterLink = chapterContent.prevLink;
-      this.nextChapterLink = chapterContent.nextLink;
-      this.chapterTitle = chapterContent.chapterTitle;
-    }
-    else {
-      this.paragraphs = [];
-    }
+  private async fetchAndSetChapterContent(novelURL: string, novelId: string): Promise<void> {
+    this.scribblehubCrawlerService
+    .getChapterContent(novelURL, novelId)
+    .subscribe({
+      next: (result: INovelChapter) => {
+        this.paragraphs = result.chapterContent || [];
+        this.prevChapterLink = result.prevChapterURL || '';
+        this.nextChapterLink = result.nextChapterURL || '';
+        this.chapterTitle = result.chapterTitle;
+        this.novelId = result.novelId || "";
+      },
+      error: (err) => {
+        console.error('Error fetching novel data:', err);
+      }
+    })
   }
 }

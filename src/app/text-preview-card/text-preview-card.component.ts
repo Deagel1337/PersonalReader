@@ -11,6 +11,7 @@ import { CustomLoaderComponent } from '../custom-loader/custom-loader.component'
 import { HotChapter } from "../model/HotChapter";
 import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
 import {Novel} from "../model/Novel";
+import {ChapterDetails} from "../../common/types";
 
 export interface DialogData {
   author: string;
@@ -54,51 +55,87 @@ export class TextPreviewCardComponent {
   showLoaderOnSite(): void {
     this.showLoader = true;
   }
-
   openDialog(): void {
-    // Novel wird angelegt, um Daten zu speichern (Vorübergehend als Cache)
-    // TODO Aufjedenmal schauen, ob die Datenbank viel Speicher dafür verbraucht
-    if(!this.novelData) {
+    if (!this.novelData) {
       this.showLoaderOnSite();
-      this.createNovelForHotChapter();
+
+      // Warte, bis die Daten vom Backend abgerufen wurden
+      this.scribbleHubCrawlerService
+        .addNovelToDatabase(this.textSource.novelURL)
+        .subscribe({
+          next: (novel: Novel) => {
+            this.hideLoaderOnSite();
+            this.novelData = novel;
+
+            // Dialog wird geöffnet, nachdem die Daten erfolgreich geladen wurden
+            const dialogRef = this.dialog.open(TextDialogComponent, {
+              data: {
+                author: this.textSource.author,
+                description: this.novelData.description
+              },
+            });
+
+            dialogRef.afterClosed().subscribe(result => {
+              console.log('The dialog was closed');
+            });
+          },
+          error: (err) => {
+            console.error(`Backend returned ${err.status}`);
+            this.hideLoaderOnSite();
+
+            // Standarddaten bei Fehlern setzen
+            this.novelData = {
+              _id: "",
+              author: "",
+              chapters: [],
+              description: [],
+              novelURL: "",
+              title: ""
+            };
+          }
+        });
+    } else {
+      // Daten sind schon vorhanden, Dialog sofort öffnen
+      const dialogRef = this.dialog.open(TextDialogComponent, {
+        data: {
+          author: this.textSource.author,
+          description: this.novelData.description
+        },
+      });
+
+      dialogRef.afterClosed().subscribe(result => {
+        console.log('The dialog was closed');
+      });
     }
-    this.hideLoaderOnSite();
-
-    // Dialog wird geöffnet
-    const dialogRef = this.dialog.open(TextDialogComponent, {
-      data: {
-        author: this.textSource.author,
-        description: this.novelData?.description
-      },
-    });
-
-    // Für den Event, wenn das Dialog geschlossen wird
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
-    });
   }
 
-  async openChapterDialog(): Promise<void> {
+  openChapterDialog(): void {
     // Daten für die Übersicht aus dem Backend holen
     this.showLoaderOnSite();
-    let novelData;
+
     this.scribbleHubCrawlerService
-      .addNovelToDatabase(this.novelData?._id || "")
-      .subscribe((result: Novel) => {
-        novelData = result.chapters;
-    });
+      .getNovelWithChapterInfo(this.textSource?.novelURL || "")
+      .subscribe({
+        next: (result: Novel) => {
+          // Sobald die Daten geladen sind, Dialog öffnen
+          this.hideLoaderOnSite();
+          const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
+            data: {
+              chapters:  result.chapters,
+              novelId: result._id
+            }
+          });
 
-    // Daten dem Dialog übergeben
-    const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
-      data: {
-        chapters: novelData
-      }
-    });
-
-    dialogRef.afterClosed().subscribe(result => {
-      console.log('The dialog was closed');
-      this.hideLoaderOnSite();
-    });
+          dialogRef.afterClosed().subscribe(() => {
+            console.log('The dialog was closed');
+           this.hideLoaderOnSite();
+          });
+        },
+        error: (err) => {
+          console.error('Error fetching novel data:', err);
+          this.hideLoaderOnSite(); // Fehlerbehandlung und Loader ausblenden
+        }
+      });
   }
 
   bookmarkChapter(): void {
@@ -108,31 +145,5 @@ export class TextPreviewCardComponent {
     catch {
       console.error("Couldnt Bookmark");
     }
-  }
-
-  private createNovelForHotChapter(): void {
-    this.scribbleHubCrawlerService
-      .addNovelToDatabase(this.textSource.novelURL)
-      .subscribe({
-        next: (novel:Novel) => {
-          if(novel) this.hideLoaderOnSite();
-
-          this.novelData = novel;
-        },
-        error: (err) => {
-          console.error(`Backend returned ${err.status}`);
-
-          this.hideLoaderOnSite();
-
-          this.novelData = {
-            _id: "",
-            author: "",
-            chapters: [],
-            description: [],
-            novelURL: "",
-            title: ""
-          };
-        }
-    });
   }
 }
