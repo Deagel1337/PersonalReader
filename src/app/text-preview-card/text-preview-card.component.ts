@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import {Component, effect, Injector, Input} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { PreviewTextPipe } from '../pipes/preview-text.pipe';
@@ -12,6 +12,7 @@ import { HotChapter } from "../model/HotChapter";
 import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
 import {Novel} from "../model/Novel";
 import {ChapterDetails} from "../../common/types";
+import {INovelChapter} from "../model/NovelChapter";
 
 export interface DialogData {
   author: string;
@@ -45,7 +46,10 @@ export class TextPreviewCardComponent {
   novelData?: Novel;
   showLoader: boolean = false;
 
-  constructor(public dialog: MatDialog, private readonly scribbleHubCrawlerService: ScribblehubCrawlerService) {
+  constructor(public dialog: MatDialog,
+              private readonly scribbleHubCrawlerService: ScribblehubCrawlerService,
+              private injector: Injector
+  ) {
   }
 
   hideLoaderOnSite(): void {
@@ -110,34 +114,21 @@ export class TextPreviewCardComponent {
   }
 
   openChapterDialog(): void {
-    // Daten für die Übersicht aus dem Backend holen
-    this.showLoaderOnSite();
+    if(!this.novelData) {
 
-    this.scribbleHubCrawlerService
-      .getNovelWithChapterInfo(this.textSource?.novelURL || "")
-      .subscribe({
-        next: (result: Novel) => {
-          // Sobald die Daten geladen sind, Dialog öffnen
-          this.hideLoaderOnSite();
-          const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
-            data: {
-              chapters:  result.chapters,
-              novelId: result._id
-            }
-          });
-
-          dialogRef.afterClosed().subscribe(() => {
-            console.log('The dialog was closed');
-           this.hideLoaderOnSite();
-          });
-        },
-        error: (err) => {
-          console.error('Error fetching novel data:', err);
-          this.hideLoaderOnSite(); // Fehlerbehandlung und Loader ausblenden
+      // Dialog öffnen, nachdem das Novel gesetzt wurde
+      const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
+        data: {
+          novelURL: this.textSource.novelURL
         }
       });
-  }
 
+      dialogRef.afterClosed().subscribe(() => {
+        console.log('The dialog was closed');
+        this.hideLoaderOnSite(); // Sicherstellen, dass der Loader wieder ausgeblendet wird
+      });
+    }
+  }
   bookmarkChapter(): void {
     try {
 
