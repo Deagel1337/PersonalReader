@@ -1,12 +1,8 @@
-import {Component, OnInit, ViewChild, ElementRef, Input} from '@angular/core';
-import { ScribblehubScrapperService } from '../services/scribblehub-scrapper.service';
-import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
-import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';
-import { ChapterContent } from '../model/chapterContent';
+import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
+import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
+import {CommonModule} from '@angular/common';
+import {Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
-import {Novel} from "../model/Novel";
-import {TextOverviewDialogComponent} from "../text-overview-dialog/text-overview-dialog.component";
 import {INovelChapter} from "../model/NovelChapter";
 
 @Component({
@@ -67,8 +63,7 @@ export class TextReaderComponent implements OnInit {
 
     const animateScroll = () => {
       currentTime += increment;
-      const val = this.easeInOutQuad(currentTime, start, change, duration);
-      element.scrollTop = val;
+      element.scrollTop = this.easeInOutQuad(currentTime, start, change, duration);
 
       if (currentTime < duration) {
         requestAnimationFrame(animateScroll);
@@ -89,7 +84,7 @@ export class TextReaderComponent implements OnInit {
     return `${index}-${paragraph}`;
   }
 
-  async getNextChapterContent() {
+  getNextChapterContent() {
     if(this.nextChapterLink) {
       this.paragraphs = [];
       this.fetchAndSetChapterContent(this.nextChapterLink,this.novelId);
@@ -123,6 +118,7 @@ export class TextReaderComponent implements OnInit {
       },
       error: (err) => {
         console.error('Error fetching novel data:', err);
+        this.paragraphs = ["Failed to fetch chapter data"];
       }
     })
   }
