@@ -1,7 +1,7 @@
-import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
 import {CommonModule} from '@angular/common';
-import {ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {INovelChapter} from "../model/NovelChapter";
 
@@ -20,13 +20,10 @@ import {INovelChapter} from "../model/NovelChapter";
 })
 export class TextReaderComponent implements OnInit {
   @ViewChild('paragraphContainer', { static: false }) paragraphContainer!: ElementRef;
-  paragraphs: string[] = [];
-  chapterURL: string = '';
-  prevChapterLink: string = "";
-  nextChapterLink: string = "";
-  chapterTitle: string = "";
   novelId: string = "";
-
+  chapterURL: string = '';
+  novelChapter: INovelChapter | null = null;
+  loader = false;
   constructor(
     private readonly scribblehubCrawlerService: ScribblehubCrawlerService,
     private readonly route: ActivatedRoute,
@@ -82,9 +79,8 @@ export class TextReaderComponent implements OnInit {
   }
 
   getNextChapterContent() {
-    if(this.nextChapterLink) {
-      this.paragraphs = [];
-      this.fetchAndSetChapterContent(this.nextChapterLink,this.novelId);
+    if(this.novelChapter?.nextChapterURL) {
+      this.fetchAndSetChapterContent(this.novelChapter?.nextChapterURL,this.novelId);
       this.scrollToTop(); // Optional: Scrollen nach dem Laden
     }
     else {
@@ -93,9 +89,8 @@ export class TextReaderComponent implements OnInit {
   }
 
   getPrevChapterContent() {
-    if(this.prevChapterLink) {
-      this.paragraphs = [];
-      this.fetchAndSetChapterContent(this.prevChapterLink, this.novelId);
+    if(this.novelChapter?.prevChapterURL) {
+      this.fetchAndSetChapterContent(this.novelChapter.prevChapterURL, this.novelId);
       this.scrollToTop(); // Optional: Scrollen nach dem Laden
     } else {
       alert("This is the last chapter!")
@@ -103,19 +98,24 @@ export class TextReaderComponent implements OnInit {
   }
 
   private fetchAndSetChapterContent(novelURL: string, novelId: string){
+    this.loader = true;
     this.scribblehubCrawlerService
     .getChapterContent(novelURL, novelId)
     .subscribe({
       next: (result: INovelChapter) => {
-        this.paragraphs = result.chapterContent || [];
-        this.prevChapterLink = result.prevChapterURL || '';
-        this.nextChapterLink = result.nextChapterURL || '';
-        this.chapterTitle = result.chapterTitle;
-        this.novelId = result.novelId || "";
+        this.novelChapter = result;
+        this.loader = false;
       },
       error: (err) => {
         console.error('Error fetching novel data:', err);
-        this.paragraphs = ["Failed to fetch chapter data"];
+        if(!this.novelChapter) {
+          this.novelChapter = {
+            chapterURL: "",
+            chapterTitle: "Not Found",
+            chapterContent:  ["Failed to fetch chapter data"]
+          }
+        }
+
       }
     })
   }
