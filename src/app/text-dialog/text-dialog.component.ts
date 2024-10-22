@@ -49,7 +49,6 @@ export class TextDialogComponent {
   }
 
 
-
   onNoClick(): void {
     this.dialogRef.close();
   }

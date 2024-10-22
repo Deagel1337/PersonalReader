@@ -100,8 +100,7 @@ export class TextBookmarkComponent implements OnInit{
   openDialog(novel:Novel): void {
     const dialogRef = this.dialog.open(TextDialogComponent, {
       data: {
-        author: novel.author,
-        description: novel.description
+        novelURL: novel.novelURL
       },
     });
 
