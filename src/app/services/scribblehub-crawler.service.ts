@@ -84,6 +84,16 @@ export class ScribblehubCrawlerService {
     })
   }
 
+  public deleteBookmark(novelId: string) {
+    this.httpClient.delete(`${this.ROOT_URL}/bookmarks/delete/${novelId}`).subscribe({
+      next: () => {
+        this.getBookmarkedNovels();
+      },
+      error: (error) => {console.error(error)},
+      complete: () => console.log('Completed deleting bookmark')
+    })
+  }
+
   public bookmarkNovel(novelURL: string) {
     return this.httpClient.post<IBookmark[]>(
       `${this.ROOT_URL}/bookmarks/add`,

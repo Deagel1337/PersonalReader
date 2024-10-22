@@ -60,8 +60,8 @@ export class TextBookmarkComponent implements OnInit{
     return crypto.randomUUID();
   }
 
-  deleteEntry(title: string): void {
-
+  deleteEntry(novelId: string): void {
+    this.scribbleHubCrawlerService.deleteBookmark(novelId);
   }
 
   ngOnInit(): void {
