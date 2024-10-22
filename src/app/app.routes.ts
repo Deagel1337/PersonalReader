@@ -10,7 +10,7 @@ export const routes: Routes = [
     { path:'hot-chapters',component: TextViewComponent},
     { path:'home',component: HomeViewComponent},
     { path:'bookmark',component: TextBookmarkComponent},
-    { path:'reader',component: TextReaderComponent},
+    { path:'reader/:novelId/:chapterURL',component: TextReaderComponent},
     { path:'chapter-scrapper',component: ChapterScrapperViewComponent},
     { path:'novel-collection',component: TextBookmarkComponent},
     { path: 'error', component: ErrorPageComponent },

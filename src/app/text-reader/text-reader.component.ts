@@ -1,7 +1,7 @@
 import {Component, ElementRef, Input, OnInit, ViewChild} from '@angular/core';
 import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
 import {CommonModule} from '@angular/common';
-import {Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {INovelChapter} from "../model/NovelChapter";
 
@@ -20,8 +20,6 @@ import {INovelChapter} from "../model/NovelChapter";
 })
 export class TextReaderComponent implements OnInit {
   @ViewChild('paragraphContainer', { static: false }) paragraphContainer!: ElementRef;
-  @Input({required: true}) selectedChapterURL: string = "";
-  @Input({required: true}) selectedNovelURL: string = "";
   paragraphs: string[] = [];
   chapterURL: string = '';
   prevChapterLink: string = "";
@@ -30,20 +28,19 @@ export class TextReaderComponent implements OnInit {
   novelId: string = "";
 
   constructor(
-    private readonly router: Router,
-    private readonly scribblehubCrawlerService: ScribblehubCrawlerService
-  ) {
-    const navigation = this.router.getCurrentNavigation();
-    if (navigation?.extras.state) {
-      console.log(navigation.extras.state)
-      this.chapterURL = navigation.extras.state['header'].chapterURL;
-      this.novelId = navigation.extras.state['header'].novelId;
-    }
-  }
+    private readonly scribblehubCrawlerService: ScribblehubCrawlerService,
+    private readonly route: ActivatedRoute,
+  ) {}
 
   ngOnInit() {
-    // Use textContent if it's valid, otherwise fetch from the service
-     this.fetchAndSetChapterContent(this.chapterURL, this.novelId);
+    this.route.params.subscribe(this.handleRouteParams.bind(this));
+  }
+
+  private handleRouteParams(params: {[key: string]: any}) {
+    const { chapterURL, novelId } = params;
+    this.chapterURL = chapterURL;
+    this.novelId = novelId;
+    this.fetchAndSetChapterContent(this.chapterURL, this.novelId);
   }
 
   scrollToTop(): void {
