@@ -1,4 +1,4 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import {Component, OnInit, ViewChild, ElementRef, Input} from '@angular/core';
 import { ScribblehubScrapperService } from '../services/scribblehub-scrapper.service';
 import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { CommonModule } from '@angular/common';
@@ -24,11 +24,10 @@ import {INovelChapter} from "../model/NovelChapter";
 })
 export class TextReaderComponent implements OnInit {
   @ViewChild('paragraphContainer', { static: false }) paragraphContainer!: ElementRef;
-
-  textContent: string[] | null = [];
+  @Input({required: true}) selectedChapterURL: string = "";
+  @Input({required: true}) selectedNovelURL: string = "";
   paragraphs: string[] = [];
   chapterURL: string = '';
-  idCounter: number = Math.random();
   prevChapterLink: string = "";
   nextChapterLink: string = "";
   chapterTitle: string = "";
@@ -46,34 +45,9 @@ export class TextReaderComponent implements OnInit {
     }
   }
 
-  async ngOnInit() {
+  ngOnInit() {
     // Use textContent if it's valid, otherwise fetch from the service
-      try {
-        await this.fetchAndSetChapterContent(this.chapterURL, this.novelId);
-      } catch (error) {
-        console.error("Error fetching chapter content:", error);
-        this.paragraphs = ["Failed to load content."];
-      }
-  }
-
-  *generateParagraphs(): Generator<string> {
-    for (const element of this.textContent ?? []) {
-      yield element;
-    }
-  }
-
-  renderParagraphs(): void {
-    const generator = this.generateParagraphs();
-    let result = generator.next();
-
-    while (!result.done) {
-      this.paragraphs.push(result.value);
-      result = generator.next();
-    }
-
-    if (this.paragraphs.length === 0) {
-      this.paragraphs.push("Nothing Received");
-    }
+     this.fetchAndSetChapterContent(this.chapterURL, this.novelId);
   }
 
   scrollToTop(): void {
@@ -115,19 +89,28 @@ export class TextReaderComponent implements OnInit {
     return `${index}-${paragraph}`;
   }
 
-  async getNextChapterContent(): Promise<void> {
-    this.paragraphs = [];
-    await this.fetchAndSetChapterContent(this.nextChapterLink,this.novelId);
-    this.scrollToTop(); // Optional: Scrollen nach dem Laden
+  async getNextChapterContent() {
+    if(this.nextChapterLink) {
+      this.paragraphs = [];
+      this.fetchAndSetChapterContent(this.nextChapterLink,this.novelId);
+      this.scrollToTop(); // Optional: Scrollen nach dem Laden
+    }
+    else {
+      alert("This is the newest chapter!");
+    }
   }
 
-  async getPrevChapterContent(): Promise<void> {
-    this.paragraphs = [];
-    await this.fetchAndSetChapterContent(this.prevChapterLink, this.novelId);
-    this.scrollToTop(); // Optional: Scrollen nach dem Laden
+  getPrevChapterContent() {
+    if(this.prevChapterLink) {
+      this.paragraphs = [];
+      this.fetchAndSetChapterContent(this.prevChapterLink, this.novelId);
+      this.scrollToTop(); // Optional: Scrollen nach dem Laden
+    } else {
+      alert("This is the last chapter!")
+    }
   }
 
-  private async fetchAndSetChapterContent(novelURL: string, novelId: string): Promise<void> {
+  private fetchAndSetChapterContent(novelURL: string, novelId: string){
     this.scribblehubCrawlerService
     .getChapterContent(novelURL, novelId)
     .subscribe({
