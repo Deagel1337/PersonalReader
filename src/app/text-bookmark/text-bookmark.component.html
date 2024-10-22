@@ -11,8 +11,10 @@
         <div *ngIf="isINovelChapterArray(novel.chapters)">
           <h4>Chapters</h4>
           <ul>
-            <ng-container *ngFor="let chapter of novel.chapters">
-              <li>{{ chapter.chapterTitle }}</li>
+            <ng-container *ngFor="let chapter of novel.chapters | sortChapters:SortingPreference.ASCENDING">
+              <a [routerLink]="['/reader',novel._id,chapter.chapterURL]">
+                <li>{{ chapter.chapterTitle }}</li>
+              </a>
             </ng-container>
           </ul>
         </div>

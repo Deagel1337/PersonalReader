@@ -12,6 +12,8 @@ import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service
 import {IBookmark} from "../model/Bookmark";
 import {Novel} from "../model/Novel";
 import {INovelChapter} from "../model/NovelChapter";
+import {RouterLink} from "@angular/router";
+import {SortChaptersPipe, SortingPreference} from "../sort-chapters.pipe";
 
 @Component({
   selector: 'app-text-bookmark',
@@ -19,8 +21,10 @@ import {INovelChapter} from "../model/NovelChapter";
   imports: [
     MatListModule,
     CommonModule,
-    CustomLoaderComponent
-],
+    CustomLoaderComponent,
+    RouterLink,
+    SortChaptersPipe
+  ],
   templateUrl: './text-bookmark.component.html',
   styleUrl: './text-bookmark.component.css'
 })
@@ -108,4 +112,6 @@ export class TextBookmarkComponent implements OnInit{
       console.log('The dialog was closed');
     });
   }
+
+  protected readonly SortingPreference = SortingPreference;
 }
