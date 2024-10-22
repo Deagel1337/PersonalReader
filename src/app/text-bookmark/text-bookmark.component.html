@@ -7,7 +7,7 @@
     <ng-container *ngIf="isNovelArray(bookmark.bookmarked)">
       <div *ngFor="let novel of bookmark.bookmarked">
         <div>
-          <img [src]="novel.imageURL" alt="NovelBild"/>
+          <img ngOptimizedImage ngSrc="assets/NovelImage.jpg" width="120" height="150" alt="NovelBild">
           <h5>{{novel.title}}</h5>
           <p>{{novel.author}}</p>
         </div>
@@ -15,11 +15,9 @@
           <button class="custom-button" (click)="openDialog(novel)">
             Description
           </button>
-
           <button class="custom-button" (click)="openChapterDialog(novel)">
             Chapters
           </button>
-
           <button class="custom-button" (click)="deleteEntry(novel._id || '')">
             Delete
           </button>

@@ -1,19 +1,15 @@
 import {Component, effect, OnInit} from '@angular/core';
-import { TextblockService } from '../services/textblock.service';
 import { MatListModule } from '@angular/material/list';
-import { CommonModule } from '@angular/common';
+import {CommonModule, NgOptimizedImage} from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { NovelOverview } from '../model/novelOverviewData';
 import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
 import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
-import {TextBlock} from "../model/textblock";
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {IBookmark} from "../model/Bookmark";
 import {Novel} from "../model/Novel";
-import {INovelChapter} from "../model/NovelChapter";
 import {RouterLink} from "@angular/router";
-import {SortChaptersPipe, SortingPreference} from "../sort-chapters.pipe";
 
 @Component({
   selector: 'app-text-bookmark',
@@ -23,12 +19,13 @@ import {SortChaptersPipe, SortingPreference} from "../sort-chapters.pipe";
     CommonModule,
     CustomLoaderComponent,
     RouterLink,
-    SortChaptersPipe
+    NgOptimizedImage,
   ],
   templateUrl: './text-bookmark.component.html',
-  styleUrl: './text-bookmark.component.css'
+  styleUrl: './text-bookmark.component.css',
+  providers: [ScribblehubCrawlerService]
 })
-// TO-DO: Diese Komponente soll noch in die TextNovelsComponent umbennant werden.
+// TO-DO: Diese Komponente soll noch in die TextNovelsComponent umbenannt werden.
 export class TextBookmarkComponent implements OnInit{
   novels: NovelOverview[] = [];
   showLoader: boolean = true;
@@ -76,7 +73,7 @@ export class TextBookmarkComponent implements OnInit{
       }
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe(() => {
       console.log('The dialog was closed');
       this.hideLoaderOnSite();
     });
@@ -89,10 +86,9 @@ export class TextBookmarkComponent implements OnInit{
       },
     });
 
-    dialogRef.afterClosed().subscribe(result => {
+    dialogRef.afterClosed().subscribe(() => {
       console.log('The dialog was closed');
     });
   }
 
-  protected readonly SortingPreference = SortingPreference;
 }
