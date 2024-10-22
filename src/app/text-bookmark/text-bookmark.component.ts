@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import {Component, effect, OnInit} from '@angular/core';
 import { TextblockService } from '../services/textblock.service';
 import { MatListModule } from '@angular/material/list';
 import { CommonModule } from '@angular/common';
@@ -8,6 +8,10 @@ import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overvi
 import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
 import {TextBlock} from "../model/textblock";
+import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
+import {IBookmark} from "../model/Bookmark";
+import {Novel} from "../model/Novel";
+import {INovelChapter} from "../model/NovelChapter";
 
 @Component({
   selector: 'app-text-bookmark',
@@ -25,8 +29,16 @@ export class TextBookmarkComponent implements OnInit{
   novels: NovelOverview[] = [];
   novelUUIDs: { [key: string]: string } = {};
   showLoader: boolean = false;
+  bookmarkedChapters: IBookmark[] = [];
 
-  constructor(public dialog: MatDialog,private textBlockService: TextblockService){}
+  constructor(public dialog: MatDialog,private scribbleHubCrawlerService: ScribblehubCrawlerService){
+    effect(()=>{
+      const bookmarkedNovels = this.scribbleHubCrawlerService.bookmarkedNovels();
+      if(bookmarkedNovels){
+        this.bookmarkedChapters = bookmarkedNovels;
+      }
+    });
+  }
 
   hideLoaderOnSite(): void {
     this.showLoader = false;
@@ -49,29 +61,23 @@ export class TextBookmarkComponent implements OnInit{
   }
 
   deleteEntry(title: string): void {
-    this.textBlockService.deleteBookMarkNovel(title).subscribe({
-      next: (value) => console.log(value),
-      error: (err) => console.error(err)
-    });
-    document.getElementById(this.novelUUIDs[title])?.remove();
+
   }
 
   ngOnInit(): void {
-    this.textBlockService.getBookMarkNovels().subscribe({
-      next: (data: NovelOverview[]) =>{
-        this.novels = data;
-      },
-      error: (err) => {
-        console.error(err)
-      },
-    });
-    this.novels.forEach((novel) => {
-      this.novelUUIDs[novel.title]=this.createUUID();
-    });
+    this.scribbleHubCrawlerService.getBookmarkedNovels();
   }
 
 
-  async openChapterDialog(novel: NovelOverview): Promise<void> {
+  isNovelArray(arr: string[] | Novel[]): arr is Novel[] {
+    return (arr as Novel[])[0].title !== undefined;
+  }
+
+  isINovelChapterArray(arr: string[] | INovelChapter[]): arr is INovelChapter[] {
+    return (arr as INovelChapter[])[0]?.chapterTitle !== undefined;
+  }
+
+  async openChapterDialog(novel: Novel): Promise<void> {
 
     // Daten für die Übersicht aus dem Backend holen
     this.showLoaderOnSite();
@@ -81,7 +87,7 @@ export class TextBookmarkComponent implements OnInit{
 
     const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
       data: {
-        chapters: novel.chapterLinks,
+        chapters: novel.chapters,
       }
     });
 
@@ -91,7 +97,7 @@ export class TextBookmarkComponent implements OnInit{
     });
   }
 
-  openDialog(novel:NovelOverview): void {
+  openDialog(novel:Novel): void {
     const dialogRef = this.dialog.open(TextDialogComponent, {
       data: {
         author: novel.author,

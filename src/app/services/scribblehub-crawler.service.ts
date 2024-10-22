@@ -76,6 +76,14 @@ export class ScribblehubCrawlerService {
     })
   }
 
+  public getBookmarkedNovels() {
+    this.httpClient.get<IBookmark[]>(`${this.ROOT_URL}/bookmarks/all`).subscribe({
+      next: (bookmarkedNovels) => this.bookmarkedNovels.set(bookmarkedNovels),
+      error: (error) => console.error(error),
+      complete: () => console.log('Completed fetching bookmarked novels')
+    })
+  }
+
   public bookmarkNovel(novelURL: string) {
     return this.httpClient.post<IBookmark[]>(
       `${this.ROOT_URL}/bookmarks/add`,
