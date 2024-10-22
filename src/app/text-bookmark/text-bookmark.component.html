@@ -11,11 +11,9 @@
         openChapterDialog:openChapterDialog,
         deleteEntry:deleteEntry
         }">
-            <div>
-              <button mat-flat-button  (click)="openDialog(novel)">Description</button>
-              <button mat-flat-button  (click)="openChapterDialog(novel)">Chapters</button>
-              <button mat-flat-button  (click)="deleteEntry(novel._id || '')">Delete</button>
-            </div>
+              <button class="custom-button" (click)="openDialog(novel)">Description</button>
+              <button class="custom-button" (click)="openChapterDialog(novel)">Chapters</button>
+              <button class="custom-button" (click)="deleteEntry(novel._id || '')">Delete</button>
           </app-novel-card>
       </div>
     </ng-container>
