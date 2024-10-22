@@ -1,9 +1,10 @@
 import {Injectable, signal} from '@angular/core';
-import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpParams, HttpResponse} from '@angular/common/http';
 import { HotChapter} from "../model/HotChapter";
 import {Novel} from "../model/Novel";
 import {Observable} from "rxjs";
 import {INovelChapter} from "../model/NovelChapter";
+import {IBookmark} from "../model/Bookmark";
 
 @Injectable({
   providedIn: 'root'
@@ -14,6 +15,8 @@ export class ScribblehubCrawlerService {
   userSelectedNovel = signal<Novel | null>(null);
   novelWithChapterInfo = signal<Novel | null>(null);
   novelWithChapterContent = signal<INovelChapter | null>(null);
+  bookmarkedNovels = signal<IBookmark[] | null>(null);
+
   readerComponentInfo = signal<{
     novelURL: string;
     chapterURL: string;
@@ -58,7 +61,6 @@ export class ScribblehubCrawlerService {
     })
   }
 
-  // TODO: Der Pfadweg wird nicht gefunden. Nächster Schritt für nächstes Mal
   public getChapterContent(chapterURL: string, novelId: string): Observable<INovelChapter> {
     const encodedChapterURL = encodeURIComponent(chapterURL);
     return this.httpClient.get<INovelChapter>(`${this.ROOT_URL}/novel-chapters/chapter-with-content/${novelId}?chapterURL=${encodedChapterURL}`);
@@ -72,5 +74,33 @@ export class ScribblehubCrawlerService {
       },
       complete:() => console.log('Completed fetching novel with chapter content')
     })
+  }
+
+  public bookmarkNovel(novelURL: string) {
+    return this.httpClient.post<IBookmark[]>(
+      `${this.ROOT_URL}/bookmarks/add`,
+      { novelURL: novelURL },
+      { observe: 'response' });
+  }
+
+  public setBookmarkNovel(novelURL: string) {
+    this.bookmarkNovel(novelURL).subscribe({
+      next: (response: HttpResponse<IBookmark[]>) => {
+        const statusCode = response.status;
+        if (statusCode === 200) {
+          alert("Bookmark list retrieved successfully!");
+        } else if (statusCode === 201) {
+          alert("Novel bookmarked successfully!");
+        }
+        this.bookmarkedNovels.set(response.body || []);
+      },
+      error: (error) => {
+        alert("Bookmarking failed!");
+        console.error(error);
+      },
+      complete: () => {
+        console.log("Bookmark addition process completed");
+      },
+    });
   }
 }

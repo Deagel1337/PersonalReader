@@ -13,6 +13,7 @@ import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.servi
 import {Novel} from "../model/Novel";
 import {ChapterDetails} from "../../common/types";
 import {INovelChapter} from "../model/NovelChapter";
+import {IBookmark} from "../model/Bookmark";
 
 export interface DialogData {
   author?: string;
@@ -46,11 +47,18 @@ export class TextPreviewCardComponent {
   }
   novelData?: Novel;
   showLoader: boolean = false;
+  bookmarkedNovels: IBookmark[] | null = null;
 
   constructor(public dialog: MatDialog,
               private readonly scribbleHubCrawlerService: ScribblehubCrawlerService,
               private injector: Injector
   ) {
+    effect(() => {
+      const bookmarkedNovels: IBookmark[] = this.scribbleHubCrawlerService.bookmarkedNovels() || [];
+      if(bookmarkedNovels.length > 0) {
+        this.bookmarkedNovels = bookmarkedNovels;
+      }
+    });
   }
 
   hideLoaderOnSite(): void {
@@ -92,7 +100,7 @@ export class TextPreviewCardComponent {
 
   bookmarkChapter(): void {
     try {
-
+      this.scribbleHubCrawlerService.setBookmarkNovel(this.textSource.novelURL);
     }
     catch {
       console.error("Couldnt Bookmark");
