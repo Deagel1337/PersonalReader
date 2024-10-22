@@ -17,10 +17,6 @@ export class ScribblehubCrawlerService {
   novelWithChapterContent = signal<INovelChapter | null>(null);
   bookmarkedNovels = signal<IBookmark[] | null>(null);
 
-  readerComponentInfo = signal<{
-    novelURL: string;
-    chapterURL: string;
-  } | null>(null);
   constructor(private readonly httpClient:HttpClient) { }
 
   public getHotChapters() {

@@ -7,5 +7,5 @@ export interface Novel {
   author: string;
   description: string[],
   chapters: string[] | INovelChapter[],
-  imageURL?: string;
+  imageUrl?: string;
 }

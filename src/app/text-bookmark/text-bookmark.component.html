@@ -3,25 +3,20 @@
 </ng-container>
 <h1>Bookmark</h1>
 <mat-list>
-  <div class="bookmark-entry" *ngFor="let bookmark of bookmarkedChapters">
+  <div class="text-bookmark-card-container" *ngFor="let bookmark of bookmarkedChapters">
     <ng-container *ngIf="isNovelArray(bookmark.bookmarked)">
       <div *ngFor="let novel of bookmark.bookmarked">
-        <div>
-          <img ngOptimizedImage ngSrc="assets/NovelImage.jpg" width="120" height="150" alt="NovelBild">
-          <h5>{{novel.title}}</h5>
-          <p>{{novel.author}}</p>
-        </div>
-        <div class="button-action">
-          <button class="custom-button" (click)="openDialog(novel)">
-            Description
-          </button>
-          <button class="custom-button" (click)="openChapterDialog(novel)">
-            Chapters
-          </button>
-          <button class="custom-button" (click)="deleteEntry(novel._id || '')">
-            Delete
-          </button>
-        </div>
+        <app-novel-card [novel]="novel" [buttonFunctions]="{
+        openDialog:openDialog,
+        openChapterDialog:openChapterDialog,
+        deleteEntry:deleteEntry
+        }">
+            <div>
+              <button mat-flat-button  (click)="openDialog(novel)">Description</button>
+              <button mat-flat-button  (click)="openChapterDialog(novel)">Chapters</button>
+              <button mat-flat-button  (click)="deleteEntry(novel._id || '')">Delete</button>
+            </div>
+          </app-novel-card>
       </div>
     </ng-container>
   </div>

@@ -1,0 +1,8 @@
+.text-bookmark-card-container {
+  display: grid;
+  grid-template-columns: repeat(4,0.25fr);
+  grid-template-rows: repeat(2, 0.5fr);
+  align-self: stretch;
+  grid-gap: 1rem;
+}
+

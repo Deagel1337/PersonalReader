@@ -10,6 +10,8 @@ import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service
 import {IBookmark} from "../model/Bookmark";
 import {Novel} from "../model/Novel";
 import {RouterLink} from "@angular/router";
+import {NovelCardComponent} from "../novel-card/novel-card.component";
+import {MatButton} from "@angular/material/button";
 
 @Component({
   selector: 'app-text-bookmark',
@@ -20,6 +22,8 @@ import {RouterLink} from "@angular/router";
     CustomLoaderComponent,
     RouterLink,
     NgOptimizedImage,
+    NovelCardComponent,
+    MatButton,
   ],
   templateUrl: './text-bookmark.component.html',
   styleUrl: './text-bookmark.component.css',
@@ -62,7 +66,7 @@ export class TextBookmarkComponent implements OnInit{
     return (arr as Novel[])[0].title !== undefined;
   }
 
-  async openChapterDialog(novel: Novel): Promise<void> {
+  openChapterDialog(novel: Novel): void {
 
     // Daten für die Übersicht aus dem Backend holen
     if(this.novels) this.hideLoaderOnSite();
