@@ -31,8 +31,7 @@ import {SortChaptersPipe, SortingPreference} from "../sort-chapters.pipe";
 // TO-DO: Diese Komponente soll noch in die TextNovelsComponent umbennant werden.
 export class TextBookmarkComponent implements OnInit{
   novels: NovelOverview[] = [];
-  novelUUIDs: { [key: string]: string } = {};
-  showLoader: boolean = false;
+  showLoader: boolean = true;
   bookmarkedChapters: IBookmark[] = [];
 
   constructor(public dialog: MatDialog,private scribbleHubCrawlerService: ScribblehubCrawlerService){
@@ -40,6 +39,7 @@ export class TextBookmarkComponent implements OnInit{
       const bookmarkedNovels = this.scribbleHubCrawlerService.bookmarkedNovels();
       if(bookmarkedNovels){
         this.bookmarkedChapters = bookmarkedNovels;
+        this.hideLoaderOnSite()
       }
     });
   }
@@ -48,23 +48,12 @@ export class TextBookmarkComponent implements OnInit{
     this.showLoader = false;
   }
 
-  openOverviewDialog(novel: TextBlock): void{
-    // const dialogRef = this.dialog.open(TextBookmarkComponent,{
-    //   data:{
-
-    //   }
-    // })
-  }
-
   showLoaderOnSite(): void {
     this.showLoader = true;
   }
 
-  createUUID(): `${string}-${string}-${string}-${string}-${string}` {
-    return crypto.randomUUID();
-  }
-
   deleteEntry(novelId: string): void {
+    this.showLoaderOnSite();
     this.scribbleHubCrawlerService.deleteBookmark(novelId);
   }
 
@@ -72,26 +61,18 @@ export class TextBookmarkComponent implements OnInit{
     this.scribbleHubCrawlerService.getBookmarkedNovels();
   }
 
-
   isNovelArray(arr: string[] | Novel[]): arr is Novel[] {
     return (arr as Novel[])[0].title !== undefined;
-  }
-
-  isINovelChapterArray(arr: string[] | INovelChapter[]): arr is INovelChapter[] {
-    return (arr as INovelChapter[])[0]?.chapterTitle !== undefined;
   }
 
   async openChapterDialog(novel: Novel): Promise<void> {
 
     // Daten für die Übersicht aus dem Backend holen
-    this.showLoaderOnSite();
     if(this.novels) this.hideLoaderOnSite();
     // Daten dem Dialog übergeben
-
-
     const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
       data: {
-        chapters: novel.chapters,
+        novelURL: novel.novelURL,
       }
     });
 
