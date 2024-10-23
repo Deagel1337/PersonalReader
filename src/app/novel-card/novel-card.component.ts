@@ -35,7 +35,6 @@ export class NovelCardComponent {
     novelURL: "",
     title: ""
   };
-
   @Input() buttonFunctions: {
     openDialog: (novel: Novel) => void,
     openChapterDialog: (novel: Novel) => void,

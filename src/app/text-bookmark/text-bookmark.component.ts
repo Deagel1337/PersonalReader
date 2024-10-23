@@ -36,7 +36,7 @@ export class TextBookmarkComponent implements OnInit{
   bookmarkedChapters: IBookmark[] = [];
 
   @ViewChild('bookmarks',{static: false}) bookmarks!: ElementRef;
-  isActiveBookmark: boolean = false;
+  isActiveBookmark: boolean = true;
 
   constructor(
     public dialog: MatDialog,
@@ -58,23 +58,28 @@ export class TextBookmarkComponent implements OnInit{
     const content = this.bookmarks.nativeElement;
 
     if (this.isActiveBookmark) {
-      // Zuerst die Höhe auf 0 setzen, bevor die Animation startet
+      // Zuerst Höhe auf 0px, dann scrollHeight setzen
       this.renderer.setStyle(content, 'height', '0px');
 
-      // Kleinen Timeout setzen, um die Änderung korrekt anzuwenden
+      // Timeout setzen, um die Änderungen korrekt anzuwenden
       setTimeout(() => {
         const scrollHeight = content.scrollHeight + 'px';
         this.renderer.setStyle(content, 'height', scrollHeight);
-      }, 10);
+      }, 50);
 
-      // Entferne die collapsed Klasse, um von unten zu öffnen
+      // Klassen anpassen
       this.renderer.removeClass(content, 'collapsed');
       this.renderer.addClass(content, 'expanded');
     } else {
-      // Höhe wieder auf 0px setzen, um das Element zu schließen
-      this.renderer.setStyle(content, 'height', '0px');
+      // Höhe auf den aktuellen Wert setzen, bevor sie auf 0px reduziert wird
+      this.renderer.setStyle(content, 'height', content.scrollHeight + 'px');
 
-      // Füge die collapsed Klasse hinzu, um von unten zu schließen
+      // Timeout, um die Transition zu starten
+      setTimeout(() => {
+        this.renderer.setStyle(content, 'height', '0px');
+      }, 50);
+
+      // Klassen anpassen
       this.renderer.removeClass(content, 'expanded');
       this.renderer.addClass(content, 'collapsed');
     }
@@ -108,13 +113,13 @@ export class TextBookmarkComponent implements OnInit{
   }
 
   openChapterDialog(novel: Novel): void {
-
     // Daten für die Übersicht aus dem Backend holen
     if(this.novels) this.hideLoaderOnSite();
     // Daten dem Dialog übergeben
     const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
       data: {
         novelURL: novel.novelURL,
+        novel: novel,
       }
     });
 
@@ -126,14 +131,11 @@ export class TextBookmarkComponent implements OnInit{
 
   openDialog(novel:Novel): void {
     const dialogRef = this.dialog.open(TextDialogComponent, {
-      data: {
-        novelURL: novel.novelURL
-      },
+      data: novel.description,
     });
 
     dialogRef.afterClosed().subscribe(() => {
       console.log('The dialog was closed');
     });
   }
-
 }

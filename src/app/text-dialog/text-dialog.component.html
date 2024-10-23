@@ -1,12 +1,11 @@
-<ng-container *ngIf="loader">
-  <app-custom-loader/>
-</ng-container>
 <div class="dialog-container">
   <h2 mat-dialog-title class="dialog-title">Description</h2>
   <mat-dialog-content class="dialog-content">
       <p class="dialog-description-title">Description:</p>
-      <p class="dialog-description-text">
-          {{ novelDescription }}
-      </p>
+      <ng-container *ngFor="let paragraph of novelDescription">
+        <p class="dialog-description-text">
+          {{ paragraph }}
+        </p>
+      </ng-container>
   </mat-dialog-content>
 </div>

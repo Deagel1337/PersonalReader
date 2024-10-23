@@ -33,20 +33,19 @@
 
 .content {
   overflow: hidden;
-  transition: height 0.5s ease-in, transform 0.5s ease-in;
-  transform-origin: bottom;
+  transition: height 0.5s ease-in-out, transform 0.5s ease-in-out;
+  transform-origin: bottom; /* Ursprung der Animation bleibt unten */
 }
 
 .content.collapsed {
   height: 0;
-  transform: translateY(100%);
+  transform: scaleY(0); /* Element auf Höhe 0 skalieren */
 }
 
 .content.expanded {
+  transform: scaleY(1); /* Element wird auf volle Höhe skalieren */
   height: auto;
-  transform: translateY(0);
 }
-
 
 /* Custom Button */
 
