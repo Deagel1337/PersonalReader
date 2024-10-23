@@ -1,18 +1,18 @@
 <ng-container *ngIf="showLoader">
   <app-custom-loader/>
 </ng-container>
-<h1>Bookmark</h1>
-<div class="text-bookmark-card-container" *ngFor="let bookmark of bookmarkedChapters">
+<button (click)="toggleBookmarks()" class="collapsible">Bookmark</button>
+<div #bookmarks class="text-bookmark-card-container content" *ngFor="let bookmark of bookmarkedChapters" >
   <ng-container *ngIf="isNovelArray(bookmark.bookmarked)">
     <div *ngFor="let novel of bookmark.bookmarked">
-      <app-novel-card [novel]="novel" [buttonFunctions]="{
-      openDialog:openDialog,
-      openChapterDialog:openChapterDialog,
-      deleteEntry:deleteEntry
-      }">
-            <button class="custom-button" (click)="openDialog(novel)">Description</button>
-            <button class="custom-button" (click)="openChapterDialog(novel)">Chapters</button>
-            <button class="custom-button" (click)="deleteEntry(novel._id || '')">Delete</button>
+        <app-novel-card [novel]="novel" [buttonFunctions]="{
+          openDialog:openDialog,
+          openChapterDialog:openChapterDialog,
+          deleteEntry:deleteEntry
+        }">
+          <button class="custom-button" (click)="openDialog(novel)">Description</button>
+          <button class="custom-button" (click)="openChapterDialog(novel)">Chapters</button>
+          <button class="custom-button" (click)="deleteEntry(novel._id || '')">Delete</button>
         </app-novel-card>
     </div>
   </ng-container>

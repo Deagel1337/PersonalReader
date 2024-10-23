@@ -1,4 +1,4 @@
-import {Component, effect, OnInit} from '@angular/core';
+import {Component, effect, ElementRef, OnInit, ViewChild, Renderer2} from '@angular/core';
 import { MatListModule } from '@angular/material/list';
 import {CommonModule, NgOptimizedImage} from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
@@ -35,14 +35,43 @@ export class TextBookmarkComponent implements OnInit{
   showLoader: boolean = true;
   bookmarkedChapters: IBookmark[] = [];
 
-  constructor(public dialog: MatDialog,private scribbleHubCrawlerService: ScribblehubCrawlerService){
+  @ViewChild('bookmarks',{static: false}) bookmarks!: ElementRef;
+  isActiveBookmark: boolean = false;
+
+  constructor(
+    public dialog: MatDialog,
+    private scribbleHubCrawlerService: ScribblehubCrawlerService,
+    private renderer: Renderer2
+  ){
     effect(()=>{
       const bookmarkedNovels = this.scribbleHubCrawlerService.bookmarkedNovels();
+
       if(bookmarkedNovels){
         this.bookmarkedChapters = bookmarkedNovels;
         this.hideLoaderOnSite()
       }
     });
+  }
+
+  toggleBookmarks() {
+    this.isActiveBookmark = !this.isActiveBookmark;
+    const content = this.bookmarks.nativeElement;
+
+    if (this.isActiveBookmark) {
+      // Klasse "expanded" anwenden und "collapsed" entfernen
+      this.renderer.removeClass(content, 'collapsed');
+      this.renderer.addClass(content, 'expanded');
+
+      // Höhe auf die tatsächliche scrollHeight setzen
+      this.renderer.setStyle(content, 'height', content.scrollHeight + 'px');
+    } else {
+      // Klasse "collapsed" anwenden und "expanded" entfernen
+      this.renderer.removeClass(content, 'expanded');
+      this.renderer.addClass(content, 'collapsed');
+
+      // Höhe auf 0px setzen, um das Element zu verstecken
+      this.renderer.setStyle(content, 'height', '0px');
+    }
   }
 
   hideLoaderOnSite(): void {
@@ -59,6 +88,12 @@ export class TextBookmarkComponent implements OnInit{
   }
 
   ngOnInit(): void {
+    // Initial height setup
+    if (this.bookmarks) {
+      const content = this.bookmarks.nativeElement;
+      const height = this.isActiveBookmark ? content.scrollHeight + 'px' : '0px';
+      this.renderer.setStyle(content, 'height', height);
+    }
     this.scribbleHubCrawlerService.getBookmarkedNovels();
   }
 

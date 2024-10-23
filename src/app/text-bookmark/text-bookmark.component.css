@@ -7,6 +7,46 @@
   margin-right: 10px;
 }
 
+/* Collapsable */
+.collapsible {
+  background-color: #616161;
+  color: white;
+  cursor: pointer;
+  font-size: 50px;
+  margin-left: 10px;
+  margin-top: 10px;
+  padding-left: 5px;
+  margin-bottom: 10px;
+  padding-right: 5px;
+  border-radius: 5px;
+  width: fit-content;
+  display: flex; /* Use Flexbox */
+  justify-content: space-between; /* Ensure space between text and icon */
+  align-items: center; /* Center vertically */
+}
+
+.active, .collapsible:hover {
+  background-color: #757575;
+  transform: scale(1.1);
+  transition: background-color ease-out 0.5s, transform 0.5s ease;
+}
+
+.content {
+  overflow: hidden;
+  transition: height 0.5s ease-in, transform 0.5s ease-in;
+  transform-origin: bottom; /* Animation von unten */
+}
+.content.collapsed {
+  transform: translateY(100%); /* Nach oben schieben */
+  height: 0;
+}
+
+.content.expanded {
+  transform: translateY(0); /* Zurück zu normal */
+  height: auto; /* Höhe automatisch an den Inhalt anpassen */
+}
+
+
 /* Custom Button */
 
 .custom-button {
