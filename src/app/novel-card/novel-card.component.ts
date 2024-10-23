@@ -8,6 +8,8 @@ import {
   MatCardImage,
   MatCardMdImage
 } from "@angular/material/card";
+import {MatTooltip} from "@angular/material/tooltip";
+import {PreviewTextPipe} from "../pipes/preview-text.pipe";
 
 @Component({
   selector: 'app-novel-card',
@@ -18,7 +20,9 @@ import {
     MatCardContent,
     MatCardActions,
     MatCardImage,
-    MatCardMdImage
+    MatCardMdImage,
+    MatTooltip,
+    PreviewTextPipe
   ],
   templateUrl: './novel-card.component.html',
   styleUrl: './novel-card.component.css',
