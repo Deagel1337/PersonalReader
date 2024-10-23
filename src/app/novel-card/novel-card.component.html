@@ -1,8 +1,8 @@
 <mat-card class="novel-card" appearance="raised">
   <img mat-card-image class="novel-image" [src]="novel.imageUrl" alt="Novel">
   <mat-card-content class="novel-card-content">
-      <p [matTooltip]="novel.title" >{{ novel.title | previewText: 20}}</p>
-      <p [matTooltip]="novel.author">{{novel.author | previewText: 40}}</p>
+      <p [matTooltip]="novel.title" matTooltipPosition="above" matTooltipShowDelay="500">{{ novel.title | previewText: 20}}</p>
+      <p [matTooltip]="novel.author" matTooltipPosition="above" matTooltipShowDelay="500">{{novel.author | previewText: 40}}</p>
   </mat-card-content>
   <mat-card-actions class="novel-actions">
     <ng-content/>
