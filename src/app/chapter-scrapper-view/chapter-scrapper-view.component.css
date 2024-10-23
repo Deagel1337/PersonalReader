@@ -1,102 +1,78 @@
-.chapter-scrapper-view-header {
-    text-align: center;
-    color: beige;
-}
-
-.chapter-scrapper-view-form {
-    display: flex;
-    align-content: center;
-    justify-content: center;
-}
-
-.chapter-scrapper-view-container {
-    display: flex;
-    flex-direction: column;
-    background-color: grey;
-    opacity: 50%;
-    border: 1px solid black;
-    border-radius: 5px;
-    align-self: center;
-    width: 50%;
-    height: 50%;
-}
-
-.chapter-scrapper-view-form {
-    display: flex;
-    flex-direction: column;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    -webkit-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-    margin-top: 10px;
-    border-radius: 5px;
-    text-align: center;
-    font-family: Verdana, Geneva, Tahoma, sans-serif;
-}
-
-.chapter-scrapper-view-form > a {
-    display: flex;
-    flex-direction: column;
-    flex-basis: content;
-    text-decoration: none;
-    color: beige;
-    font-size: larger;
-    background-color: inherit;
-}
-
-.chapter-scrapper-view-form > a:hover {
-    color:white;
-    font-size: x-large;
-    box-shadow: 0px 0px 20px 20px #306fe5;
-    border-radius: 5px;
-    width:120%;
-    height: 120%;
-    transform: translate(-10%);
-}
-
-.chapter-scrapper-view-container > input, button {
-    position:absolute;
-    top:40%;
-}
-
-.chapter-scrapper-view-container > input {
-    width:30%;
-    align-self: center;
-    margin-bottom: 5px;
-    top: 35%;
-    border-radius: 5px;
-    border: 2px solid ;
-    background: transparent;
-    transition: border-color 0.2s;
-    background-color: linear-gradient(#4975ddea,#FFF);
-    font-size: 20px;
-    height: 30px;
-
-  &::placeholder {
-    color: transparent;
-  }
-}
-
-.chapter-scrapper-view-container > button {
-    align-self: center;
-    width: 30.5%;
-    background-color: #FFF;
-    border-radius: 5px;
-    height: 5%;
+/* Haupt-Container auf Bildschirm zentrieren */
+:host {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  width: 100%;
+  background-color: #424242; /* Hintergrundfarbe der gesamten App */
 }
 
 .chapter-scrapper-view-component {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto; /* Reihen für Headline, Input/Paragraph und Button */
+  width: 80%;
+  max-width: 600px;
+  height: 50vh;
+  border: 1px solid #282828; /* Leicht dunkler Rand */
+  border-radius: 8px;
+  background-color: #5c5c5c; /* Kontrastfarbe */
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Schatten für leichten 3D-Effekt */
 }
 
-.yoink-button a {
-    text-decoration: none;
-    color:black;
+/* Headline */
+h2.chapter-scrapper-view-headline {
+  color: #FFFFFF;
+  text-align: center;
+  margin: 0;
 }
 
+/* Container für Input, Paragraph und Button */
+.chapter-scrapper-view-container {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Verteilt Input und Button oben und unten */
+  gap: 10px;
+  max-width: 100%;
+  background-color: #4c4c4c;
+  padding: 10px;
+  border-radius: 5px;
+}
+
+/* Input-Feld */
+#chapterInput {
+  width: 100%;
+  padding: 8px;
+  border: 1px solid #333;
+  border-radius: 5px;
+  background-color: #333;
+  color: #e0e0e0;
+  box-sizing: border-box;
+}
+
+/* Paragraph unter dem Input */
+.chapter-scrapper-view-paragraph {
+  color: #e0e0e0;
+  font-size: 1.1rem;
+  text-align: center;
+  margin: 0;
+}
+
+/* Button */
+.yoink-button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  background-color: #6d6d6d;
+  color: #ffffff;
+  font-size: 1rem;
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+/* Hover-Effekt für Button */
 .yoink-button:hover {
-    background-color: aliceblue;
+  background-color: #8d8d8d;
 }

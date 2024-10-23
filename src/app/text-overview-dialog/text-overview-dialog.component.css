@@ -1,41 +1,78 @@
-.overview-container li {
-    list-style: none;
-    background-color: white;
-    width: 68%;
-    border-radius: 5px;
-    margin-bottom: 5px;
-    opacity: 30%;
+/*TO-DO Styles anpassen(Der Dialog mit den Chaptern sieht noch nicht passend aus)*/
 
+/* Dialog Styles */
+.dialog-container {
+  background-color: #424242; /* Hintergrundfarbe passend zur Anwendung */
+  color: white; /* Schriftfarbe */
+  border-radius: 5px; /* Abgerundete Ecken auf 5px */
+  padding: 20px; /* Polsterung innerhalb des Dialogs */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Schatten für Tiefe */
 }
 
-.overview-container ul {
-    padding-inline-start: 0%;
+.dialog-title {
+  text-align: center; /* Zentrieren des Titels */
+  margin: 0; /* Entfernt den Standard-Margin */
 }
 
-.overview-container ul li a {
-    text-decoration: none;
-    color: black;
-    align-self: center;
-    font-size: 30px;
-    text-align: center;
-    
+.dialog-content {
+  margin-top: 15px; /* Abstand über dem Inhalt */
+  display: flex;
+  flex-direction: column; /* Vertikale Anordnung der Elemente */
 }
 
-.overview-container ul li a:hover {
-    font-size: 35px;
-    box-shadow: 5px;
+/* Description Styles */
+.dialog-description-title {
+  font-weight: bold; /* Fettdruck für die Beschreibung */
+  margin-bottom: 5px; /* Abstand unter der Überschrift */
 }
 
-.overview-container h2 {
-    opacity: 100%;
-    text-align: center;
+.dialog-description-text {
+  color: #e0e0e0; /* Hellere Farbe für den Beschreibungstext */
+  line-height: 1.5; /* Bessere Lesbarkeit durch mehr Zeilenhöhe */
+  word-wrap: break-word; /* Wörter brechen, wenn sie zu lang sind */
 }
 
-.overview-container li h4 {
-    color: black;
-    padding-inline-start: 2em;
+/* Overview Container Styles */
+.overview-container {
+  max-width: 800px; /* Maximale Breite für den Container */
 }
 
-.text-overview-header {
-    text-align: center;
+/* List Styles */
+.overview-content {
+  margin-top: 15px; /* Abstand über dem Inhalt */
+  overflow: hidden; /* Versteckt die Scrollbar */
+}
+
+/* Kapitel-Liste mit max-height */
+.chapter-list {
+  max-height: 300px; /* Maximale Höhe, um den Overflow zu zeigen */
+  overflow-y: auto; /* Erlaubt vertikales Scrollen */
+}
+
+/* Für WebKit-Browser (Chrome, Safari) */
+.chapter-list::-webkit-scrollbar {
+  display: none; /* Versteckt die Scrollbar */
+}
+
+/* Stil für Links in der Liste */
+.chapter-list a {
+  color: white; /* Schriftfarbe für die Links */
+  text-decoration: none; /* Keine Unterstreichung */
+}
+
+.chapter-list a:hover {
+  text-decoration: underline; /* Unterstreichung beim Hover */
+}
+
+::-webkit-scrollbar {
+  display: none; /* Versteckt die Scrollbar */
+}
+
+h4.chapter-list {
+  width: fit-content;
+}
+
+ul.chapter-list {
+  width: fit-content;
+  text-decoration: none;
 }

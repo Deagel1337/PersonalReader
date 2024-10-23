@@ -1,10 +1,9 @@
 import { Component, Inject } from '@angular/core';
-import {MatButtonModule } from '@angular/material/button';
-import { MatDialogActions, 
-  MatDialogClose, 
+import { MatDialogActions,
+  MatDialogClose,
   MatDialogContent,
-  MatDialogRef, 
-  MatDialogTitle, 
+  MatDialogRef,
+  MatDialogTitle,
   MAT_DIALOG_DATA, } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
@@ -17,7 +16,6 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
     MatDialogContent,
     MatDialogActions,
     MatDialogClose,
-    MatButtonModule,
     RouterLink,
     RouterLinkActive,
     RouterOutlet,
@@ -30,11 +28,9 @@ export class TextOverviewDialogComponent {
   showLoader: boolean = true;
 
   constructor(
-    public dialogRef: MatDialogRef<TextOverviewDialogComponent>, 
+    public dialogRef: MatDialogRef<TextOverviewDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: any
   ) {
-    if(data) {
-    }
   }
 
   onNoClick(): void {

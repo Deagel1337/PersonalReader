@@ -1,23 +1,31 @@
 import { Injectable } from '@angular/core';
 import { TextBlock } from './model/textblock';
-import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { NovelOverviewData, OverviewChapterDetails } from './model/novelOverviewData';
+import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
+import { NovelOverview } from './model/novelOverviewData';
+
+// Test
 
 @Injectable({
   providedIn: 'root'
 })
 
 export class TextblockService {
+<<<<<<< Updated upstream
   ROOT_URL="http://127.0.0.1:3000/api/v1";
+  constructor(private readonly httpClient:HttpClient) {
+=======
+  ROOT_URL = "http://127.0.0.1:3000/api/v1";
+
   constructor(private httpClient:HttpClient) {
+>>>>>>> Stashed changes
   }
 
-  public getNovelOverviewData(novelOverviewLink: string): Observable<Array<OverviewChapterDetails>> {
+  public getNovelOverviewData(novelOverviewLink: string): Observable<NovelOverview> {
     const headers = new HttpHeaders()
     .set('href', novelOverviewLink);
 
-    return this.httpClient.get<Array<OverviewChapterDetails>>(`${this.ROOT_URL}/novels/get-novel-chapters`,{headers});
+    return this.httpClient.get<NovelOverview>(`${this.ROOT_URL}/novels/get-novel-chapters`,{headers});
   }
 
   public saveData(data: any) {
@@ -42,6 +50,27 @@ export class TextblockService {
     return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/test-data`);
   }
 
+  public getBookMarkNovels() {
+    return this.httpClient.get<Array<NovelOverview>>(`${this.ROOT_URL}/bookmark/get-novel`);
+  }
+
+  public addBookMarkNovel() {
+    return this.httpClient.get<string>(`${this.ROOT_URL}/bookmark/add-novel`);
+  }
+
+  public deleteBookMarkNovel(title: string) {
+    const params = new HttpParams({
+      fromString:"title=title"
+    })
+
+    return this.httpClient.delete<string>(
+      `${this.ROOT_URL}/bookmark/delete-novel`,
+      {
+          params: new HttpParams().set('title', title)
+      }
+  );
+  }
+
   public getChapters() {
     const headers = new HttpHeaders()
     .set('href', 'https://scribblehub.com/');
@@ -50,7 +79,7 @@ export class TextblockService {
   }
 
   // Test Funktion fürs Entwicklen
-  // TO-DO: Muss noch entfernt werden oder anders gelöst werden. 
+  // TO-DO: Muss noch entfernt werden oder anders gelöst werden.
   // Ich muss da noch etwas implementieren, dass die Wartezeit angibt
   public getTextBlocks() {
     let textBlocks: TextBlock[];

@@ -1,7 +1,17 @@
 export type OverviewChapterDetails = {
-    chapterTitle: string,
-    chapterLink: string,
+    href: string,
+    chapterText: string,
 };
+
+export type NovelOverview = {
+  author: string,
+  title: string,
+  description: string,
+  chapterLinks: [{
+    href: string,
+    chapterText: string,
+  }]
+}
 
 export class NovelOverviewData {
     chapterObject: any;

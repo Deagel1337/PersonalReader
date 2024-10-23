@@ -9,15 +9,14 @@ import { firstValueFrom } from 'rxjs';
 
 export class ScribblehubScrapperService {
   ROOT_URL="http://127.0.0.1:3000/api/v1";
-  constructor(private httpClient:HttpClient) { }
+  constructor(private readonly httpClient:HttpClient) { }
 
-  public async yoinkChapterContent(href: string): Promise<ChapterContent[]> {
+  public async yoinkChapterContent(href: string): Promise<ChapterContent> {
     const httpOptions = { href };
 
-  // Use firstValueFrom to convert the observable to a promise
-    const response = await firstValueFrom(this.httpClient.post<ChapterContent[]>(`${this.ROOT_URL}/chapters/add-chapter`, httpOptions));
-  
-    console.log(response);
+    // Use firstValueFrom to convert the observable to a promise
+    const response = await firstValueFrom(this.httpClient.post<ChapterContent>(`${this.ROOT_URL}/chapters/add-chapter`, httpOptions));
+
     return response;
   }
 }
