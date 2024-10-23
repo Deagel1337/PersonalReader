@@ -1,0 +1,26 @@
+.novel-card {
+  background-color: #5a5a5a;
+}
+
+.novel-image {
+  border-radius: 5px;
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  aspect-ratio: 16/15;
+}
+
+.novel-actions {
+  display: grid;
+  padding: 0;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.novel-action > button{
+  border-radius: 10px;
+}
+
+.novel-card-content {
+  color: white;
+}
+

@@ -1,0 +1,13 @@
+<mat-card class="novel-card" appearance="raised">
+    <img mat-card-image class="novel-image" [src]="novel.imageUrl" alt="Novel">
+  <mat-card-content class="novel-card-content">
+    <div>
+      <h5>{{novel.title}}</h5>
+      <p>{{novel.author}}</p>
+    </div>
+  </mat-card-content>
+  <mat-card-actions class="novel-actions">
+    <ng-content/>
+  </mat-card-actions>
+</mat-card>
+
