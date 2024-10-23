@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import {Component, effect, Injector} from '@angular/core';
+import {Component, effect, Injector, OnInit} from '@angular/core';
 import { TextPreviewCardComponent } from '../text-preview-card/text-preview-card.component';
 import { TextBlock } from '../model/textblock';
 import { TextblockService } from '../services/textblock.service';
@@ -18,10 +18,8 @@ import {HotChapter} from "../model/HotChapter";
   templateUrl: './text-view.component.html',
   styleUrl: './text-view.component.css'
 })
-export class TextViewComponent {
-  textBlocks: TextBlock[] = [];
+export class TextViewComponent implements OnInit {
   hotChapters: HotChapter[] = [];
-  dev: boolean = false;
   showLoader: boolean = true;
 
   constructor(private scribbleHubWebCrawlerService: ScribblehubCrawlerService){
@@ -42,7 +40,6 @@ export class TextViewComponent {
 
   ngOnInit() {
     this.scribbleHubWebCrawlerService.fetchAndSetHotChapters();
-    console.log(this.hotChapters)
     if(this.hotChapters) this.hideLoader();
   }
 }
