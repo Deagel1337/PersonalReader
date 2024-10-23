@@ -1,4 +1,4 @@
-import {Component, effect, Inject} from '@angular/core';
+import {Component, effect, Inject, OnInit} from '@angular/core';
 import { MatDialogActions,
   MatDialogClose,
   MatDialogContent,
@@ -32,7 +32,7 @@ import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
   templateUrl: './text-overview-dialog.component.html',
   styleUrl: './text-overview-dialog.component.css'
 })
-export class TextOverviewDialogComponent {
+export class TextOverviewDialogComponent implements OnInit{
   public loader: boolean = true;
   novel: Novel | null = null;
   loadedChapters: INovelChapter[] = [];
@@ -47,24 +47,15 @@ export class TextOverviewDialogComponent {
       if(novel) {
         this.novel = novel;
         this.loadedChapters = this.novel.chapters as INovelChapter[];
-        this.hideLoader()
+        this.loader = false;
+
       }
     })
   }
 
   ngOnInit() {
-    console.log(this.data)
     this.scribbleHubCrawlerService.fetchAndSetNovelWitChapterInfo(this.data.novelURL || "");
-    if(this.novel) this.hideLoader();
-
-  }
-
-  showLoader() {
-    this.loader = true;
-  }
-
-  hideLoader() {
-    this.loader = false;
+    if(this.novel) this.loader = false;
   }
 
   onNoClick(): void {
