@@ -58,19 +58,25 @@ export class TextBookmarkComponent implements OnInit{
     const content = this.bookmarks.nativeElement;
 
     if (this.isActiveBookmark) {
-      // Klasse "expanded" anwenden und "collapsed" entfernen
+      // Zuerst die Höhe auf 0 setzen, bevor die Animation startet
+      this.renderer.setStyle(content, 'height', '0px');
+
+      // Kleinen Timeout setzen, um die Änderung korrekt anzuwenden
+      setTimeout(() => {
+        const scrollHeight = content.scrollHeight + 'px';
+        this.renderer.setStyle(content, 'height', scrollHeight);
+      }, 10);
+
+      // Entferne die collapsed Klasse, um von unten zu öffnen
       this.renderer.removeClass(content, 'collapsed');
       this.renderer.addClass(content, 'expanded');
-
-      // Höhe auf die tatsächliche scrollHeight setzen
-      this.renderer.setStyle(content, 'height', content.scrollHeight + 'px');
     } else {
-      // Klasse "collapsed" anwenden und "expanded" entfernen
+      // Höhe wieder auf 0px setzen, um das Element zu schließen
+      this.renderer.setStyle(content, 'height', '0px');
+
+      // Füge die collapsed Klasse hinzu, um von unten zu schließen
       this.renderer.removeClass(content, 'expanded');
       this.renderer.addClass(content, 'collapsed');
-
-      // Höhe auf 0px setzen, um das Element zu verstecken
-      this.renderer.setStyle(content, 'height', '0px');
     }
   }
 
