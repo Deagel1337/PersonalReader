@@ -1,29 +1,63 @@
-.dialog-container {
-  background-color: #424242; /* Hintergrundfarbe passend zur Anwendung */
-  color: white; /* Schriftfarbe */
-  border-radius: 8px; /* Abgerundete Ecken */
-  padding: 20px; /* Polsterung innerhalb des Dialogs */
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5); /* Schatten für Tiefe */
+/* Gesamter Dialog-Container (Material spezifisch) */
+mat-dialog-container {
+  background-color: #424242; /* Hintergrundfarbe des Dialogs */
+  color: #f5f5f5; /* Textfarbe */
+  border-radius: 8px; /* Runde Ecken für den Dialog */
+  padding: 20px; /* Innenabstand */
+  box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.3); /* Schatten für Tiefe */
+  max-width: 600px; /* Maximale Breite */
+  width: 100%; /* Dialog soll auf voller Breite sein */
 }
 
+/* Titel des Dialogs */
 .dialog-title {
-  text-align: center; /* Zentrieren des Titels */
-  margin: 0; /* Entfernt den Standard-Margin */
+  font-size: 24px;
+  font-weight: bold;
+  color: #f5f5f5; /* Helle Farbe für den Titel */
+  text-align: center;
+  margin-bottom: 16px;
 }
 
+/* Dialog-Inhalt (Material spezifisch) */
 .dialog-content {
-  margin-top: 15px; /* Abstand über dem Inhalt */
-  display: flex;
-  flex-direction: column; /* Vertikale Anordnung der Elemente */
+  max-height: 300px; /* Begrenzte Höhe für den Inhalt */
+  overflow-y: auto; /* Scrollen bei Überlauf */
+  background-color: #616161; /* Dezenter Kontrast zum Hauptdialog */
+  color: #f5f5f5; /* Heller Text */
+  padding: 10px;
+  border-radius: 5px; /* Runde Ecken für den Inhalt */
 }
 
-.dialog-description-title {
-  font-weight: bold; /* Fettdruck für die Beschreibung */
-  margin-bottom: 5px; /* Abstand unter der Überschrift */
-}
-
+/* Text der Beschreibung */
 .dialog-description-text {
-  color: #e0e0e0; /* Hellere Farbe für den Beschreibungstext */
-  line-height: 1.5; /* Bessere Lesbarkeit durch mehr Zeilenhöhe */
-  word-wrap: break-word; /* Wörter brechen, wenn sie zu lang sind */
+  font-size: 16px;
+  line-height: 1.5;
+  color: #f5f5f5;
+  margin-bottom: 10px;
+}
+
+/* Scrollbar Styling für den Dialog-Inhalt */
+mat-dialog-content::-webkit-scrollbar {
+  width: 12px;
+}
+
+mat-dialog-content::-webkit-scrollbar-track {
+  background-color: #616161; /* Hintergrund der Scrollbar */
+  border-radius: 10px;
+}
+
+mat-dialog-content::-webkit-scrollbar-thumb {
+  background-color: #757575; /* Daumen der Scrollbar */
+  border-radius: 10px;
+  border: 2px solid #616161; /* Rand der Scrollbar */
+}
+
+mat-dialog-content::-webkit-scrollbar-thumb:hover {
+  background-color: #9e9e9e; /* Hover-Effekt für die Scrollbar */
+}
+
+/* Scrollbar-Styling für Firefox */
+mat-dialog-content {
+  scrollbar-width: thin;
+  scrollbar-color: #757575 #616161;
 }

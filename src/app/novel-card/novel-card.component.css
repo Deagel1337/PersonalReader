@@ -1,0 +1,34 @@
+.novel-card {
+  background-color: #5a5a5a;
+  transition: transform 0.5s ease-in-out;
+}
+
+.novel-card:hover {
+  transform: scale(1.1);
+}
+
+.novel-image {
+  border-radius: 5px;
+  width: 100%;
+  object-fit: fill;
+  aspect-ratio: 16/15;
+}
+
+.novel-actions {
+  display: grid;
+  padding: 0;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+.ng-content {
+  border-radius: 10px;
+}
+
+.ng-card-content p {
+  font-weight: 600;
+}
+
+.novel-card-content {
+  color: white;
+}
+

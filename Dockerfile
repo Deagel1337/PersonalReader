@@ -10,19 +10,19 @@ RUN npm install
 
 # Anwendung kopieren und bauen
 COPY . .
-RUN npx ng build --configuration=production
+RUN npx ng build
 
 # Produktions-Image
 FROM nginx:alpine
 
 # Konfiguration für Nginx
-COPY --from=build /app/dist/personal-reader /usr/share/nginx/html
+COPY --from=build /app/dist/personal-reader/browser /usr/share/nginx/html
 
 # Nginx-Konfiguration anpassen, um die mongodb_url zu übergeben
 COPY ./nginx/nginx.conf /etc/nginx/nginx.conf
 
 # Port exponieren
-EXPOSE 80
+EXPOSE 4200
 
 # Nginx starten
 CMD ["nginx", "-g", "daemon off;"]

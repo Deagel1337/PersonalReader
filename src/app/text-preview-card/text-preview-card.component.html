@@ -1,12 +1,12 @@
 <app-custom-loader *ngIf="showLoader"/>
 <div class="text-preview-card" style="--clr:white">
     <div>
-        <img [src]="imageURL" alt="Hier sollte ein Bild sein!" />
+        <img [src]="textSource.imageURL" alt="Hier sollte ein Bild sein!" />
     </div>
     <div class="textStuff">
-        <h5 class="text-preivew-card-header">{{title | previewText: 50}}</h5>
-        <p>{{chapterTitle | previewText: 100}}</p>
-        <p>{{author}}</p>
+        <h5 class="text-preivew-card-header">{{textSource.novelTitle | previewText: 50}}</h5>
+        <p>{{textSource.chapterTitle | previewText: 100}}</p>
+        <p>{{textSource.author}}</p>
     </div>
     <div class="card-action">
         <button class="custom-button" (click)="bookmarkChapter()">Bookmark</button>

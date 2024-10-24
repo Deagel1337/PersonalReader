@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
-import { ChapterContent } from './model/chapterContent';
+import { ChapterContent } from '../model/chapterContent';
 import { firstValueFrom } from 'rxjs';
 
 @Injectable({

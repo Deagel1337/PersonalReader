@@ -1,8 +1,8 @@
 import { Injectable } from '@angular/core';
-import { TextBlock } from './model/textblock';
+import { TextBlock } from '../model/textblock';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import { NovelOverview } from './model/novelOverviewData';
+import { NovelOverview } from '../model/novelOverviewData';
 
 // Test
 
@@ -11,14 +11,9 @@ import { NovelOverview } from './model/novelOverviewData';
 })
 
 export class TextblockService {
-<<<<<<< Updated upstream
-  ROOT_URL="http://127.0.0.1:3000/api/v1";
-  constructor(private readonly httpClient:HttpClient) {
-=======
-  ROOT_URL = "http://127.0.0.1:3000/api/v1";
+  ROOT_URL="http://127.0.0.1:3000/api";
 
-  constructor(private httpClient:HttpClient) {
->>>>>>> Stashed changes
+  constructor(private readonly httpClient:HttpClient) {
   }
 
   public getNovelOverviewData(novelOverviewLink: string): Observable<NovelOverview> {
@@ -72,10 +67,7 @@ export class TextblockService {
   }
 
   public getChapters() {
-    const headers = new HttpHeaders()
-    .set('href', 'https://scribblehub.com/');
-
-    return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/chapters`,{ headers });
+    return this.httpClient.get<TextBlock>(`${this.ROOT_URL}/hot-chapters/all`);
   }
 
   // Test Funktion fürs Entwicklen

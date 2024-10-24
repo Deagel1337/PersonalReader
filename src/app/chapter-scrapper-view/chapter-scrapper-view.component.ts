@@ -4,6 +4,7 @@ import { TextReaderComponent } from '../text-reader/text-reader.component';
 import { RouterLink } from '@angular/router';
 import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { CommonModule } from '@angular/common';
+import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 
 @Component({
   selector: 'app-chapter-scrapper-view',
@@ -21,9 +22,7 @@ import { CommonModule } from '@angular/common';
 
 export class ChapterScrapperViewComponent {
   href: string = "";
-
-  constructor() {
-   ;
+  constructor(protected scribbleHubCrawlerService: ScribblehubCrawlerService) {
   }
 
 }

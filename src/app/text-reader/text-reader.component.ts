@@ -1,9 +1,9 @@
-import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
-import { ScribblehubScrapperService } from '../scribblehub-scrapper.service';
-import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
-import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive, RouterOutlet, Router } from '@angular/router';
-import { ChapterContent } from '../model/chapterContent';
+import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
+import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
+import {CommonModule} from '@angular/common';
+import {ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
+import {INovelChapter} from "../model/NovelChapter";
 
 @Component({
   selector: 'app-text-reader',
@@ -20,65 +20,24 @@ import { ChapterContent } from '../model/chapterContent';
 })
 export class TextReaderComponent implements OnInit {
   @ViewChild('paragraphContainer', { static: false }) paragraphContainer!: ElementRef;
-
-  textContent: string[] | null = [];
-  paragraphs: string[] = [];
-  href: string = '';
-  idCounter: number = Math.random();
-  prevChapterLink: string = "";
-  nextChapterLink: string = "";
-  chapterTitle: string = "";
-
+  novelId: string = "";
+  chapterURL: string = '';
+  novelChapter: INovelChapter | null = null;
+  loader = false;
   constructor(
-    private readonly router: Router,
-    private readonly scribbleHubScrapperService: ScribblehubScrapperService
-  ) {
-    const navigation = this.router.getCurrentNavigation();
-    if (navigation?.extras.state) {
-      this.href = navigation.extras.state['header'];
-    }
+    private readonly scribblehubCrawlerService: ScribblehubCrawlerService,
+    private readonly route: ActivatedRoute,
+  ) {}
+
+  ngOnInit() {
+    this.route.params.subscribe(this.handleRouteParams.bind(this));
   }
 
-  async ngOnInit() {
-    // Check for localStorage availability and retrieve stored paragraphs if available
-    if (typeof localStorage !== 'undefined') {
-      const storedContent = localStorage.getItem('paragraphs');
-      this.textContent = storedContent ? JSON.parse(storedContent) : null;
-    } else {
-      this.textContent = [""];
-    }
-
-    // Use textContent if it's valid, otherwise fetch from the service
-    if (this.textContent && this.textContent.length > 0) {
-      this.renderParagraphs();
-    } else {
-      try {
-        await this.fetchAndSetChapterContent(this.href);
-      } catch (error) {
-        console.error("Error fetching chapter content:", error);
-        this.paragraphs = ["Failed to load content."];
-      }
-    }
-  }
-
-  *generateParagraphs(): Generator<string> {
-    for (const element of this.textContent ?? []) {
-      yield element;
-    }
-  }
-
-  renderParagraphs(): void {
-    const generator = this.generateParagraphs();
-    let result = generator.next();
-
-    while (!result.done) {
-      this.paragraphs.push(result.value);
-      result = generator.next();
-    }
-
-    if (this.paragraphs.length === 0) {
-      this.paragraphs.push("Nothing Received");
-    }
+  private handleRouteParams(params: {[key: string]: any}) {
+    const { chapterURL, novelId } = params;
+    this.chapterURL = chapterURL;
+    this.novelId = novelId;
+    this.fetchAndSetChapterContent(this.chapterURL, this.novelId);
   }
 
   scrollToTop(): void {
@@ -98,8 +57,7 @@ export class TextReaderComponent implements OnInit {
 
     const animateScroll = () => {
       currentTime += increment;
-      const val = this.easeInOutQuad(currentTime, start, change, duration);
-      element.scrollTop = val;
+      element.scrollTop = this.easeInOutQuad(currentTime, start, change, duration);
 
       if (currentTime < duration) {
         requestAnimationFrame(animateScroll);
@@ -120,30 +78,45 @@ export class TextReaderComponent implements OnInit {
     return `${index}-${paragraph}`;
   }
 
-  async getNextChapterContent(): Promise<void> {
-    this.paragraphs = [];
-    await this.fetchAndSetChapterContent(this.nextChapterLink);
-    this.scrollToTop(); // Optional: Scrollen nach dem Laden
-  }
-
-  async getPrevChapterContent(): Promise<void> {
-    this.paragraphs = [];
-    await this.fetchAndSetChapterContent(this.prevChapterLink);
-    this.scrollToTop(); // Optional: Scrollen nach dem Laden
-  }
-
-  private async fetchAndSetChapterContent(href: string): Promise<void> {
-    let chapterContent: ChapterContent = await this.scribbleHubScrapperService.yoinkChapterContent(href);
-
-    if(chapterContent !== undefined){
-      this.href = href;
-      this.paragraphs = chapterContent.chapterContent;
-      this.prevChapterLink = chapterContent.prevLink;
-      this.nextChapterLink = chapterContent.nextLink;
-      this.chapterTitle = chapterContent.chapterTitle;
+  getNextChapterContent() {
+    if(this.novelChapter?.nextChapterURL) {
+      this.fetchAndSetChapterContent(this.novelChapter?.nextChapterURL,this.novelId);
+      this.scrollToTop(); // Optional: Scrollen nach dem Laden
     }
     else {
-      this.paragraphs = [];
+      alert("This is the newest chapter!");
     }
+  }
+
+  getPrevChapterContent() {
+    if(this.novelChapter?.prevChapterURL) {
+      this.fetchAndSetChapterContent(this.novelChapter.prevChapterURL, this.novelId);
+      this.scrollToTop(); // Optional: Scrollen nach dem Laden
+    } else {
+      alert("This is the last chapter!")
+    }
+  }
+
+  private fetchAndSetChapterContent(novelURL: string, novelId: string){
+    this.loader = true;
+    this.scribblehubCrawlerService
+    .getChapterContent(novelURL, novelId)
+    .subscribe({
+      next: (result: INovelChapter) => {
+        this.novelChapter = result;
+        this.loader = false;
+      },
+      error: (err) => {
+        console.error('Error fetching novel data:', err);
+        if(!this.novelChapter) {
+          this.novelChapter = {
+            chapterURL: "",
+            chapterTitle: "Not Found",
+            chapterContent:  ["Failed to fetch chapter data"]
+          }
+        }
+
+      }
+    })
   }
 }
