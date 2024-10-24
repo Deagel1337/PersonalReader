@@ -10,19 +10,20 @@
     "serve:ssr:PersonalReader": "node dist/personal-reader/server/server.mjs"
   },
   "private": true,
+
   "dependencies": {
-    "@angular/animations": "^18.2.4",
-    "@angular/cdk": "^18.2.4",
-    "@angular/common": "^18.2.4",
-    "@angular/compiler": "^18.2.4",
-    "@angular/core": "^18.2.4",
-    "@angular/forms": "^18.2.4",
-    "@angular/material": "^18.2.4",
-    "@angular/platform-browser": "^18.2.4",
-    "@angular/platform-browser-dynamic": "^18.2.4",
-    "@angular/platform-server": "^18.2.4",
-    "@angular/router": "^18.2.4",
-    "@angular/ssr": "^18.2.4"
+    "@angular/animations": "^18.2.9",
+    "@angular/cdk": "^18.2.9",
+    "@angular/common": "^18.2.9",
+    "@angular/compiler": "^18.2.9",
+    "@angular/core": "^18.2.9",
+    "@angular/forms": "^18.2.9",
+    "@angular/material": "^18.2.9",
+    "@angular/platform-browser": "^18.2.9",
+    "@angular/platform-browser-dynamic": "^18.2.9",
+    "@angular/platform-server": "^18.2.9",
+    "@angular/router": "^18.2.9",
+    "@angular/ssr": "^18.2.9"
   },
   "devDependencies": {
     "@angular-devkit/build-angular": "^18.2.10",
