@@ -8,7 +8,7 @@
       <ul class="chapter-list">
         <ng-container *ngIf="novel">
           <li *ngFor="let novelChapter of loadedChapters | sortChapters:SortingPreference.DESCENDING">
-            <a [routerLink]="['/reader', this.novel?._id, novelChapter.chapterURL]" (click)="onNoClick()" class="chapter-link">
+            <a [routerLink]="['/reader', this.novel._id, novelChapter.chapterURL]" (click)="onNoClick()" class="chapter-link">
               <h4 class="chapter-title">{{ novelChapter.chapterTitle }}</h4>
             </a>
           </li>

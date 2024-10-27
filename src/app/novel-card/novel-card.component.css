@@ -1,8 +1,11 @@
 .novel-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Lässt den Inhalt und die Buttons sich verteilen */
   background-color: #5a5a5a;
   transition: transform 0.5s ease-in-out;
+  height: 100%;
 }
-
 .novel-card:hover {
   transform: scale(1.1);
 }
@@ -16,8 +19,9 @@
 
 .novel-actions {
   display: grid;
-  padding: 0;
   grid-template-columns: 1fr 1fr 1fr;
+  align-self: flex-end; /* Positioniert die Buttons unten im Container */
+  padding: 0;
 }
 
 .ng-content {
