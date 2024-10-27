@@ -96,6 +96,7 @@ export class TextBookmarkComponent implements OnInit{
   deleteEntry(novelId: string): void {
     this.showLoaderOnSite();
     this.scribbleHubCrawlerService.deleteBookmark(novelId);
+    this.scribbleHubCrawlerService.getBookmarkedNovels();
   }
 
   ngOnInit(): void {
@@ -109,7 +110,10 @@ export class TextBookmarkComponent implements OnInit{
   }
 
   isNovelArray(arr: string[] | Novel[]): arr is Novel[] {
-    return (arr as Novel[])[0].title !== undefined;
+    if((arr as Novel[])[0] !== undefined) {
+      return (arr as Novel[])[0].title !== undefined;
+    }
+    return false;
   }
 
   openChapterDialog(novel: Novel): void {
