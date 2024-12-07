@@ -73,10 +73,11 @@ export class ScribblehubCrawlerService {
   }
 
   public getBookmarkedNovels() {
-    this.httpClient.get<IBookmark[]>(`${this.ROOT_URL}/bookmarks/all`).subscribe({
+    this.httpClient.get<IBookmark[]>(`${this.ROOT_URL}/bookmarks/all`)
+      .subscribe({
       next: (bookmarkedNovels) => this.bookmarkedNovels.set(bookmarkedNovels),
       error: (error) => console.error(error),
-      complete: () => console.log('Completed fetching bookmarked novels')
+      complete: () => console.log(`Completed fetching bookmarked novels`)
     })
   }
 
@@ -91,30 +92,26 @@ export class ScribblehubCrawlerService {
   }
 
   public bookmarkNovel(novelURL: string) {
-    return this.httpClient.post<IBookmark[]>(
+    return this.httpClient.post(
       `${this.ROOT_URL}/bookmarks/add`,
       { novelURL: novelURL },
       { observe: 'response' });
   }
 
   public setBookmarkNovel(novelURL: string) {
-    this.bookmarkNovel(novelURL).subscribe({
-      next: (response: HttpResponse<IBookmark[]>) => {
-        const statusCode = response.status;
-        if (statusCode === 200) {
-          alert("Bookmark list retrieved successfully!");
-        } else if (statusCode === 201) {
-          alert("Novel bookmarked successfully!");
-        }
-        this.bookmarkedNovels.set(response.body || []);
-      },
-      error: (error) => {
-        alert("Bookmarking failed!");
-        console.error(error);
-      },
-      complete: () => {
-        console.log("Bookmark addition process completed");
-      },
-    });
+    this.bookmarkNovel(novelURL)
+      .subscribe({
+        next: (response:HttpResponse<any>) => {
+          console.log(response)
+        },
+        error: (error) => {
+          alert("Bookmarking failed!");
+          console.error(error);
+        },
+        complete: () => {
+          console.log("Bookmark addition process completed");
+        },
+      });
   }
+
 }

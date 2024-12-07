@@ -45,10 +45,11 @@ export class TextBookmarkComponent implements OnInit{
   ){
     effect(()=>{
       const bookmarkedNovels = this.scribbleHubCrawlerService.bookmarkedNovels();
-
       if(bookmarkedNovels){
         this.bookmarkedChapters = bookmarkedNovels;
-        this.hideLoaderOnSite()
+        this.hideLoaderOnSite();
+      } else if(bookmarkedNovels !== null) {
+          this.hideLoaderOnSite();
       }
     });
   }
