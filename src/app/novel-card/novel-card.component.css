@@ -6,9 +6,6 @@
   transition: transform 0.5s ease-in-out;
   height: 100%;
 }
-.novel-card:hover {
-  transform: scale(1.1);
-}
 
 .novel-image {
   border-radius: 5px;

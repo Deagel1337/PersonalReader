@@ -30,7 +30,6 @@
 }
 
 .tile-link .tile-title:hover {
-  font-size: larger;
   color: #ffffff; /* Hellerer Farbton bei Hover für bessere Sichtbarkeit */
 }
 
