@@ -82,7 +82,8 @@ export class ScribblehubCrawlerService {
   }
 
   public deleteBookmark(novelId: string) {
-    this.httpClient.delete(`${this.ROOT_URL}/bookmarks/delete/${novelId}`).subscribe({
+    this.httpClient.delete(`${this.ROOT_URL}/bookmarks/delete/${novelId}`)
+      .subscribe({
       next: () => {
         this.getBookmarkedNovels();
       },

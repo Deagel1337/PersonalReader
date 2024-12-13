@@ -1,15 +1,13 @@
-import {Component, OnInit, Inject, effect} from '@angular/core';
-import {MatButtonModule} from '@angular/material/button';
+import { Component, OnInit, Inject, effect } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import {
-  MatDialogActions,
-  MatDialogClose,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle,
   MAT_DIALOG_DATA
 } from '@angular/material/dialog';
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
-import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
 import {CommonModule} from "@angular/common";
 
 @Component({
@@ -19,11 +17,9 @@ import {CommonModule} from "@angular/common";
   imports: [
     MatDialogTitle,
     MatDialogContent,
-    MatDialogActions,
-    MatDialogClose,
     MatButtonModule,
-    CustomLoaderComponent,
     CommonModule,
+    MatProgressSpinnerModule
   ],
   styleUrls: ['./text-dialog.component.scss']
 })
@@ -35,13 +31,16 @@ export class TextDialogComponent implements OnInit {
     @Inject(MAT_DIALOG_DATA) public data: {
       novelDescription?: string[],
       novelURL?: string,
+      isHotChapterDescription?: boolean,
     },
     private scribbleHubCrawlerService: ScribblehubCrawlerService
   ) {
     effect(()=>{
-      const description = this.scribbleHubCrawlerService.userSelectedNovel();
-      if(description) {
-        this.description = description.description;
+      if(this.data.isHotChapterDescription) {
+        const description = this.scribbleHubCrawlerService.userSelectedNovel();
+        if(description) {
+          this.description = description.description;
+        }
       }
     });
   }

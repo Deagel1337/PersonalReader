@@ -4,7 +4,6 @@ import { CommonModule } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { NovelOverview } from '../model/novelOverviewData';
 import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
-import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
 import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
 import { IBookmark } from "../model/Bookmark";
@@ -17,7 +16,6 @@ import { NovelCardComponent } from "../novel-card/novel-card.component";
   imports: [
     MatListModule,
     CommonModule,
-    CustomLoaderComponent,
     NovelCardComponent,
   ],
   templateUrl: './text-bookmark.component.html',
@@ -60,7 +58,6 @@ export class TextBookmarkComponent implements OnInit{
   deleteEntry(novelId: string): void {
     this.showLoaderOnSite();
     this.scribbleHubCrawlerService.deleteBookmark(novelId);
-    this.scribbleHubCrawlerService.getBookmarkedNovels();
   }
 
   ngOnInit(): void {

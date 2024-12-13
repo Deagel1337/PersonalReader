@@ -28,6 +28,12 @@ mat-dialog-container {
   border-radius: 5px; /* Runde Ecken für den Inhalt */
 }
 
+.custom-spinner-div-styles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
 /* Text der Beschreibung */
 .dialog-description-text {
   font-size: 16px;

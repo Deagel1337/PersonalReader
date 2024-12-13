@@ -52,10 +52,12 @@ export class TextPreviewCardComponent {
     const dialogRef = this.dialog.open(TextDialogComponent, {
       data: {
         novelURL: this.textSource.novelURL,
+        isHotChapterDescription: true
       },
     });
 
     dialogRef.afterClosed().subscribe(result => {
+      this.scribbleHubCrawlerService.userSelectedNovel.set(null);
     });
   }
 
