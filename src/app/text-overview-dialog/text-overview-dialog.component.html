@@ -1,18 +1,19 @@
-<ng-container *ngIf="loader">
-  <app-custom-loader/>
-</ng-container>
-
 <div class="overview-container">
   <h2 mat-dialog-title class="overview-title">Novel Overview</h2>
-  <mat-dialog-content style="width: fit-content;">
-      <ul class="chapter-list">
-        <ng-container *ngIf="novel">
-          <li *ngFor="let novelChapter of loadedChapters | sortChapters:SortingPreference.DESCENDING">
-            <a [routerLink]="['/reader', this.novel?._id, novelChapter.chapterURL]" (click)="onNoClick()" class="chapter-link">
-              <h4 class="chapter-title">{{ novelChapter.chapterTitle }}</h4>
-            </a>
-          </li>
-        </ng-container>
-      </ul>
-  </mat-dialog-content>
+  <ng-container *ngIf="loadedChapters.length <=0">
+    <div class="custom-spinner-div-styles">
+      <mat-spinner></mat-spinner>
+    </div>
+  </ng-container>
+  <ng-container *ngIf="loadedChapters.length > 0">
+    <mat-dialog-content style="width: fit-content;">
+        <ul class="chapter-list">
+            <li style="min-width: 400px;" *ngFor="let novelChapter of loadedChapters | sortChapters:SortingPreference.DESCENDING">
+              <a [routerLink]="['/reader', this.novel?._id, novelChapter.chapterURL]" (click)="onNoClick()" class="chapter-link">
+                <h4 class="chapter-title">{{ novelChapter.chapterTitle }}</h4>
+              </a>
+            </li>
+        </ul>
+    </mat-dialog-content>
+  </ng-container>
 </div>

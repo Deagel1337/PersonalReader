@@ -1,33 +1,27 @@
 import {Component, effect, Inject, OnInit} from '@angular/core';
-import { MatDialogActions,
-  MatDialogClose,
+import {
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle,
   MAT_DIALOG_DATA, } from '@angular/material/dialog';
 import { CommonModule } from '@angular/common';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { RouterLink } from '@angular/router';
 import { INovelChapter } from "../model/NovelChapter";
 import { SortChaptersPipe } from "../sort-chapters.pipe";
 import { SortingPreference } from "../sort-chapters.pipe";
-import {Novel} from "../model/Novel";
-import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
-import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
-
+import { Novel} from "../model/Novel";
+import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
+import { MatProgressSpinnerModule }  from '@angular/material/progress-spinner';
 @Component({
   selector: 'app-text-overview-dialog',
   standalone: true,
   imports: [
     MatDialogTitle,
     MatDialogContent,
-    MatDialogActions,
-    MatDialogClose,
     RouterLink,
-    RouterLinkActive,
-    RouterOutlet,
     CommonModule,
     SortChaptersPipe,
-    CustomLoaderComponent,
+    MatProgressSpinnerModule
   ],
   templateUrl: './text-overview-dialog.component.html',
   styleUrl: './text-overview-dialog.component.css'
@@ -54,6 +48,8 @@ export class TextOverviewDialogComponent implements OnInit{
   }
 
   ngOnInit() {
+    this.novel = null;
+    this.scribbleHubCrawlerService.novelWithChapterInfo.set(null);
     this.scribbleHubCrawlerService.fetchAndSetNovelWitChapterInfo(this.data.novelURL || "");
     if(this.novel) this.loader = false;
   }
