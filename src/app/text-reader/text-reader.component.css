@@ -6,7 +6,7 @@
 }
 
 .left-bar, .right-bar {
-  background-color: rgba(124, 121, 121, 0.7); /* Verdunkelte Version für bessere Lesbarkeit */
+  background-color: #1C1C1C; /* Verdunkelte Version für bessere Lesbarkeit */
   height: 100vh;
 }
 
@@ -40,7 +40,7 @@
 }
 
 .text-reader-paragraph {
-  color: #e0e0e0; /* Hellerer Farbton für den Text */
+  color: #E0E0E0; /* Hellerer Farbton für den Text */
   padding: 10px 0 10px 10px;
   line-height: normal;
 }

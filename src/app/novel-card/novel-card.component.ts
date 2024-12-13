@@ -4,9 +4,7 @@ import {
   MatCard,
   MatCardActions,
   MatCardContent,
-  MatCardHeader,
   MatCardImage,
-  MatCardMdImage
 } from "@angular/material/card";
 import {MatTooltip} from "@angular/material/tooltip";
 import {PreviewTextPipe} from "../pipes/preview-text.pipe";
@@ -16,11 +14,9 @@ import {PreviewTextPipe} from "../pipes/preview-text.pipe";
   standalone: true,
   imports: [
     MatCard,
-    MatCardHeader,
     MatCardContent,
     MatCardActions,
     MatCardImage,
-    MatCardMdImage,
     MatTooltip,
     PreviewTextPipe
   ],
