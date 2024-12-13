@@ -19,6 +19,7 @@
   grid-template-columns: 1fr 1fr 1fr;
   align-self: flex-end; /* Positioniert die Buttons unten im Container */
   padding: 0;
+  width: 100%;
 }
 
 .ng-content {
