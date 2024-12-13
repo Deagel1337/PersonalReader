@@ -46,7 +46,7 @@ export class ScribblehubCrawlerService {
 
   public getNovelWithChapterInfo(novelUrl: string): Observable<Novel> {
     // Führe die GET-Anfrage aus und gib das Observable zurück
-    return this.httpClient.put<Novel>(`${this.ROOT_URL}/novels/get-with-chapter-info`, {novelUrl:novelUrl});
+    return this.httpClient.put<Novel>(`${this.ROOT_URL}/novels/get-with-chapter-info`, {novelUrl:novelUrl, isHotChapter: true});
   }
 
   public fetchAndSetNovelWitChapterInfo(novelUrl: string) {
