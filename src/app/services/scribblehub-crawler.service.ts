@@ -1,16 +1,16 @@
 import {Injectable, signal} from '@angular/core';
-import {HttpClient, HttpHeaders, HttpParams, HttpResponse} from '@angular/common/http';
+import {HttpClient, HttpResponse} from '@angular/common/http';
 import { HotChapter} from "../model/HotChapter";
 import {Novel} from "../model/Novel";
 import {Observable} from "rxjs";
 import {INovelChapter} from "../model/NovelChapter";
 import {IBookmark} from "../model/Bookmark";
-
+import { environment } from '../../../environments/environment';
 @Injectable({
   providedIn: 'root'
 })
 export class ScribblehubCrawlerService {
-  ROOT_URL = 'http://localhost:3000/api';
+  ROOT_URL = environment.apiUrl;
   hotChaptersSignal = signal<HotChapter[] | null>(null);
   userSelectedNovel = signal<Novel | null>(null);
   novelWithChapterInfo = signal<Novel | null>(null);
