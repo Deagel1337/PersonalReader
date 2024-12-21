@@ -30,27 +30,28 @@ export class ScribblehubCrawlerService {
       complete: () => console.log('Completed fetching hot chapters')
     });
   }
-  public addNovelToDatabase(novelUrl: string): Observable<Novel> {
+  public addNovelToDatabase(novelUrl: string, isHotChapter: Boolean): Observable<Novel> {
     return this.httpClient.post<Novel>(`${this.ROOT_URL}/novels/add`, {
-      novelUrl: novelUrl
+      novelUrl: novelUrl,
+      isHotChapter: isHotChapter
     });
   }
 
-  public fetchAndSetUserSelectedNovel(novelUrl: string) {
-    this.addNovelToDatabase(novelUrl).subscribe({
+  public fetchAndSetUserSelectedNovel(novelUrl: string, isHotChapter: boolean) {
+    this.addNovelToDatabase(novelUrl, isHotChapter).subscribe({
       next: (novel => this.userSelectedNovel.set(novel)),
       error: (error) => console.error(error),
       complete: () => console.log('Completed fetching user selected novel')
     });
   }
 
-  public getNovelWithChapterInfo(novelUrl: string): Observable<Novel> {
+  public getNovelWithChapterInfo(novelUrl: string, isHotChapter: boolean): Observable<Novel> {
     // Führe die GET-Anfrage aus und gib das Observable zurück
-    return this.httpClient.put<Novel>(`${this.ROOT_URL}/novels/get-with-chapter-info`, {novelUrl:novelUrl, isHotChapter: true});
+    return this.httpClient.put<Novel>(`${this.ROOT_URL}/novels/get-with-chapter-info`, {novelUrl:novelUrl, isHotChapter: isHotChapter});
   }
 
-  public fetchAndSetNovelWitChapterInfo(novelUrl: string) {
-    this.getNovelWithChapterInfo(novelUrl).subscribe({
+  public fetchAndSetNovelWitChapterInfo(novelUrl: string, isHotChapter: boolean) {
+    this.getNovelWithChapterInfo(novelUrl, isHotChapter).subscribe({
       next: (novel) => this.novelWithChapterInfo.set(novel),
       error: (error) => console.error(error),
       complete: () => console.log('Completed fetching user novel with chpater info')

@@ -49,7 +49,7 @@ export class TextDialogComponent implements OnInit {
     if (this.data.novelDescription && this.data.novelDescription.length > 0) {
       this.description = this.data.novelDescription;
     } else if (this.data.novelURL) {
-      this.scribbleHubCrawlerService.fetchAndSetUserSelectedNovel(this.data.novelURL);
+      this.scribbleHubCrawlerService.fetchAndSetUserSelectedNovel(this.data.novelURL,this.data.isHotChapterDescription || false);
     } else {
       console.error("Neither novel description nor novel URL provided.");
     }

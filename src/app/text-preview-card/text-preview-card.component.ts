@@ -66,7 +66,8 @@ export class TextPreviewCardComponent {
     // Dialog öffnen, nachdem das Novel gesetzt wurde
     const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
       data: {
-        novelURL: this.textSource.novelURL
+        novelURL: this.textSource.novelURL,
+        isHotChapter: true,
       }
     });
 

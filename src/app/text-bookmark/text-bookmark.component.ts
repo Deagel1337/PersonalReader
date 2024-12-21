@@ -85,6 +85,7 @@ export class TextBookmarkComponent implements OnInit{
       data: {
         novelURL: novel.novelURL,
         novel: novel,
+        isHotChapter: false,
       }
     });
 

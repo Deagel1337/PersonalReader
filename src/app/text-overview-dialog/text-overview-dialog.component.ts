@@ -33,7 +33,10 @@ export class TextOverviewDialogComponent implements OnInit{
 
   constructor(
     public dialogRef: MatDialogRef<TextOverviewDialogComponent>,
-    @Inject(MAT_DIALOG_DATA) public data: { novelURL: string },
+    @Inject(MAT_DIALOG_DATA) public data: {
+      novelURL: string,
+      isHotChapter: boolean
+    },
     private scribbleHubCrawlerService: ScribblehubCrawlerService
   ) {
     effect(() => {
@@ -50,7 +53,7 @@ export class TextOverviewDialogComponent implements OnInit{
   ngOnInit() {
     this.novel = null;
     this.scribbleHubCrawlerService.novelWithChapterInfo.set(null);
-    this.scribbleHubCrawlerService.fetchAndSetNovelWitChapterInfo(this.data.novelURL || "");
+    this.scribbleHubCrawlerService.fetchAndSetNovelWitChapterInfo(this.data.novelURL || "", this.data.isHotChapter);
     if(this.novel) this.loader = false;
   }
 
