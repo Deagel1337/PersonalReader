@@ -105,6 +105,7 @@ export class ScribblehubCrawlerService {
       .subscribe({
         next: (response:HttpResponse<any>) => {
           console.log(response)
+          alert("Bookmark added successfully!");
         },
         error: (error) => {
           alert("Bookmarking failed!");
