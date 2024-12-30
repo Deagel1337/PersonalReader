@@ -1,7 +1,7 @@
 <app-custom-loader *ngIf="showLoader"/>
-<div class="text-view-overall-card-container">
+<div class="text-view-overall-card-container" *ngIf="!showLoader">
   <h1 class="text-view-headline">Hot Chapters</h1>
   <div class="text-view-card-container" *ngFor="let chapter of hotChapters">
-          <app-text-preview-card [textSource]="chapter"></app-text-preview-card>
+    <app-text-preview-card [textSource]="chapter"></app-text-preview-card>
   </div>
 </div>
