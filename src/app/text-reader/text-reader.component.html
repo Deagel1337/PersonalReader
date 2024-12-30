@@ -11,7 +11,7 @@
         <app-custom-loader *ngIf="!novelChapter?.chapterContent || loader"></app-custom-loader>
 
         <!-- Display paragraphs when available -->
-        <div class="text-reader-paragraph-wrapper" #paragraphContainer>
+        <div class="text-reader-paragraph-wrapper" #paragraphContainer *ngIf="!loader">
             <h2>{{ novelChapter?.chapterTitle }}</h2>
             <p *ngFor="let paragraph of novelChapter?.chapterContent; trackBy: trackByParagraph" class="text-reader-paragraph">
                 {{ paragraph }}
