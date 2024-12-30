@@ -58,6 +58,17 @@
   display: grid;
   grid-template-columns: repeat(2, 0.5fr);
   padding: 0 5px;
+
+}
+
+.button-container {
+  border: 1px solid black;
+  border-radius: 15px;
+  display: grid;
+  grid-template-columns: repeat(2, 0.5fr);
+  height: fit-content;
+  align-self: center;
+  grid-column: 1 / span 2;
 }
 
 /* Button Styles */
