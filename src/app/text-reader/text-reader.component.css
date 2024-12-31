@@ -62,8 +62,6 @@
 }
 
 .button-container {
-  border: 1px solid black;
-  border-radius: 15px;
   display: grid;
   grid-template-columns: repeat(2, 0.5fr);
   height: fit-content;

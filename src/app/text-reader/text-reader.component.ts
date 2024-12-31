@@ -4,16 +4,17 @@ import {CommonModule} from '@angular/common';
 import {ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {INovelChapter} from "../model/NovelChapter";
-
+/* TODO:
+    1. URL neu setzen, nachdem der nächste Chpater neugeladen wurde
+    2. Einen Button, der die Kapitel des Novels anzeigt, die Kapitel können dann gefetched werden, vielleicht, die in
+    den Redis-Cache speichern, um nicht dauerhaft aus der MongoDb zu holen. Diese liegen dort dann von einer halben
+    Stunde bis zur einer ganzen Stunde*/
 @Component({
   selector: 'app-text-reader',
   standalone: true,
   imports: [
     CustomLoaderComponent,
     CommonModule,
-    RouterLink,
-    RouterLinkActive,
-    RouterOutlet
   ],
   templateUrl: './text-reader.component.html',
   styleUrls: ['./text-reader.component.css']
