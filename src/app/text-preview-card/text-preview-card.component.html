@@ -7,6 +7,7 @@
         <h5 class="text-preivew-card-header">{{textSource.novelTitle | previewText: 50}}</h5>
         <p>{{textSource.chapterTitle | previewText: 100}}</p>
         <p>{{textSource.author}}</p>
+        <p>{{textSource.createdAt | date }}</p>
     </div>
     <div class="card-action">
         <button class="custom-button" (click)="bookmarkChapter()">Bookmark</button>

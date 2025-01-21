@@ -19,8 +19,6 @@ import {Novel} from "../model/Novel";
     MatCardModule,
     MatButtonModule,
     PreviewTextPipe,
-    MatDialogActions,
-    RouterLink,
     CommonModule,
     CustomLoaderComponent
   ],
@@ -28,13 +26,14 @@ import {Novel} from "../model/Novel";
   styleUrl: './text-preview-card.component.css'
 })
 
-export class TextPreviewCardComponent {
+export class TextPreviewCardComponent{
   @Input() textSource : HotChapter =  {
     novelTitle: "",
     novelURL: "",
     chapterLink: "",
     chapterTitle: "",
-    author: ""
+    author: "",
+    createdAt: ""
   }
   showLoader: boolean = false;
 

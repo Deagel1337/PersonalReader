@@ -6,6 +6,14 @@ import {Observable} from "rxjs";
 import {INovelChapter} from "../model/NovelChapter";
 import {IBookmark} from "../model/Bookmark";
 import { environment } from '../../../environments/environment';
+
+type TempHotChapterInfo = {
+  novelUrl: string;
+  description?: string[],
+  chapters?: INovelChapter[],
+
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -43,6 +51,11 @@ export class ScribblehubCrawlerService {
       error: (error) => console.error(error),
       complete: () => console.log('Completed fetching user selected novel')
     });
+  }
+  //TODO: Eine Funktion die die Temporären Beschreibung und 5 aktuelle Kapitel holt. Die hier auch mit einem Signal setzen
+  // Hier kommt die Funktion hin
+  public getTempHotChapterInfo(hotChapterUrl: String) {
+    return this.httpClient.get<TempHotChapterInfo>(`${this.ROOT_URL}/hot-chapters/temp-info/${hotChapterUrl}`);
   }
 
   public getNovelWithChapterInfo(novelUrl: string, isHotChapter: boolean): Observable<Novel> {

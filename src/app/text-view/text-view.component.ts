@@ -7,6 +7,11 @@ import { CustomLoaderComponent } from '../custom-loader/custom-loader.component'
 import { ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {HotChapter} from "../model/HotChapter";
 
+enum SortingPreference {
+  Newest = "newest",
+  Oldest = "oldest"
+}
+
 @Component({
   selector: 'app-text-view',
   standalone: true,
@@ -26,12 +31,22 @@ export class TextViewComponent implements OnInit {
     effect(() => {
       const chapters = this.scribbleHubWebCrawlerService.hotChaptersSignal();
       if (chapters) {
-        this.hotChapters = chapters;
+        this.hotChapters = chapters.sort((a,b)=>new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
         if (this.hotChapters.length > 0) {
           this.hideLoader();
         }
       }
     });
+  }
+
+  handleFilterChangeEvent(event: Event) {
+    const filterValue = (event.target as HTMLSelectElement).value;
+
+    if(filterValue === SortingPreference.Newest) {
+      this.hotChapters = this.hotChapters.sort((a,b)=>new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+    } else if(filterValue === SortingPreference.Oldest) {
+      this.hotChapters = this.hotChapters.sort((a,b)=>new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+    }
   }
 
   hideLoader(): void {

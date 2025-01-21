@@ -1,4 +1,5 @@
 export interface HotChapter {
+  createdAt: string;
   _id?: string
   novelTitle: string;
   author: string;
