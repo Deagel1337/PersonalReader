@@ -71,9 +71,9 @@ export class ScribblehubCrawlerService {
     })
   }
 
-  public getChapterContent(chapterURL: string, novelId: string): Observable<INovelChapter> {
+  public getChapterContent(chapterURL: string, novelUrl: string): Observable<INovelChapter> {
     const encodedChapterURL = encodeURIComponent(chapterURL);
-    return this.httpClient.get<INovelChapter>(`${this.ROOT_URL}/novel-chapters/chapter-with-content/${novelId}?chapterURL=${encodedChapterURL}`);
+    return this.httpClient.get<INovelChapter>(`${this.ROOT_URL}/novel-chapters/chapter-with-content?novelUrl=${novelUrl}&chapterURL=${encodedChapterURL}`);
   }
 
   public getFetchNovelWithChapterContent(chapterURL: string, novelId: string) {

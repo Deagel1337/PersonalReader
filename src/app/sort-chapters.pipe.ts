@@ -16,8 +16,8 @@ export class SortChaptersPipe implements PipeTransform {
     if(!novelChapters || undefined) return []
 
     return novelChapters.sort((a, b) => {
-      const chapterNumberA = this.extractChapterNumber(a.chapterURL);
-      const chapterNumberB = this.extractChapterNumber(b.chapterURL);
+      const chapterNumberA = this.extractChapterNumber(a.chapterUrl);
+      const chapterNumberB = this.extractChapterNumber(b.chapterUrl);
 
       if (preference === SortingPreference.ASCENDING) {
         return chapterNumberA - chapterNumberB;

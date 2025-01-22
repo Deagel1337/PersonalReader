@@ -35,7 +35,7 @@ export class TextOverviewDialogComponent implements OnInit {
   constructor(
     public dialogRef: MatDialogRef<TextOverviewDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: {
-      novelURL: string,
+      novelUrl: string,
       isHotChapter: boolean
     },
     private scribbleHubCrawlerService: ScribblehubCrawlerService
@@ -43,7 +43,7 @@ export class TextOverviewDialogComponent implements OnInit {
   }
 
   ngOnInit() {
-    this.scribbleHubCrawlerService.getTempHotChapterInfo(this.data.novelURL).subscribe({
+    this.scribbleHubCrawlerService.getTempHotChapterInfo(this.data.novelUrl).subscribe({
       next: (info) => {
 
         this.loadedChapters = info.chapters || [];

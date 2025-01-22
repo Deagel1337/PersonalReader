@@ -22,6 +22,7 @@ import {INovelChapter} from "../model/NovelChapter";
 export class TextReaderComponent implements OnInit {
   @ViewChild('paragraphContainer', { static: false }) paragraphContainer!: ElementRef;
   novelId: string = "";
+  novelUrl: string = "";
   chapterURL: string = '';
   novelChapter: INovelChapter | null = null;
   loader = false;
@@ -35,10 +36,10 @@ export class TextReaderComponent implements OnInit {
   }
 
   private handleRouteParams(params: {[key: string]: any}) {
-    const { chapterURL, novelId } = params;
+    const { chapterURL, novelUrl } = params;
     this.chapterURL = chapterURL;
-    this.novelId = novelId;
-    this.fetchAndSetChapterContent(this.chapterURL, this.novelId);
+    this.novelUrl = novelUrl;
+    this.fetchAndSetChapterContent(this.chapterURL, this.novelUrl);
   }
 
   scrollToTop(): void {
@@ -81,7 +82,7 @@ export class TextReaderComponent implements OnInit {
 
   getNextChapterContent() {
     if(this.novelChapter?.nextChapterURL) {
-      this.fetchAndSetChapterContent(this.novelChapter?.nextChapterURL,this.novelId);
+      this.fetchAndSetChapterContent(this.novelChapter?.nextChapterURL,this.novelUrl);
       this.scrollToTop(); // Optional: Scrollen nach dem Laden
     }
     else {
@@ -91,17 +92,17 @@ export class TextReaderComponent implements OnInit {
 
   getPrevChapterContent() {
     if(this.novelChapter?.prevChapterURL) {
-      this.fetchAndSetChapterContent(this.novelChapter.prevChapterURL, this.novelId);
+      this.fetchAndSetChapterContent(this.novelChapter.prevChapterURL, this.novelUrl);
       this.scrollToTop(); // Optional: Scrollen nach dem Laden
     } else {
       alert("This is the last chapter!")
     }
   }
 
-  private fetchAndSetChapterContent(novelURL: string, novelId: string){
+  private fetchAndSetChapterContent(chapterUrl: string, novelUrl: string){
     this.loader = true;
     this.scribblehubCrawlerService
-    .getChapterContent(novelURL, novelId)
+    .getChapterContent(chapterUrl, novelUrl)
     .subscribe({
       next: (result: INovelChapter) => {
         this.novelChapter = result;
@@ -111,7 +112,7 @@ export class TextReaderComponent implements OnInit {
         console.error('Error fetching novel data:', err);
         if(!this.novelChapter) {
           this.novelChapter = {
-            chapterURL: "",
+            chapterUrl: "",
             chapterTitle: "Not Found",
             chapterContent:  ["Failed to fetch chapter data"]
           }
