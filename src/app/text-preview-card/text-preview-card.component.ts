@@ -51,7 +51,8 @@ export class TextPreviewCardComponent{
     const dialogRef = this.dialog.open(TextDialogComponent, {
       data: {
         novelURL: this.textSource.novelURL,
-        isHotChapterDescription: true
+        isHotChapterDescription: true,
+        novelChapterUrl: this.textSource.chapterLink
       },
     });
 

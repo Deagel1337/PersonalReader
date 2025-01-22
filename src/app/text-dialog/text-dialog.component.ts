@@ -7,8 +7,9 @@ import {
   MatDialogTitle,
   MAT_DIALOG_DATA
 } from '@angular/material/dialog';
-import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
+import {ScribblehubCrawlerService, TempHotChapterInfo} from "../services/scribblehub-crawler.service";
 import {CommonModule} from "@angular/common";
+import {Observable} from "rxjs";
 
 @Component({
   selector: 'app-text-dialog',
@@ -25,6 +26,7 @@ import {CommonModule} from "@angular/common";
 })
 export class TextDialogComponent implements OnInit {
   description: string[] = [];
+  hasError: boolean = false;
 
   constructor(
     public dialogRef: MatDialogRef<TextDialogComponent>,
@@ -32,26 +34,30 @@ export class TextDialogComponent implements OnInit {
       novelDescription?: string[],
       novelURL?: string,
       isHotChapterDescription?: boolean,
+      novelChapterUrl?: string
     },
     private scribbleHubCrawlerService: ScribblehubCrawlerService
   ) {
     effect(()=>{
-      if(this.data.isHotChapterDescription) {
-        const description = this.scribbleHubCrawlerService.userSelectedNovel();
-        if(description) {
-          this.description = description.description;
-        }
-      }
+      // TODO: Die neue Funktion, um die temporären Beschreibungen und aktuelle Kapitel zu holen
+      // Auch bei dem anderen Modal implementer
+      // if(this.data.isHotChapterDescription) {
+      //   const description = this.scribbleHubCrawlerService.userSelectedNovel();
+      //   if(description) {
+      //     this.description = description.description;
+      //   }
+      // }
+
     });
   }
 
   ngOnInit(): void {
-    if (this.data.novelDescription && this.data.novelDescription.length > 0) {
-      this.description = this.data.novelDescription;
-    } else if (this.data.novelURL) {
-      this.scribbleHubCrawlerService.fetchAndSetUserSelectedNovel(this.data.novelURL,this.data.isHotChapterDescription || false);
-    } else {
-      console.error("Neither novel description nor novel URL provided.");
-    }
+    const tempHotChapterInfo: Observable<TempHotChapterInfo> = this.scribbleHubCrawlerService.getTempHotChapterInfo(this.data.novelURL ? this.data.novelURL : "");
+    tempHotChapterInfo.subscribe({
+      next: (info) => {
+        this.description = info.description ? info.description : [];
+      },
+      error: (error) => this.hasError = true,
+    });
   }
 }

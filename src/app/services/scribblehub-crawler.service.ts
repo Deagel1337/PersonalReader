@@ -7,7 +7,7 @@ import {INovelChapter} from "../model/NovelChapter";
 import {IBookmark} from "../model/Bookmark";
 import { environment } from '../../../environments/environment';
 
-type TempHotChapterInfo = {
+export type TempHotChapterInfo = {
   novelUrl: string;
   description?: string[],
   chapters?: INovelChapter[],
@@ -28,7 +28,7 @@ export class ScribblehubCrawlerService {
   constructor(private readonly httpClient:HttpClient) { }
 
   public getHotChapters() {
-    return this.httpClient.get<HotChapter[]>(`${this.ROOT_URL}/hot-chapters/all`)
+    return this.httpClient.get<HotChapter[]>(`${this.ROOT_URL}/hot-chapters/all`);
   }
 
   public fetchAndSetHotChapters() {
@@ -54,8 +54,8 @@ export class ScribblehubCrawlerService {
   }
   //TODO: Eine Funktion die die Temporären Beschreibung und 5 aktuelle Kapitel holt. Die hier auch mit einem Signal setzen
   // Hier kommt die Funktion hin
-  public getTempHotChapterInfo(hotChapterUrl: String) {
-    return this.httpClient.get<TempHotChapterInfo>(`${this.ROOT_URL}/hot-chapters/temp-info/${hotChapterUrl}`);
+  public getTempHotChapterInfo(novelUrl: String) {
+    return this.httpClient.get<TempHotChapterInfo>(`${this.ROOT_URL}/hot-chapters/temp-info?novelUrl=${novelUrl}`);
   }
 
   public getNovelWithChapterInfo(novelUrl: string, isHotChapter: boolean): Observable<Novel> {

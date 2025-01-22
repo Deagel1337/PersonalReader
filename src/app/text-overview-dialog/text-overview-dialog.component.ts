@@ -26,10 +26,11 @@ import { MatProgressSpinnerModule }  from '@angular/material/progress-spinner';
   templateUrl: './text-overview-dialog.component.html',
   styleUrl: './text-overview-dialog.component.css'
 })
-export class TextOverviewDialogComponent implements OnInit{
+export class TextOverviewDialogComponent implements OnInit {
   public loader: boolean = true;
   novel: Novel | null = null;
   loadedChapters: INovelChapter[] = [];
+  hasError: boolean = false;
 
   constructor(
     public dialogRef: MatDialogRef<TextOverviewDialogComponent>,
@@ -39,22 +40,20 @@ export class TextOverviewDialogComponent implements OnInit{
     },
     private scribbleHubCrawlerService: ScribblehubCrawlerService
   ) {
-    effect(() => {
-      const novel = this.scribbleHubCrawlerService.novelWithChapterInfo();
-      if(novel) {
-        this.novel = novel;
-        this.loadedChapters = this.novel.chapters as INovelChapter[];
-        this.loader = false;
-
-      }
-    })
   }
 
   ngOnInit() {
-    this.novel = null;
-    this.scribbleHubCrawlerService.novelWithChapterInfo.set(null);
-    this.scribbleHubCrawlerService.fetchAndSetNovelWitChapterInfo(this.data.novelURL || "", this.data.isHotChapter);
-    if(this.novel) this.loader = false;
+    this.scribbleHubCrawlerService.getTempHotChapterInfo(this.data.novelURL).subscribe({
+      next: (info) => {
+
+        this.loadedChapters = info.chapters || [];
+        this.loader = false;
+      },
+      error: () => {
+        this.loader = false;
+        this.hasError = true;
+      }
+    });
   }
 
   onNoClick(): void {
