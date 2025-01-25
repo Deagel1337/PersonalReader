@@ -8,4 +8,5 @@ export interface Novel {
   description: string[],
   chapters: string[] | INovelChapter[],
   imageUrl?: string;
+  createdAt?: Date;
 }

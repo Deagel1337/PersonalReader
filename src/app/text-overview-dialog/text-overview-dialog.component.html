@@ -10,7 +10,7 @@
     <mat-dialog-content style="width: fit-content;">
       <ul class="chapter-list">
         <li style="min-width: 400px;" *ngFor="let novelChapter of loadedChapters | sortChapters:SortingPreference.DESCENDING">
-          <a [routerLink]="['/reader', this.data.novelUrl, novelChapter.chapterUrl]" (click)="onNoClick()" class="chapter-link">
+          <a [routerLink]="['/reader', this.data.novelURL, novelChapter.chapterUrl]" (click)="onNoClick()" class="chapter-link">
             <h4 class="chapter-title">{{ novelChapter.chapterTitle }}</h4>
           </a>
         </li>

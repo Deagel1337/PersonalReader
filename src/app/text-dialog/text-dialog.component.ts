@@ -32,32 +32,35 @@ export class TextDialogComponent implements OnInit {
     public dialogRef: MatDialogRef<TextDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: {
       novelDescription?: string[],
-      novelURL?: string,
+      novelUrl?: string,
       isHotChapterDescription?: boolean,
       novelChapterUrl?: string
     },
     private scribbleHubCrawlerService: ScribblehubCrawlerService
   ) {
     effect(()=>{
-      // TODO: Die neue Funktion, um die temporären Beschreibungen und aktuelle Kapitel zu holen
-      // Auch bei dem anderen Modal implementer
-      // if(this.data.isHotChapterDescription) {
-      //   const description = this.scribbleHubCrawlerService.userSelectedNovel();
-      //   if(description) {
-      //     this.description = description.description;
-      //   }
-      // }
-
+      if(!this.data.isHotChapterDescription) {
+        const novel = this.scribbleHubCrawlerService.novelWithChapterInfo();
+        if(novel) {
+          this.description = novel.description || [];
+        }
+      }
     });
   }
 
   ngOnInit(): void {
-    const tempHotChapterInfo: Observable<TempHotChapterInfo> = this.scribbleHubCrawlerService.getTempHotChapterInfo(this.data.novelURL ? this.data.novelURL : "");
-    tempHotChapterInfo.subscribe({
-      next: (info) => {
-        this.description = info.description ? info.description : [];
-      },
-      error: (error) => this.hasError = true,
-    });
+    if(this.data.isHotChapterDescription) {
+      const tempHotChapterInfo: Observable<TempHotChapterInfo> = this.scribbleHubCrawlerService.getTempHotChapterInfo(this.data.novelUrl ? this.data.novelUrl : "");
+
+      tempHotChapterInfo.subscribe({
+        next: (info) => {
+          this.description = info.description ? info.description : [];
+        },
+        error: (error) => this.hasError = true,
+      });
+    }
+    else {
+      this.scribbleHubCrawlerService.fetchAndSetNovelWitChapterInfo(this.data.novelUrl ? this.data.novelUrl : "", false);
+    }
   }
 }

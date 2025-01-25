@@ -52,8 +52,7 @@ export class ScribblehubCrawlerService {
       complete: () => console.log('Completed fetching user selected novel')
     });
   }
-  //TODO: Eine Funktion die die Temporären Beschreibung und 5 aktuelle Kapitel holt. Die hier auch mit einem Signal setzen
-  // Hier kommt die Funktion hin
+
   public getTempHotChapterInfo(novelUrl: String) {
     return this.httpClient.get<TempHotChapterInfo>(`${this.ROOT_URL}/hot-chapters/temp-info?novelUrl=${novelUrl}`);
   }
@@ -68,7 +67,7 @@ export class ScribblehubCrawlerService {
       next: (novel) => this.novelWithChapterInfo.set(novel),
       error: (error) => console.error(error),
       complete: () => console.log('Completed fetching user novel with chpater info')
-    })
+    });
   }
 
   public getChapterContent(chapterURL: string, novelUrl: string): Observable<INovelChapter> {

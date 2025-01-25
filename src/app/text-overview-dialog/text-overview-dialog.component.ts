@@ -29,35 +29,53 @@ import { MatProgressSpinnerModule }  from '@angular/material/progress-spinner';
 export class TextOverviewDialogComponent implements OnInit {
   public loader: boolean = true;
   novel: Novel | null = null;
-  loadedChapters: INovelChapter[] = [];
+  loadedChapters:  INovelChapter[] = [];
   hasError: boolean = false;
 
   constructor(
     public dialogRef: MatDialogRef<TextOverviewDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: {
-      novelUrl: string,
+      novelURL: string,
       isHotChapter: boolean
     },
-    private scribbleHubCrawlerService: ScribblehubCrawlerService
-  ) {
-  }
+    private scribbleHubCrawlerService: ScribblehubCrawlerService) {
 
-  ngOnInit() {
-    this.scribbleHubCrawlerService.getTempHotChapterInfo(this.data.novelUrl).subscribe({
-      next: (info) => {
+    effect(()=>{
+      if(!this.data.isHotChapter) {
+        const novel = this.scribbleHubCrawlerService.novelWithChapterInfo();
+        if(novel) {
+          this.loadedChapters = (novel.chapters as INovelChapter[]) || [];
 
-        this.loadedChapters = info.chapters || [];
-        this.loader = false;
-      },
-      error: () => {
-        this.loader = false;
-        this.hasError = true;
+          this.loadedChapters.sort((a: INovelChapter, b:INovelChapter): number => {
+            if(a.chapterUrl != undefined && b.chapterUrl != undefined) {
+              return a.chapterUrl.localeCompare(b.chapterUrl);
+            }
+            return 0;
+          });
+        }
       }
     });
   }
 
+  ngOnInit() {
+    if(this.data.isHotChapter) {
+      this.scribbleHubCrawlerService.getTempHotChapterInfo(this.data.novelURL).subscribe({
+        next: (info) => {
+          this.loadedChapters = info.chapters || [];
+          this.loader = false;
+        },
+        error: () => {
+          this.loader = false;
+          this.hasError = true;
+        }
+      });
+    } else {
+      this.scribbleHubCrawlerService.fetchAndSetNovelWitChapterInfo(this.data.novelURL, false);
+    }
+  }
+
   onNoClick(): void {
-    this.scribbleHubCrawlerService.userSelectedNovel.set(null)
+    this.scribbleHubCrawlerService.novelWithChapterInfo.set(null)
     this.dialogRef.close();
   }
 

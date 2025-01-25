@@ -78,30 +78,31 @@ export class TextBookmarkComponent implements OnInit{
   }
 
   openChapterDialog(novel: Novel): void {
+    this.scribbleHubCrawlerService.fetchAndSetUserSelectedNovel(novel.novelURL, false);
+
     // Daten für die Übersicht aus dem Backend holen
     if(this.novels) this.hideLoaderOnSite();
     // Daten dem Dialog übergeben
     const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
       data: {
         novelURL: novel.novelURL,
-        novel: novel,
         isHotChapter: false,
       }
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      console.log('The dialog was closed');
+      this.scribbleHubCrawlerService.userSelectedNovel.set(null);
       this.hideLoaderOnSite();
     });
   }
 
   openDialog(novel:Novel): void {
     const dialogRef = this.dialog.open(TextDialogComponent, {
-      data: {novelDescription: novel.description,}
+      data: {novelUrl: novel.novelURL,}
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      console.log('The dialog was closed');
+      this.scribbleHubCrawlerService.userSelectedNovel.set(null);
     });
   }
 }
