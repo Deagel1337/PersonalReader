@@ -1,16 +1,14 @@
-import {Component, effect, Injector, Input} from '@angular/core';
+import { Component, effect, Input } from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { PreviewTextPipe } from '../pipes/preview-text.pipe';
-import { RouterLink } from '@angular/router';
-import { MatDialog, MatDialogActions } from '@angular/material/dialog';
+import { MatDialog } from '@angular/material/dialog';
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
 import { CommonModule } from '@angular/common';
 import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
 import { CustomLoaderComponent } from '../custom-loader/custom-loader.component';
 import { HotChapter } from "../model/HotChapter";
 import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
-import {Novel} from "../model/Novel";
 
 @Component({
   selector: 'app-text-preview-card',
@@ -34,12 +32,11 @@ export class TextPreviewCardComponent{
     chapterTitle: "",
     author: "",
     createdAt: ""
-  }
+  };
   showLoader: boolean = false;
 
-  constructor(public dialog: MatDialog,
-              private readonly scribbleHubCrawlerService: ScribblehubCrawlerService,
-  ) {
+
+  constructor(public dialog: MatDialog, private readonly scribbleHubCrawlerService: ScribblehubCrawlerService) {
   }
 
   hideLoaderOnSite(): void {
@@ -57,7 +54,7 @@ export class TextPreviewCardComponent{
     });
 
     dialogRef.afterClosed().subscribe(result => {
-      this.scribbleHubCrawlerService.userSelectedNovel.set(null);
+      // this.scribbleHubCrawlerService.userSelectedNovel.set(null);
     });
   }
 
@@ -70,17 +67,13 @@ export class TextPreviewCardComponent{
       }
     });
 
+    // Sicherstellen, dass der Loader wieder ausgeblendet wird
     dialogRef.afterClosed().subscribe(() => {
-      this.hideLoaderOnSite(); // Sicherstellen, dass der Loader wieder ausgeblendet wird
+      this.hideLoaderOnSite();
     });
   }
 
   bookmarkChapter(): void {
-    try {
       this.scribbleHubCrawlerService.setBookmarkNovel(this.textSource.novelURL);
-    }
-    catch {
-      console.error("Couldnt Bookmark");
-    }
   }
 }

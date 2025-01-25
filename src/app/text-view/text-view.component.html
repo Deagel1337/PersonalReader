@@ -1,18 +1,23 @@
-<app-custom-loader *ngIf="showLoader"/>
-<div class="text-view-overall-card-container" *ngIf="!showLoader">
-  <div class="text-view-header-container">
-    <h1 class="text-view-headline">Hot Chapters</h1>
+@if(showLoader) {
+  <app-custom-loader></app-custom-loader>
+}
+@else {
+  <div class="text-view-overall-card-container" *ngIf="!showLoader">
+    <div class="text-view-header-container">
+      <h1 class="text-view-headline">Hot Chapters</h1>
+    </div>
+    <div class="text-view-controls">
+      <label for="filter">Filter</label>
+      <select id="filter" (change)="handleFilterChangeEvent($event)">
+        <option value="newest">Neuste Kapitel</option>
+        <option value="oldest">Alte Kapitel</option>
+      </select>
+    </div>
+    <ul class="text-view-card-container">
+      <li *ngFor="let chapter of hotChapters">
+        <app-text-preview-card [textSource]="chapter"></app-text-preview-card>
+      </li>
+    </ul>
   </div>
-  <div class="text-view-controls">
-    <label for="filter">Filter</label>
-    <select id="filter" (change)="handleFilterChangeEvent($event)">
-      <option value="oldest">Alte Kapitel</option>
-      <option value="newest">Neuste Kapitel</option>
-    </select>
-  </div>
-  <ul class="text-view-card-container">
-    <li *ngFor="let chapter of hotChapters">
-      <app-text-preview-card [textSource]="chapter"></app-text-preview-card>
-    </li>
-  </ul>
-</div>
+
+}

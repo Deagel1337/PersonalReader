@@ -24,6 +24,7 @@ export class ScribblehubCrawlerService {
   novelWithChapterInfo = signal<Novel | null>(null);
   novelWithChapterContent = signal<INovelChapter | null>(null);
   bookmarkedNovels = signal<IBookmark[] | null>(null);
+  hasSuccessfullyBookmarked = signal<boolean>(false);
 
   constructor(private readonly httpClient:HttpClient) { }
 
@@ -38,6 +39,7 @@ export class ScribblehubCrawlerService {
       complete: () => console.log('Completed fetching hot chapters')
     });
   }
+
   public addNovelToDatabase(novelUrl: string, isHotChapter: Boolean): Observable<Novel> {
     return this.httpClient.post<Novel>(`${this.ROOT_URL}/novels/add`, {
       novelUrl: novelUrl,
@@ -115,16 +117,11 @@ export class ScribblehubCrawlerService {
   public setBookmarkNovel(novelURL: string) {
     this.bookmarkNovel(novelURL)
       .subscribe({
-        next: (response:HttpResponse<any>) => {
-          console.log(response)
-          alert("Bookmark added successfully!");
+        next: () => {
+          this.hasSuccessfullyBookmarked.set(true);
         },
-        error: (error) => {
-          alert("Bookmarking failed!");
-          console.error(error);
-        },
-        complete: () => {
-          console.log("Bookmark addition process completed");
+        error: () => {
+          this.hasSuccessfullyBookmarked.set(false);
         },
       });
   }

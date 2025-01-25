@@ -31,7 +31,7 @@ export class TextViewComponent implements OnInit {
     effect(() => {
       const chapters = this.scribbleHubWebCrawlerService.hotChaptersSignal();
       if (chapters) {
-        this.hotChapters = chapters.sort((a,b)=>new Date(a.createdAt).getTime() - new Date(b.createdAt).getTime());
+        this.hotChapters = this.sortHotChaptersByDateAscending(chapters);
         if (this.hotChapters.length > 0) {
           this.hideLoader();
         }
@@ -56,5 +56,9 @@ export class TextViewComponent implements OnInit {
   ngOnInit() {
     this.scribbleHubWebCrawlerService.fetchAndSetHotChapters();
     if(this.hotChapters) this.hideLoader();
+  }
+
+  private sortHotChaptersByDateAscending(hotChapters: HotChapter[]): HotChapter[] {
+    return hotChapters.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
   }
 }
