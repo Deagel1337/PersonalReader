@@ -15,7 +15,7 @@
     </div>
     <ul class="text-view-card-container">
       <li *ngFor="let chapter of hotChapters">
-        <app-text-preview-card [textSource]="chapter"></app-text-preview-card>
+        <app-text-preview-card [textSource]="chapter" (selectedNovelTitle)="openBookmarkModal($event)" />
       </li>
     </ul>
   </div>

@@ -6,7 +6,6 @@
   padding-right: 5px;
   margin-right: 10px;
   margin-left: 10px;
-  overflow-y: scroll;
 }
 label {
   color: white;
@@ -41,7 +40,6 @@ ul {
     color: white;
     height: inherit;
     max-height: inherit;
-    overflow-y: auto;
     margin: 0;
 }
 

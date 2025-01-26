@@ -1,4 +1,4 @@
-import { Component, effect, Input } from '@angular/core';
+import {Component, effect, EventEmitter, Input, Output} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { PreviewTextPipe } from '../pipes/preview-text.pipe';
@@ -24,7 +24,7 @@ import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.servi
   styleUrl: './text-preview-card.component.css'
 })
 
-export class TextPreviewCardComponent{
+export class TextPreviewCardComponent {
   @Input() textSource : HotChapter =  {
     novelTitle: "",
     novelURL: "",
@@ -33,6 +33,10 @@ export class TextPreviewCardComponent{
     author: "",
     createdAt: ""
   };
+
+  @Output()
+  selectedNovelTitle = new EventEmitter<string>();
+
   showLoader: boolean = false;
 
 
@@ -75,5 +79,6 @@ export class TextPreviewCardComponent{
 
   bookmarkChapter(): void {
       this.scribbleHubCrawlerService.setBookmarkNovel(this.textSource.novelURL);
+      this.selectedNovelTitle.emit(this.textSource.novelTitle);
   }
 }

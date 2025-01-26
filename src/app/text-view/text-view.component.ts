@@ -6,6 +6,8 @@ import { TextblockService } from '../services/textblock.service';
 import { CustomLoaderComponent } from '../custom-loader/custom-loader.component';
 import { ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {HotChapter} from "../model/HotChapter";
+import {MatDialog} from "@angular/material/dialog";
+import {SuccessNotificationModalComponent} from "../success-notification-modal/success-notification-modal.component";
 
 enum SortingPreference {
   Newest = "newest",
@@ -26,16 +28,24 @@ enum SortingPreference {
 export class TextViewComponent implements OnInit {
   hotChapters: HotChapter[] = [];
   showLoader: boolean = true;
+  hasSuccessfullyBookmarked: boolean = false;
+  selectedNovelTitle: string = "";
 
-  constructor(private scribbleHubWebCrawlerService: ScribblehubCrawlerService){
+  constructor(private scribbleHubWebCrawlerService: ScribblehubCrawlerService, public dialog: MatDialog) {
     effect(() => {
+      // Es wird zum HotChapter-Signal abonniert. Wenn ein neuer Wert vorhanden ist, wird dieser in die Variable hotChapters gespeichert
       const chapters = this.scribbleHubWebCrawlerService.hotChaptersSignal();
+
+      // Wenn chapters nicht null ist, wird die Methode sortHotChaptersByDateAscending aufgerufen und der Loader wird versteckt
       if (chapters) {
         this.hotChapters = this.sortHotChaptersByDateAscending(chapters);
         if (this.hotChapters.length > 0) {
           this.hideLoader();
         }
       }
+
+      // Es wird noch darauf gehört, ob das setzten des Lesezeichens erfolgreich gewesen ist.
+      this.hasSuccessfullyBookmarked = this.scribbleHubWebCrawlerService.hasSuccessfullyBookmarked();
     });
   }
 
@@ -56,6 +66,19 @@ export class TextViewComponent implements OnInit {
   ngOnInit() {
     this.scribbleHubWebCrawlerService.fetchAndSetHotChapters();
     if(this.hotChapters) this.hideLoader();
+  }
+
+  openBookmarkModal(novelTitle: string) {
+    if(novelTitle !== undefined) {
+      const dialogRef = this.dialog.open(SuccessNotificationModalComponent, {
+        data: { novelTitle: novelTitle }
+      });
+
+      dialogRef.afterClosed().subscribe(() => {
+        this.scribbleHubWebCrawlerService.hasSuccessfullyBookmarked.set(false);
+      });
+
+    }
   }
 
   private sortHotChaptersByDateAscending(hotChapters: HotChapter[]): HotChapter[] {
