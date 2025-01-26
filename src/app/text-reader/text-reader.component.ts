@@ -1,7 +1,7 @@
 import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
 import {CommonModule} from '@angular/common';
-import {ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {INovelChapter} from "../model/NovelChapter";
 /* TODO:
@@ -29,10 +29,11 @@ export class TextReaderComponent implements OnInit {
   constructor(
     private readonly scribblehubCrawlerService: ScribblehubCrawlerService,
     private readonly route: ActivatedRoute,
+    private readonly router: Router
   ) {}
 
   ngOnInit() {
-    this.route.params.subscribe(this.handleRouteParams.bind(this));
+    this.route.queryParams.subscribe(this.handleRouteParams.bind(this));
   }
 
   private handleRouteParams(params: {[key: string]: any}) {
@@ -83,7 +84,13 @@ export class TextReaderComponent implements OnInit {
   getNextChapterContent() {
     if(this.novelChapter?.nextChapterURL) {
       this.fetchAndSetChapterContent(this.novelChapter?.nextChapterURL,this.novelUrl);
-      this.scrollToTop(); // Optional: Scrollen nach dem Laden
+
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { chapterURL: this.novelChapter?.nextChapterURL, novelUrl: this.novelUrl },
+        queryParamsHandling: 'merge'
+      });
+      this.scrollToTop();
     }
     else {
       alert("This is the newest chapter!");
@@ -93,6 +100,11 @@ export class TextReaderComponent implements OnInit {
   getPrevChapterContent() {
     if(this.novelChapter?.prevChapterURL) {
       this.fetchAndSetChapterContent(this.novelChapter.prevChapterURL, this.novelUrl);
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { chapterURL: this.novelChapter?.prevChapterURL, novelUrl: this.novelUrl },
+        queryParamsHandling: 'merge'
+      });
       this.scrollToTop(); // Optional: Scrollen nach dem Laden
     } else {
       alert("This is the last chapter!")
