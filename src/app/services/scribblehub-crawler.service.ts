@@ -49,7 +49,9 @@ export class ScribblehubCrawlerService {
 
   public fetchAndSetUserSelectedNovel(novelUrl: string, isHotChapter: boolean) {
     this.addNovelToDatabase(novelUrl, isHotChapter).subscribe({
-      next: (novel => this.userSelectedNovel.set(novel)),
+      next: (novel => {
+        this.userSelectedNovel.set(novel);
+      }),
       error: (error) => console.error(error),
       complete: () => console.log('Completed fetching user selected novel')
     });

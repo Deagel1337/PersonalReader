@@ -1,4 +1,4 @@
-import {Component, effect, Inject, OnInit} from '@angular/core';
+import {Component, effect, Inject} from '@angular/core';
 import {
   MAT_DIALOG_DATA,
   MatDialogActions,
@@ -37,7 +37,6 @@ export class SuccessNotificationModalComponent {
   }
 
   onNoClick(): void {
-    this.scribbleHubCrawlerService.hasSuccessfullyBookmarked.set(false);
     this.dialogRef.close();
   }
 }
