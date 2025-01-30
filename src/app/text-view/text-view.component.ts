@@ -30,6 +30,7 @@ export class TextViewComponent implements OnInit {
   showLoader: boolean = true;
   hasSuccessfullyBookmarked: boolean = false;
   selectedNovelTitle: string = "";
+  hasError: boolean = false;
 
   constructor(private scribbleHubWebCrawlerService: ScribblehubCrawlerService, public dialog: MatDialog) {
     effect(() => {
@@ -46,6 +47,9 @@ export class TextViewComponent implements OnInit {
 
       // Es wird noch darauf gehört, ob das setzten des Lesezeichens erfolgreich gewesen ist.
       this.hasSuccessfullyBookmarked = this.scribbleHubWebCrawlerService.hasSuccessfullyBookmarked();
+
+      // Falls ein Error auftaucht beim Laden von Kapiteln
+      this.hasError = !!this.scribbleHubWebCrawlerService.scribblehubWebCrawlerError();
     });
   }
 
@@ -76,6 +80,7 @@ export class TextViewComponent implements OnInit {
 
       dialogRef.afterClosed().subscribe(() => {
         this.scribbleHubWebCrawlerService.hasSuccessfullyBookmarked.set(false);
+        this.scribbleHubWebCrawlerService.hasErrorByBookmarking.set(false);
       });
 
     }

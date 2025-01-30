@@ -25,6 +25,8 @@ export class ScribblehubCrawlerService {
   novelWithChapterContent = signal<INovelChapter | null>(null);
   bookmarkedNovels = signal<IBookmark[] | null>(null);
   hasSuccessfullyBookmarked = signal<boolean>(false);
+  hasErrorByBookmarking = signal<boolean>(false);
+  scribblehubWebCrawlerError = signal<Error | null>(null);
 
   constructor(private readonly httpClient:HttpClient) { }
 
@@ -35,7 +37,7 @@ export class ScribblehubCrawlerService {
   public fetchAndSetHotChapters() {
     this.getHotChapters().subscribe({
       next: (hotChapters) => this.hotChaptersSignal.set(hotChapters),
-      error: (error) => console.error(error),
+      error: (error: Error) => this.scribblehubWebCrawlerError.set(error),
       complete: () => console.log('Completed fetching hot chapters')
     });
   }
@@ -124,6 +126,7 @@ export class ScribblehubCrawlerService {
         },
         error: () => {
           this.hasSuccessfullyBookmarked.set(false);
+          this.hasErrorByBookmarking.set(true);
         },
       });
   }

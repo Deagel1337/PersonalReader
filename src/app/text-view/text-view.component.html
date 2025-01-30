@@ -1,8 +1,15 @@
 @if(showLoader) {
   <app-custom-loader></app-custom-loader>
 }
+@else if (hasError) {
+  <div class="text-view-card-container">
+    <div class="text-view-header-container">
+      <h1 class="text-view-headline">Something went wrong</h1>
+    </div>
+  </div>
+}
 @else {
-  <div class="text-view-overall-card-container" *ngIf="!showLoader">
+  <div class="text-view-overall-card-container">
     <div class="text-view-header-container">
       <h1 class="text-view-headline">Hot Chapters</h1>
     </div>

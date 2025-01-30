@@ -43,6 +43,7 @@ export class TextOverviewDialogComponent implements OnInit {
     effect(()=>{
       if(!this.data.isHotChapter) {
         const novel = this.scribbleHubCrawlerService.novelWithChapterInfo();
+
         if(novel) {
           this.loadedChapters = (novel.chapters as INovelChapter[]) || [];
 

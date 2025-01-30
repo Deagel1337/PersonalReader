@@ -25,6 +25,7 @@ import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service
 })
 export class SuccessNotificationModalComponent {
   showLoader: boolean = false;
+  showError: boolean = false;
 
   constructor(
     public dialogRef: MatDialogRef<SuccessNotificationModalComponent>,
@@ -33,6 +34,7 @@ export class SuccessNotificationModalComponent {
   ) {
     effect(() => {
       this.showLoader = !this.scribbleHubCrawlerService.hasSuccessfullyBookmarked();
+      this.showError = this.scribbleHubCrawlerService.hasErrorByBookmarking();
     });
   }
 

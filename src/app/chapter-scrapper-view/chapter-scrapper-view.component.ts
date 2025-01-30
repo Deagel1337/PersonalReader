@@ -46,6 +46,9 @@ export class ChapterScrapperViewComponent {
 
     dialogRef.afterClosed().subscribe(() => {
       this.scribbleHubCrawlerService.userSelectedNovel.set(null);
+      this.scribbleHubCrawlerService.hasSuccessfullyBookmarked.set(false);
+
+      // Setzt die Texteingabe zurück
       this.href = "";
     });
   }

@@ -5,7 +5,6 @@ import {ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet} from
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {INovelChapter} from "../model/NovelChapter";
 /* TODO:
-    1. URL neu setzen, nachdem der nächste Chpater neugeladen wurde
     2. Einen Button, der die Kapitel des Novels anzeigt, die Kapitel können dann gefetched werden, vielleicht, die in
     den Redis-Cache speichern, um nicht dauerhaft aus der MongoDb zu holen. Diese liegen dort dann von einer halben
     Stunde bis zur einer ganzen Stunde*/
@@ -21,11 +20,11 @@ import {INovelChapter} from "../model/NovelChapter";
 })
 export class TextReaderComponent implements OnInit {
   @ViewChild('paragraphContainer', { static: false }) paragraphContainer!: ElementRef;
-  novelId: string = "";
   novelUrl: string = "";
   chapterURL: string = '';
   novelChapter: INovelChapter | null = null;
   loader = false;
+
   constructor(
     private readonly scribblehubCrawlerService: ScribblehubCrawlerService,
     private readonly route: ActivatedRoute,
@@ -33,14 +32,24 @@ export class TextReaderComponent implements OnInit {
   ) {}
 
   ngOnInit() {
-    this.route.queryParams.subscribe(this.handleRouteParams.bind(this));
+    if(!this.route.queryParams) {
+      this.route.params.subscribe(this.handleRouteParams.bind(this));
+    } else {
+      this.route.queryParams.subscribe(this.handleRouteParams.bind(this));
+
+      if(!this.chapterURL && !this.novelUrl) {
+        this.route.params.subscribe(this.handleRouteParams.bind(this));
+      }
+    }
   }
 
   private handleRouteParams(params: {[key: string]: any}) {
     const { chapterURL, novelUrl } = params;
     this.chapterURL = chapterURL;
     this.novelUrl = novelUrl;
-    this.fetchAndSetChapterContent(this.chapterURL, this.novelUrl);
+    if(this.chapterURL && this.novelUrl) {
+      this.fetchAndSetChapterContent(this.chapterURL, this.novelUrl);
+    }
   }
 
   scrollToTop(): void {
@@ -84,11 +93,12 @@ export class TextReaderComponent implements OnInit {
   getNextChapterContent() {
     if(this.novelChapter?.nextChapterURL) {
       this.fetchAndSetChapterContent(this.novelChapter?.nextChapterURL,this.novelUrl);
-
       this.router.navigate([], {
         relativeTo: this.route,
         queryParams: { chapterURL: this.novelChapter?.nextChapterURL, novelUrl: this.novelUrl },
         queryParamsHandling: 'merge'
+      }).then(() => {
+        this.novelChapter = null;
       });
       this.scrollToTop();
     }
