@@ -6,6 +6,7 @@ import {Observable} from "rxjs";
 import {INovelChapter} from "../model/NovelChapter";
 import {IBookmark} from "../model/Bookmark";
 import { environment } from '../../../environments/environment';
+import {PaginatedHotChapters} from "../../common/types";
 
 export type TempHotChapterInfo = {
   novelUrl: string;
@@ -129,5 +130,9 @@ export class ScribblehubCrawlerService {
           this.hasErrorByBookmarking.set(true);
         },
       });
+  }
+
+  public getPaginatorHotChapters(page: number, limit: number): Observable<PaginatedHotChapters> {
+    return this.httpClient.get<PaginatedHotChapters>(`${this.ROOT_URL}/hot-chapters/get-paginated/${page}/${limit}`);
   }
 }

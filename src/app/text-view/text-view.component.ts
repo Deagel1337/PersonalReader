@@ -1,13 +1,14 @@
 import { CommonModule } from '@angular/common';
-import {Component, effect, Injector, OnInit} from '@angular/core';
+import { Component, effect, OnInit } from '@angular/core';
 import { TextPreviewCardComponent } from '../text-preview-card/text-preview-card.component';
-import { TextBlock } from '../model/textblock';
-import { TextblockService } from '../services/textblock.service';
 import { CustomLoaderComponent } from '../custom-loader/custom-loader.component';
-import { ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
-import {HotChapter} from "../model/HotChapter";
-import {MatDialog} from "@angular/material/dialog";
-import {SuccessNotificationModalComponent} from "../success-notification-modal/success-notification-modal.component";
+import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
+import { HotChapter } from "../model/HotChapter";
+import { MatDialog } from "@angular/material/dialog";
+import { SuccessNotificationModalComponent } from "../success-notification-modal/success-notification-modal.component";
+import { FormsModule } from "@angular/forms";
+import {MatPaginator, PageEvent} from "@angular/material/paginator";
+import {PaginatedHotChapters} from "../../common/types";
 
 enum SortingPreference {
   Newest = "newest",
@@ -20,7 +21,9 @@ enum SortingPreference {
   imports: [
     CommonModule,
     TextPreviewCardComponent,
-    CustomLoaderComponent
+    CustomLoaderComponent,
+    FormsModule,
+    MatPaginator
   ],
   templateUrl: './text-view.component.html',
   styleUrl: './text-view.component.css'
@@ -29,8 +32,12 @@ export class TextViewComponent implements OnInit {
   hotChapters: HotChapter[] = [];
   showLoader: boolean = true;
   hasSuccessfullyBookmarked: boolean = false;
-  selectedNovelTitle: string = "";
   hasError: boolean = false;
+  limit: number = 10;
+  page: number = 0;
+  length: number = 100;
+
+  pageEvent: PageEvent | undefined;
 
   constructor(private scribbleHubWebCrawlerService: ScribblehubCrawlerService, public dialog: MatDialog) {
     effect(() => {
@@ -53,6 +60,33 @@ export class TextViewComponent implements OnInit {
     });
   }
 
+  ngOnInit() {
+    // this.scribbleHubWebCrawlerService.fetchAndSetHotChapters();
+    this.fetchPaginatedHotChapters(this.page, this.limit);
+    if(this.hotChapters) this.hideLoader();
+  }
+
+  handlePageEvent(event: PageEvent) {
+    this.pageEvent = event;
+    this.limit = event.pageSize;
+    this.page = event.pageIndex;
+
+    this.fetchPaginatedHotChapters(this.page, this.limit);
+  }
+
+  fetchPaginatedHotChapters(page: number, limit: number) {
+    this.scribbleHubWebCrawlerService.getPaginatorHotChapters(page, limit).subscribe({
+      next: (response: PaginatedHotChapters) => {
+        this.scribbleHubWebCrawlerService.hotChaptersSignal.set(response.hotChapters);
+        this.length = response.length
+      },
+      error: () => {
+        this.hasError = true;
+      },
+      complete: () => console.log('Completed fetching hot chapters')
+    });
+  }
+
   handleFilterChangeEvent(event: Event) {
     const filterValue = (event.target as HTMLSelectElement).value;
 
@@ -65,11 +99,6 @@ export class TextViewComponent implements OnInit {
 
   hideLoader(): void {
     this.showLoader = false;
-  }
-
-  ngOnInit() {
-    this.scribbleHubWebCrawlerService.fetchAndSetHotChapters();
-    if(this.hotChapters) this.hideLoader();
   }
 
   openBookmarkModal(novelTitle: string) {
