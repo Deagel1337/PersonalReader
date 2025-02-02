@@ -1,5 +1,15 @@
 @if(isScrapping) {
   <app-custom-loader></app-custom-loader>
+} @else if (hasError) {
+  <div class="chapter-scrapper-view-component">
+    <h2 class="chapter-scrapper-view-headline">Error while fetching the Chapter!</h2>
+    <div class="chapter-scrapper-view-container">
+      <p class="chapter-scrapper-view-paragraph">There was an error while fetching the Chapter. Please try again later!</p>
+      <button name="goBackButton" class="yoink-button" (click)="goBackToStandardView()">
+        Go Back
+      </button>
+    </div>
+  </div>
 }
 @else {
   <div class="chapter-scrapper-view-component">

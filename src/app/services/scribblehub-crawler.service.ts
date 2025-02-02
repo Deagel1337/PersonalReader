@@ -55,7 +55,10 @@ export class ScribblehubCrawlerService {
       next: (novel => {
         this.userSelectedNovel.set(novel);
       }),
-      error: (error) => console.error(error),
+      error: () => {
+        this.hasSuccessfullyBookmarked.set(false);
+        this.hasErrorByBookmarking.set(true);
+      },
       complete: () => console.log('Completed fetching user selected novel')
     });
   }

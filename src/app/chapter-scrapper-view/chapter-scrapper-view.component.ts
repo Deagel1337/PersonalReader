@@ -21,6 +21,7 @@ import { MatDialog } from "@angular/material/dialog";
 export class ChapterScrapperViewComponent {
   href: string = "";
   isScrapping: boolean = false;
+  hasError: boolean = false;
 
   constructor(protected scribbleHubCrawlerService: ScribblehubCrawlerService, public dialog: MatDialog) {
     effect(() => {
@@ -33,6 +34,10 @@ export class ChapterScrapperViewComponent {
           if(this.scribbleHubCrawlerService.hasSuccessfullyBookmarked() && !this.isScrapping) {
             this.openSuccessModal(userSelectedNovel?.title || "");
           }
+      }
+      if (this.scribbleHubCrawlerService.hasErrorByBookmarking()) {
+        this.hasError = true;
+        this.isScrapping = false;
       }
     });
   }
@@ -56,5 +61,12 @@ export class ChapterScrapperViewComponent {
   public scrapeChapter() {
     this.isScrapping = true;
     this.scribbleHubCrawlerService.fetchAndSetUserSelectedNovel(this.href, false);
+  }
+
+  goBackToStandardView() {
+    this.scribbleHubCrawlerService.userSelectedNovel.set(null);
+    this.scribbleHubCrawlerService.hasErrorByBookmarking.set(false);
+    this.hasError = false;
+    this.isScrapping = false;
   }
 }
