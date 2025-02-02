@@ -35,6 +35,10 @@ export class SuccessNotificationModalComponent {
     effect(() => {
       this.showLoader = !this.scribbleHubCrawlerService.hasSuccessfullyBookmarked();
       this.showError = this.scribbleHubCrawlerService.hasErrorByBookmarking();
+
+      if(this.showError) {
+        this.showLoader = false;
+      }
     });
   }
 

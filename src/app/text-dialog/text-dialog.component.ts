@@ -56,7 +56,7 @@ export class TextDialogComponent implements OnInit {
         next: (info) => {
           this.description = info.description ? info.description : [];
         },
-        error: (error) => this.hasError = true,
+        error: () => this.hasError = true,
       });
     }
     else {

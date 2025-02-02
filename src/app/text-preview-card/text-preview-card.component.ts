@@ -1,4 +1,4 @@
-import {Component, effect, EventEmitter, Input, Output} from '@angular/core';
+import {Component, EventEmitter, Input, Output} from '@angular/core';
 import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { PreviewTextPipe } from '../pipes/preview-text.pipe';
