@@ -109,8 +109,11 @@ export class ScribblehubCrawlerService {
       .subscribe({
       next: () => {
         this.getBookmarkedNovels();
+        this.hasErrorByBookmarking.set(false);
       },
-      error: (error) => {console.error(error)},
+      error: () => {
+        this.hasErrorByBookmarking.set(true);
+      },
       complete: () => console.log('Completed deleting bookmark')
     })
   }

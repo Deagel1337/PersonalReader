@@ -36,6 +36,19 @@
   color: white;
 }
 
+.errorFormating {
+  color: red;
+
+}
+
+.error-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  font-size: 40px;
+}
+
 .custom-button {
   border-radius: 0;
   height: 100%;

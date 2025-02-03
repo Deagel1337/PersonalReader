@@ -30,6 +30,7 @@ export class TextBookmarkComponent implements OnInit{
 
   @ViewChild('bookmarks',{static: false}) bookmarks!: ElementRef;
   isActiveBookmark: boolean = true;
+  hasError: boolean = false;
 
   constructor(
     public dialog: MatDialog,
@@ -37,6 +38,10 @@ export class TextBookmarkComponent implements OnInit{
     private renderer: Renderer2
   ){
     effect(()=>{
+      if(this.novels.length <= 0) {
+        this.hasError = this.scribbleHubCrawlerService.hasErrorByBookmarking();
+      }
+
       const bookmarkedNovels = this.scribbleHubCrawlerService.bookmarkedNovels();
       if(bookmarkedNovels){
         this.bookmarkedChapters = bookmarkedNovels;
@@ -92,6 +97,7 @@ export class TextBookmarkComponent implements OnInit{
 
     dialogRef.afterClosed().subscribe(() => {
       this.scribbleHubCrawlerService.userSelectedNovel.set(null);
+      this.scribbleHubCrawlerService.hasErrorByBookmarking.set(false);
       this.hideLoaderOnSite();
     });
   }
@@ -103,6 +109,7 @@ export class TextBookmarkComponent implements OnInit{
 
     dialogRef.afterClosed().subscribe(() => {
       this.scribbleHubCrawlerService.userSelectedNovel.set(null);
+      this.scribbleHubCrawlerService.hasErrorByBookmarking.set(false);
     });
   }
 }

@@ -43,6 +43,9 @@ export class TextDialogComponent implements OnInit {
         const novel = this.scribbleHubCrawlerService.novelWithChapterInfo();
         if(novel) {
           this.description = novel.description || [];
+          this.hasError = false;
+        } else {
+          this.hasError = true;
         }
       }
     });
@@ -55,6 +58,7 @@ export class TextDialogComponent implements OnInit {
       tempHotChapterInfo.subscribe({
         next: (info) => {
           this.description = info.description ? info.description : [];
+          this.hasError = false;
         },
         error: () => this.hasError = true,
       });

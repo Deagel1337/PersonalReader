@@ -1,16 +1,34 @@
+@if(!hasError){
 <h1 class="bookmarkHeader">Bookmark</h1>
-<div #bookmarks class="text-bookmark-card-container content" *ngFor="let bookmark of bookmarkedChapters" >
-  <ng-container *ngIf="isNovelArray(bookmark.bookmarked)">
-    <div *ngFor="let novel of bookmark.bookmarked">
-        <app-novel-card [novel]="novel" [buttonFunctions]="{
-          openDialog:openDialog,
-          openChapterDialog:openChapterDialog,
-          deleteEntry:deleteEntry
-        }">
-          <button class="custom-button" (click)="openDialog(novel)"><i class="material-icons">description</i></button>
-          <button class="custom-button" (click)="openChapterDialog(novel)"><i class="material-icons">read_more</i></button>
-          <button class="custom-button" (click)="deleteEntry(novel._id || '')"><i class="material-icons">bookmark_remove</i></button>
-        </app-novel-card>
+  <div #bookmarks class="text-bookmark-card-container content" *ngFor="let bookmark of bookmarkedChapters" >
+    <ng-container *ngIf="isNovelArray(bookmark.bookmarked)">
+      <div *ngFor="let novel of bookmark.bookmarked">
+          <app-novel-card [novel]="novel" [buttonFunctions]="{
+            openDialog:openDialog,
+            openChapterDialog:openChapterDialog,
+            deleteEntry:deleteEntry
+          }">
+            <button class="custom-button" (click)="openDialog(novel)"><i class="material-icons">description</i></button>
+            <button class="custom-button" (click)="openChapterDialog(novel)"><i class="material-icons">read_more</i></button>
+            <button class="custom-button" (click)="deleteEntry(novel._id || '')"><i class="material-icons">bookmark_remove</i></button>
+          </app-novel-card>
+      </div>
+    </ng-container>
+  </div>
+}
+@else if(novels.length === 0){
+  <div>
+    <h1 class="bookmarkHeader">Bookmark</h1>
+    <div class="error-container">
+      <p class="bookmarkDescription errorFormating">No bookmarked novels found.</p>
     </div>
-  </ng-container>
-</div>
+  </div>
+}
+@else {
+  <div>
+    <h1 class="bookmarkHeader">Bookmark</h1>
+    <div class="error-container">
+      <p class="bookmarkDescription errorFormating">An Error has occurred.</p>
+    </div>
+  </div>
+}

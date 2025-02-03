@@ -46,13 +46,16 @@ export class TextOverviewDialogComponent implements OnInit {
 
         if(novel) {
           this.loadedChapters = (novel.chapters as INovelChapter[]) || [];
-
+          this.hasError = false;
           this.loadedChapters.sort((a: INovelChapter, b:INovelChapter): number => {
             if(a.chapterUrl != undefined && b.chapterUrl != undefined) {
               return a.chapterUrl.localeCompare(b.chapterUrl);
             }
             return 0;
           });
+        }
+        else {
+          this.hasError = true;
         }
       }
     });
