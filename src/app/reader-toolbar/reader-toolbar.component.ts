@@ -11,10 +11,8 @@ import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
     MatToolbarModule,
     MatIconModule,
     MatButtonModule,
-    CommonModule, 
-    RouterOutlet, 
-    RouterLink, 
-    RouterLinkActive
+    CommonModule,
+    RouterLink,
   ],
   templateUrl: './reader-toolbar.component.html',
   styleUrl: './reader-toolbar.component.css'
