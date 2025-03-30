@@ -72,6 +72,7 @@ export class TextViewComponent implements OnInit {
     this.page = event.pageIndex;
 
     this.fetchPaginatedHotChapters(this.page, this.limit);
+    this.scrollToTop();
   }
 
   fetchPaginatedHotChapters(page: number, limit: number) {
@@ -117,5 +118,12 @@ export class TextViewComponent implements OnInit {
 
   private sortHotChaptersByDateAscending(hotChapters: HotChapter[]): HotChapter[] {
     return hotChapters.sort((a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime());
+  }
+
+  private scrollToTop() {
+    const element = document.querySelector('.text-view-card-container');
+    if (element) {
+      element.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 }

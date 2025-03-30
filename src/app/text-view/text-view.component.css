@@ -28,13 +28,19 @@ select:hover {
   border-radius: 5px;
   padding: 10px;
 }
+
 ul {
   list-style-type: none;
   padding: 0 0 5px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 10px; /* Fügt ein Gap zwischen den Listenelementen ein */
+  gap: 10px;
+  scrollbar-width: none;
+}
+
+ul::-webkit-scrollbar {
+  display: none;
 }
 .text-view-headline {
     color: white;
