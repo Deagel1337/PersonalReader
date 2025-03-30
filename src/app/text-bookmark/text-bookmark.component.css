@@ -5,6 +5,13 @@
   gap: 16px;
   margin-left: 10px;
   margin-right: 10px;
+  height: 350px;
+  overflow-y: scroll;
+  scrollbar-width: none;
+}
+
+.text-bookmark-card-container::-webkit-scrollbar {
+  display: none;
 }
 
 /* Collapsable */
@@ -26,13 +33,12 @@
 }
 
 .content {
-  overflow: hidden;
   transition: height 0.5s ease-in-out, transform 0.5s ease-in-out;
   transform-origin: bottom; /* Ursprung der Animation bleibt unten */
 }
 
 .bookmarkHeader {
-  margin-left: 8px;
+  margin-left: 20px;
   color: white;
 }
 
@@ -76,4 +82,12 @@
 .custom-button:active {
   background-color: #9e9e9e; /* Eine weitere Abstufung für aktive Interaktion */
   color: #ffffff;
+}
+
+.overview-content-container {
+  margin: 10px 20px 10px 20px;
+  padding: 10px 10px 10px 10px;
+  border: 1px solid #616161;
+  border-radius: 10px;
+  background-color: grey;
 }

@@ -141,4 +141,10 @@ export class ScribblehubCrawlerService {
   public getPaginatorHotChapters(page: number, limit: number): Observable<PaginatedHotChapters> {
     return this.httpClient.get<PaginatedHotChapters>(`${this.ROOT_URL}/hot-chapters/get-paginated/${page}/${limit}`);
   }
+
+  public getNovels(): Observable<Novel[]> {
+    return this.httpClient.get<Novel[]>(`${this.ROOT_URL}/novels/all`);
+  }
+
+
 }

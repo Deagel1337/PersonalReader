@@ -27,6 +27,7 @@ export class TextBookmarkComponent implements OnInit{
   novels: NovelOverview[] = [];
   showLoader: boolean = true;
   bookmarkedChapters: IBookmark[] = [];
+  normalNovels: Novel[] = [];
 
   @ViewChild('bookmarks',{static: false}) bookmarks!: ElementRef;
   isActiveBookmark: boolean = true;
@@ -41,16 +42,25 @@ export class TextBookmarkComponent implements OnInit{
       if(this.novels.length <= 0) {
         this.hasError = this.scribbleHubCrawlerService.hasErrorByBookmarking();
       }
+      // Die markierten Novels werden geholt
+      const bookmarkedNovels: IBookmark[] | null = this.scribbleHubCrawlerService.bookmarkedNovels();
 
-      const bookmarkedNovels = this.scribbleHubCrawlerService.bookmarkedNovels();
       if(bookmarkedNovels){
         this.bookmarkedChapters = bookmarkedNovels;
+
+        this.normalNovels = this.normalNovels.filter((novel: Novel) => {
+            return !this.bookmarkedChapters[0]?.bookmarked
+              .some((bookmark: Novel | string) =>
+                typeof bookmark !== 'string' ? bookmark._id === novel._id : false);
+        });
+
         this.hideLoaderOnSite();
       } else if(bookmarkedNovels !== null) {
           this.hideLoaderOnSite();
       }
     });
   }
+
 
   hideLoaderOnSite(): void {
     this.showLoader = false;
@@ -63,6 +73,19 @@ export class TextBookmarkComponent implements OnInit{
   deleteEntry(novelId: string): void {
     this.showLoaderOnSite();
     this.scribbleHubCrawlerService.deleteBookmark(novelId);
+    window.location.reload();
+  }
+
+  addEntry(novelId:string) {
+    this.showLoaderOnSite();
+    this.scribbleHubCrawlerService
+      .bookmarkNovel(novelId)
+      .subscribe((response) => {
+        if(response.status === 201 || response.status === 200) {
+          this.scribbleHubCrawlerService.getBookmarkedNovels();
+          this.getAllNovels();
+        }
+      });
   }
 
   ngOnInit(): void {
@@ -73,6 +96,21 @@ export class TextBookmarkComponent implements OnInit{
       this.renderer.setStyle(content, 'height', height);
     }
     this.scribbleHubCrawlerService.getBookmarkedNovels();
+
+    // Alle Novels werden geholt, auch die markierten
+    this.getAllNovels();
+  }
+
+  getAllNovels(): void {
+    this.scribbleHubCrawlerService
+      .getNovels()
+      .subscribe((novels: Novel[]) => {
+        this.normalNovels = novels.filter((novel: Novel) => {
+          return !this.bookmarkedChapters[0]?.bookmarked
+            .some((bookmark: Novel | string) =>
+              typeof bookmark !== 'string' ? bookmark._id === novel._id : false);
+        });
+      });
   }
 
   isNovelArray(arr: string[] | Novel[]): arr is Novel[] {
@@ -111,5 +149,13 @@ export class TextBookmarkComponent implements OnInit{
       this.scribbleHubCrawlerService.userSelectedNovel.set(null);
       this.scribbleHubCrawlerService.hasErrorByBookmarking.set(false);
     });
+  }
+
+  bookmarkNovel(novelURL: string): void {
+
+  }
+
+  deleteNovel(novelURL: string): void {
+
   }
 }
