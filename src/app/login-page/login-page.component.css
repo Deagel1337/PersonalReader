@@ -1,0 +1,11 @@
+.login-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+mat-form-field {
+  width: 100%;
+  margin-bottom: 16px; /* Optional: fügt einen Abstand zwischen den Feldern hinzu */
+}

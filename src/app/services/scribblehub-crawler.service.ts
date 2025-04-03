@@ -1,5 +1,5 @@
 import {Injectable, signal} from '@angular/core';
-import {HttpClient, HttpResponse} from '@angular/common/http';
+import {HttpClient, HttpHeaders, HttpResponse} from '@angular/common/http';
 import { HotChapter} from "../model/HotChapter";
 import {Novel} from "../model/Novel";
 import {Observable} from "rxjs";
@@ -13,6 +13,15 @@ export type TempHotChapterInfo = {
   description?: string[],
   chapters?: INovelChapter[],
 
+}
+
+type LoginResponse = {
+  user: {
+    email: string,
+    id: string,
+    username: string,
+  },
+  token: string
 }
 
 @Injectable({
@@ -32,7 +41,10 @@ export class ScribblehubCrawlerService {
   constructor(private readonly httpClient:HttpClient) { }
 
   public getHotChapters() {
-    return this.httpClient.get<HotChapter[]>(`${this.ROOT_URL}/hot-chapters/all`);
+    const httpOptions = {
+      headers: this.setTokenHeader(new HttpHeaders())
+    };
+    return this.httpClient.get<HotChapter[]>(`${this.ROOT_URL}/hot-chapters/all`, httpOptions);
   }
 
   public fetchAndSetHotChapters() {
@@ -44,10 +56,13 @@ export class ScribblehubCrawlerService {
   }
 
   public addNovelToDatabase(novelUrl: string, isHotChapter: Boolean): Observable<Novel> {
+    const httpOptions = {
+      headers: this.setTokenHeader(new HttpHeaders())
+    };
     return this.httpClient.post<Novel>(`${this.ROOT_URL}/novels/add`, {
       novelUrl: novelUrl,
       isHotChapter: isHotChapter
-    });
+    }, httpOptions);
   }
 
   public fetchAndSetUserSelectedNovel(novelUrl: string, isHotChapter: boolean) {
@@ -64,12 +79,18 @@ export class ScribblehubCrawlerService {
   }
 
   public getTempHotChapterInfo(novelUrl: String) {
-    return this.httpClient.get<TempHotChapterInfo>(`${this.ROOT_URL}/hot-chapters/temp-info?novelUrl=${novelUrl}`);
+    const httpOptions = {
+      headers: this.setTokenHeader(new HttpHeaders())
+    };
+    return this.httpClient.get<TempHotChapterInfo>(`${this.ROOT_URL}/hot-chapters/temp-info?novelUrl=${novelUrl}`, httpOptions);
   }
 
   public getNovelWithChapterInfo(novelUrl: string, isHotChapter: boolean): Observable<Novel> {
     // Führe die GET-Anfrage aus und gib das Observable zurück
-    return this.httpClient.put<Novel>(`${this.ROOT_URL}/novels/get-with-chapter-info`, {novelUrl:novelUrl, isHotChapter: isHotChapter});
+    const httpOptions = {
+      headers: this.setTokenHeader(new HttpHeaders())
+    };
+    return this.httpClient.put<Novel>(`${this.ROOT_URL}/novels/get-with-chapter-info`, {novelUrl:novelUrl, isHotChapter: isHotChapter}, httpOptions);
   }
 
   public fetchAndSetNovelWitChapterInfo(novelUrl: string, isHotChapter: boolean) {
@@ -82,7 +103,10 @@ export class ScribblehubCrawlerService {
 
   public getChapterContent(chapterURL: string, novelUrl: string): Observable<INovelChapter> {
     const encodedChapterURL = encodeURIComponent(chapterURL);
-    return this.httpClient.get<INovelChapter>(`${this.ROOT_URL}/novel-chapters/chapter-with-content?novelUrl=${novelUrl}&chapterURL=${encodedChapterURL}`);
+    const httpOptions = {
+      headers: this.setTokenHeader(new HttpHeaders())
+    };
+    return this.httpClient.get<INovelChapter>(`${this.ROOT_URL}/novel-chapters/chapter-with-content?novelUrl=${novelUrl}&chapterURL=${encodedChapterURL}`, httpOptions);
   }
 
   public getFetchNovelWithChapterContent(chapterURL: string, novelId: string) {
@@ -96,7 +120,10 @@ export class ScribblehubCrawlerService {
   }
 
   public getBookmarkedNovels() {
-    this.httpClient.get<IBookmark[]>(`${this.ROOT_URL}/bookmarks/all`)
+    const httpOptions = {
+      headers: this.setTokenHeader(new HttpHeaders())
+    };
+    this.httpClient.get<IBookmark[]>(`${this.ROOT_URL}/bookmarks/all`, httpOptions)
       .subscribe({
       next: (bookmarkedNovels) => this.bookmarkedNovels.set(bookmarkedNovels),
       error: (error) => console.error(error),
@@ -105,7 +132,10 @@ export class ScribblehubCrawlerService {
   }
 
   public deleteBookmark(novelId: string) {
-    this.httpClient.delete(`${this.ROOT_URL}/bookmarks/delete/${novelId}`)
+    const httpOptions = {
+      headers: this.setTokenHeader(new HttpHeaders())
+    };
+    this.httpClient.delete(`${this.ROOT_URL}/bookmarks/delete/${novelId}`, httpOptions)
       .subscribe({
       next: () => {
         this.getBookmarkedNovels();
@@ -119,10 +149,12 @@ export class ScribblehubCrawlerService {
   }
 
   public bookmarkNovel(novelURL: string) {
-    return this.httpClient.post(
-      `${this.ROOT_URL}/bookmarks/add`,
-      { novelURL: novelURL },
-      { observe: 'response' });
+    const httpOptions = {
+      headers: this.setTokenHeader(new HttpHeaders()),
+      observe: 'response' as const // Typensicherheit für observe
+    };
+
+    return this.httpClient.post(`${this.ROOT_URL}/bookmarks/add`, { novelURL }, httpOptions);
   }
 
   public setBookmarkNovel(novelURL: string) {
@@ -139,12 +171,40 @@ export class ScribblehubCrawlerService {
   }
 
   public getPaginatorHotChapters(page: number, limit: number): Observable<PaginatedHotChapters> {
-    return this.httpClient.get<PaginatedHotChapters>(`${this.ROOT_URL}/hot-chapters/get-paginated/${page}/${limit}`);
+    const httpOptions = {
+      headers: this.setTokenHeader(new HttpHeaders())
+    };
+    return this.httpClient.get<PaginatedHotChapters>(`${this.ROOT_URL}/hot-chapters/get-paginated/${page}/${limit}`, httpOptions);
   }
 
   public getNovels(): Observable<Novel[]> {
-    return this.httpClient.get<Novel[]>(`${this.ROOT_URL}/novels/all`);
+    const httpOptions = {
+      headers: this.setTokenHeader(new HttpHeaders())
+    };
+    return this.httpClient.get<Novel[]>(`${this.ROOT_URL}/novels/all`, httpOptions);
   }
 
+  public loginNovelUser(email: string, password: string): void {
+    const login = this.httpClient.post<LoginResponse>(`${this.ROOT_URL}/users/login`, {
+      email: email,
+      password: password
+    });
 
+    login.subscribe({
+      next: (response) => {
+        localStorage.setItem('token', response.token);
+      },
+      error: (error) => {
+        console.error(error);
+      },
+      complete: () => console.log('Completed login')
+    })
+  }
+  public setTokenHeader(httpHeaders: HttpHeaders): HttpHeaders {
+    const token = localStorage.getItem('token');
+    if (token) {
+      return httpHeaders.set('Authorization', `Bearer ${token}`);
+    }
+    return httpHeaders;
+  }
 }
