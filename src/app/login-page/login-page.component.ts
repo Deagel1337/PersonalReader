@@ -6,6 +6,7 @@ import {MatFormFieldModule} from "@angular/material/form-field";
 import {MatButton} from "@angular/material/button";
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {Router} from "@angular/router";
+import {LoginResponse} from "../services/scribblehub-crawler.service";
 
 @Component({
   selector: 'app-login-page',
@@ -32,7 +33,18 @@ export class LoginPageComponent {
 
   onSubmit(): void {
     if (this.loginForm?.valid) {
-      this.scribblehubServiceCrawler.loginNovelUser(this.loginForm.value.email, this.loginForm.value.password);
+      this.scribblehubServiceCrawler
+        .loginUserObservable(this.loginForm.value.email, this.loginForm.value.password)
+        .subscribe({
+          next: (response: LoginResponse) => {
+            localStorage.setItem('token', response.token);
+            this.router.navigate(['/home']).then(() => {});
+          },
+          error: (error) => {
+            console.error('Login failed', error);
+            // Handle login error (e.g., show a message to the user)
+          }
+        });
 
       if(localStorage.getItem('token')) {
         this.router.navigate(['/home']);

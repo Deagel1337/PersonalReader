@@ -15,7 +15,7 @@ export type TempHotChapterInfo = {
 
 }
 
-type LoginResponse = {
+export type LoginResponse = {
   user: {
     email: string,
     id: string,
@@ -200,6 +200,14 @@ export class ScribblehubCrawlerService {
       complete: () => console.log('Completed login')
     })
   }
+
+  public loginUserObservable(email: string, password: string): Observable<LoginResponse> {
+    return this.httpClient.post<LoginResponse>(`${this.ROOT_URL}/users/login`, {
+      email: email,
+      password: password
+    });
+  }
+
   public setTokenHeader(httpHeaders: HttpHeaders): HttpHeaders {
     const token = localStorage.getItem('token');
     if (token) {
