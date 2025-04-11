@@ -11,6 +11,9 @@
 npm-debug.log
 yarn-error.log
 
+# Exclude environment production file
+/environments
+
 # IDEs and editors
 .idea/
 .project

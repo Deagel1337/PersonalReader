@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatSelectModule} from "@angular/material/select";
 import {MatInputModule} from "@angular/material/input";
@@ -7,6 +7,7 @@ import {MatButton} from "@angular/material/button";
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {Router} from "@angular/router";
 import {LoginResponse} from "../services/scribblehub-crawler.service";
+import CanvasShapeDrawer from "../../common/canvasShapes";
 
 @Component({
   selector: 'app-login-page',
@@ -23,13 +24,37 @@ import {LoginResponse} from "../services/scribblehub-crawler.service";
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.css'
 })
-export class LoginPageComponent {
+export class LoginPageComponent implements OnInit{
   loginForm: FormGroup = this.fb.group({
   email: ['', [Validators.required, Validators.email]],
   password: ['', Validators.required]
 });
 
   constructor(private fb: FormBuilder, private scribblehubServiceCrawler: ScribblehubCrawlerService, private router: Router) {}
+
+  ngOnInit(): void {
+    if(typeof document !== 'undefined') {
+      this.adjustCanvasSize();
+      window.addEventListener('resize', () => this.adjustCanvasSize());
+    }
+  }
+
+  adjustCanvasSize() {
+    const canvas = document.getElementById('login-canvas') as HTMLCanvasElement;
+    const ctx = canvas.getContext('2d');
+
+    if (ctx) {
+      const dpr = window.devicePixelRatio || 1;
+      CanvasShapeDrawer.scaleCanvas(canvas, dpr, ctx);
+
+      const centerX = canvas.width / 2;
+      const customY = canvas.height / 1.05;
+      CanvasShapeDrawer.drawLog(ctx, centerX, customY, 200, 50, Math.PI / 13);
+      CanvasShapeDrawer.drawLog(ctx, centerX, customY, 200, 50, Math.PI / -13);
+      CanvasShapeDrawer.drawFlame(ctx, centerX, customY - 90, 100, 100, 'orange', true, 'red');
+      CanvasShapeDrawer.drawFlame(ctx, centerX, customY - 75, 50, 50, 'white', true, 'white');
+    }
+  }
 
   onSubmit(): void {
     if (this.loginForm?.valid) {

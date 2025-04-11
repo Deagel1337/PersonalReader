@@ -25,3 +25,35 @@ Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To u
 ## Further help
 
 To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+
+## Configure Production Backend Connection
+
+Create a production file for the environment in `src/environments/environment.prod.ts` and add the following code:
+
+```typescript
+// Production environment configuration
+export const environment = {
+  production: true,
+  apiUrl: 'https://your-backend-url.com/api'
+};
+```
+
+```typescript
+// Development environment configuration
+export const environment = {
+  production: false,
+  apiUrl: 'http://localhost:3000/api'
+}
+```
+
+## Registering a new user
+
+Registering a new user is done by sending a POST request to the `/api/users/add` endpoint with the following JSON body:
+
+```json
+{
+  "username": "your_username",
+  "email": "your_email",
+  "password": "your_password"
+}
+```
