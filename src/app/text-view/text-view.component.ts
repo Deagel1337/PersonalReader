@@ -23,7 +23,7 @@ enum SortingPreference {
     TextPreviewCardComponent,
     CustomLoaderComponent,
     FormsModule,
-    MatPaginator
+    MatPaginator,
   ],
   templateUrl: './text-view.component.html',
   styleUrl: './text-view.component.css'

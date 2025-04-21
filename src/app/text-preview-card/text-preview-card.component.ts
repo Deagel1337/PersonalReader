@@ -3,6 +3,7 @@ import { MatCardModule } from '@angular/material/card';
 import { MatButtonModule } from '@angular/material/button';
 import { PreviewTextPipe } from '../pipes/preview-text.pipe';
 import { MatDialog } from '@angular/material/dialog';
+import { MatTooltip } from '@angular/material/tooltip';
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
 import { CommonModule } from '@angular/common';
 import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
@@ -18,7 +19,8 @@ import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.servi
     MatButtonModule,
     PreviewTextPipe,
     CommonModule,
-    CustomLoaderComponent
+    CustomLoaderComponent,
+    MatTooltip
   ],
   templateUrl: './text-preview-card.component.html',
   styleUrl: './text-preview-card.component.css'
