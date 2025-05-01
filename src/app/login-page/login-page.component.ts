@@ -41,18 +41,22 @@ export class LoginPageComponent implements OnInit{
 
   adjustCanvasSize() {
     const canvas = document.getElementById('login-canvas') as HTMLCanvasElement;
-    const ctx = canvas.getContext('2d');
 
-    if (ctx) {
-      const dpr = window.devicePixelRatio || 1;
-      CanvasShapeDrawer.scaleCanvas(canvas, dpr, ctx);
+    if(canvas) {
+      const ctx = canvas.getContext('2d');
 
-      const centerX = canvas.width / 2;
-      const customY = canvas.height / 1.05;
-      CanvasShapeDrawer.drawLog(ctx, centerX, customY, 200, 50, Math.PI / 13);
-      CanvasShapeDrawer.drawLog(ctx, centerX, customY, 200, 50, Math.PI / -13);
-      CanvasShapeDrawer.drawFlame(ctx, centerX, customY - 90, 100, 100, 'orange', true, 'red');
-      CanvasShapeDrawer.drawFlame(ctx, centerX, customY - 75, 50, 50, 'white', true, 'white');
+
+      if (ctx) {
+        const dpr = window.devicePixelRatio || 1;
+        CanvasShapeDrawer.scaleCanvas(canvas, dpr, ctx);
+
+        const centerX = canvas.width / 2;
+        const customY = canvas.height / 1.05;
+        CanvasShapeDrawer.drawLog(ctx, centerX, customY, 200, 50, Math.PI / 13);
+        CanvasShapeDrawer.drawLog(ctx, centerX, customY, 200, 50, Math.PI / -13);
+        CanvasShapeDrawer.drawFlame(ctx, centerX, customY - 90, 100, 100, 'orange', true, 'red');
+        CanvasShapeDrawer.drawFlame(ctx, centerX, customY - 75, 50, 50, 'white', true, 'white');
+      }
     }
   }
 

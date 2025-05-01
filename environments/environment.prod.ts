@@ -1,4 +1,4 @@
 export const environment = {
     production: true,
-    apiUrl: 'http://backend:3000/api'
+    apiUrl: 'http://87.156.136.184:3001/api'
 }

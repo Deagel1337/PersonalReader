@@ -6,7 +6,7 @@ export const authGuard: CanActivateFn = (route: ActivatedRouteSnapshot, state: R
   if (typeof localStorage !== 'undefined' && localStorage.getItem('token')) {
     return true;
   } else {
-    router.navigate(['/login']).then(r => {});
+    router.navigate(['/login']).then();
     return false;
   }
 };
