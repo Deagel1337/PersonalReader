@@ -1,22 +1,49 @@
 @if(!hasError){
-  <h1 class="bookmarkHeader">Bookmark</h1>
-  <div class="overview-content-container">
-    <div #bookmarks class="text-bookmark-card-container content" *ngFor="let bookmark of bookmarkedChapters" >
-      <ng-container *ngIf="isNovelArray(bookmark.bookmarked)">
-        <div *ngFor="let novel of bookmark.bookmarked">
-            <app-novel-card [novel]="novel" [buttonFunctions]="{
+  <mat-tab-group>
+    <mat-tab label="All Bookmarked Novels">
+      <h1 class="bookmarkHeader">Bookmark</h1>
+      <div class="overview-content-container">
+        <div #bookmarks class="text-bookmark-card-container content" *ngFor="let bookmark of bookmarkedChapters" >
+          <ng-container *ngIf="isNovelArray(bookmark.bookmarked)">
+            <div *ngFor="let novel of bookmark.bookmarked">
+              <app-novel-card [novel]="novel" [buttonFunctions]="{
               openDialog:openDialog,
               openChapterDialog:openChapterDialog,
               deleteEntry:deleteEntry
             }">
-              <button class="custom-button" (click)="openDialog(novel)"><i class="material-icons">description</i></button>
-              <button class="custom-button" (click)="openChapterDialog(novel)"><i class="material-icons">read_more</i></button>
-              <button class="custom-button" (click)="deleteEntry(novel._id || '')"><i class="material-icons">bookmark_remove</i></button>
-            </app-novel-card>
+                <button class="custom-button" (click)="openDialog(novel)"><i class="material-icons">description</i></button>
+                <button class="custom-button" (click)="openChapterDialog(novel)"><i class="material-icons">read_more</i></button>
+                <button class="custom-button" (click)="deleteEntry(novel._id || '')"><i class="material-icons">bookmark_remove</i></button>
+              </app-novel-card>
+            </div>
+          </ng-container>
         </div>
-      </ng-container>
-    </div>
-  </div>
+      </div>
+    </mat-tab>
+    <mat-tab label="All Novels">
+      @if(normalNovels.length > 0) {
+        <h1 class="bookmarkHeader">All Novels</h1>
+        <div class="overview-content-container">
+          <ng-container *ngIf="!hasError">
+            <div class="text-bookmark-card-container content">
+              <div *ngFor="let novel of normalNovels">
+                <app-novel-card [novel]="novel" [buttonFunctions]="{
+            openDialog:openDialog,
+            openChapterDialog:openChapterDialog,
+            deleteEntry:deleteEntry
+          }">
+                  <button class="custom-button" (click)="openDialog(novel)"><i class="material-icons">description</i></button>
+                  <button class="custom-button" (click)="openChapterDialog(novel)"><i class="material-icons">read_more</i></button>
+                  <button class="custom-button" (click)="addEntry(novel.novelURL || '')"><i class="material-icons">bookmark_add</i></button>
+                </app-novel-card>
+              </div>
+            </div>
+          </ng-container>
+        </div>
+      }
+    </mat-tab>
+  </mat-tab-group>
+
 }
 @else if(novels.length === 0){
   <div>
@@ -32,25 +59,5 @@
     <div class="error-container">
       <p class="bookmarkDescription errorFormating">An Error has occurred.</p>
     </div>
-  </div>
-}
-@if(normalNovels.length > 0) {
-  <h1 class="bookmarkHeader">All Novels</h1>
-  <div class="overview-content-container">
-    <ng-container *ngIf="!hasError">
-      <div class="text-bookmark-card-container content">
-        <div *ngFor="let novel of normalNovels">
-          <app-novel-card [novel]="novel" [buttonFunctions]="{
-            openDialog:openDialog,
-            openChapterDialog:openChapterDialog,
-            deleteEntry:deleteEntry
-          }">
-            <button class="custom-button" (click)="openDialog(novel)"><i class="material-icons">description</i></button>
-            <button class="custom-button" (click)="openChapterDialog(novel)"><i class="material-icons">read_more</i></button>
-            <button class="custom-button" (click)="addEntry(novel.novelURL || '')"><i class="material-icons">bookmark_add</i></button>
-          </app-novel-card>
-        </div>
-      </div>
-    </ng-container>
   </div>
 }

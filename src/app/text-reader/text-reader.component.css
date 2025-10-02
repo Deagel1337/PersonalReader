@@ -103,12 +103,13 @@
 .next-chapter-button {
   grid-row: 2;
   grid-column: 2;
-  justify-self: end;
+  justify-self: center;
 }
 
 .last-chapter-button {
   grid-row: 2;
   grid-column: 1;
+  justify-self: center;
 }
 
 /* Scrollbar Styles */

@@ -8,6 +8,7 @@
   height: 350px;
   overflow-y: scroll;
   scrollbar-width: none;
+  height: 100%;
 }
 
 .text-bookmark-card-container::-webkit-scrollbar {
@@ -90,4 +91,5 @@
   border: 1px solid #616161;
   border-radius: 10px;
   background-color: grey;
+  height: 100%;
 }

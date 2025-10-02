@@ -9,6 +9,7 @@ import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.servi
 import { IBookmark } from "../model/Bookmark";
 import { Novel } from "../model/Novel";
 import { NovelCardComponent } from "../novel-card/novel-card.component";
+import { MatTabsModule } from "@angular/material/tabs";
 
 @Component({
   selector: 'app-text-bookmark',
@@ -17,6 +18,7 @@ import { NovelCardComponent } from "../novel-card/novel-card.component";
     MatListModule,
     CommonModule,
     NovelCardComponent,
+    MatTabsModule
   ],
   templateUrl: './text-bookmark.component.html',
   styleUrl: './text-bookmark.component.css',

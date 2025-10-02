@@ -4,9 +4,9 @@ import { TextViewComponent } from './text-view/text-view.component';
 import { TextReaderComponent } from './text-reader/text-reader.component';
 import { HomeViewComponent } from './home-view/home-view.component';
 import { ChapterScrapperViewComponent } from './chapter-scrapper-view/chapter-scrapper-view.component';
-import {ErrorPageComponent} from "./error-page/error-page.component";
-import {LoginPageComponent} from "./login-page/login-page.component";
-import {authGuard} from "./auth.guard";
+import { ErrorPageComponent } from "./error-page/error-page.component";
+import { LoginPageComponent } from "./login-page/login-page.component";
+import { authGuard } from "./auth.guard";
 
 export const routes: Routes = [
   { path: '', component: HomeViewComponent, canActivate: [authGuard] },

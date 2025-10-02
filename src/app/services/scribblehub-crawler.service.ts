@@ -1,12 +1,14 @@
-import {Injectable, signal} from '@angular/core';
-import {HttpClient, HttpHeaders, HttpResponse} from '@angular/common/http';
-import { HotChapter} from "../model/HotChapter";
-import {Novel} from "../model/Novel";
-import {Observable} from "rxjs";
-import {INovelChapter} from "../model/NovelChapter";
-import {IBookmark} from "../model/Bookmark";
+import { Injectable, signal } from '@angular/core';
+import { HttpClient, HttpHeaders, HttpResponse } from '@angular/common/http';
+import { HotChapter } from "../model/HotChapter";
+import { Novel } from "../model/Novel";
+import { Observable } from "rxjs";
+import { INovelChapter } from "../model/NovelChapter";
+import { IBookmark } from "../model/Bookmark";
 import { environment } from '../../../environments/environment';
-import {PaginatedHotChapters} from "../../common/types";
+import { jwtDecode } from "jwt-decode";
+import { PaginatedHotChapters } from "../../common/types";
+import { Router } from "@angular/router";
 
 export type TempHotChapterInfo = {
   novelUrl: string;
@@ -38,16 +40,24 @@ export class ScribblehubCrawlerService {
   hasErrorByBookmarking = signal<boolean>(false);
   scribblehubWebCrawlerError = signal<Error | null>(null);
 
-  constructor(private readonly httpClient:HttpClient) { }
+  constructor(
+    private readonly httpClient: HttpClient,
+    private readonly router: Router
+  ) { }
 
   public getHotChapters() {
+    this.redirectToLoginIfTokenExpired()
+
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders())
     };
+
     return this.httpClient.get<HotChapter[]>(`${this.ROOT_URL}/hot-chapters/all`, httpOptions);
   }
 
   public fetchAndSetHotChapters() {
+    this.redirectToLoginIfTokenExpired()
+
     this.getHotChapters().subscribe({
       next: (hotChapters) => this.hotChaptersSignal.set(hotChapters),
       error: (error: Error) => this.scribblehubWebCrawlerError.set(error),
@@ -56,9 +66,12 @@ export class ScribblehubCrawlerService {
   }
 
   public addNovelToDatabase(novelUrl: string, isHotChapter: Boolean): Observable<Novel> {
+    this.redirectToLoginIfTokenExpired()
+
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders())
     };
+
     return this.httpClient.post<Novel>(`${this.ROOT_URL}/novels/add`, {
       novelUrl: novelUrl,
       isHotChapter: isHotChapter
@@ -66,6 +79,8 @@ export class ScribblehubCrawlerService {
   }
 
   public fetchAndSetUserSelectedNovel(novelUrl: string, isHotChapter: boolean) {
+    this.redirectToLoginIfTokenExpired()
+
     this.addNovelToDatabase(novelUrl, isHotChapter).subscribe({
       next: (novel => {
         this.userSelectedNovel.set(novel);
@@ -79,6 +94,8 @@ export class ScribblehubCrawlerService {
   }
 
   public getTempHotChapterInfo(novelUrl: String) {
+    this.redirectToLoginIfTokenExpired()
+
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders())
     };
@@ -86,6 +103,8 @@ export class ScribblehubCrawlerService {
   }
 
   public getNovelWithChapterInfo(novelUrl: string, isHotChapter: boolean): Observable<Novel> {
+    this.redirectToLoginIfTokenExpired()
+
     // Führe die GET-Anfrage aus und gib das Observable zurück
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders())
@@ -94,6 +113,8 @@ export class ScribblehubCrawlerService {
   }
 
   public fetchAndSetNovelWitChapterInfo(novelUrl: string, isHotChapter: boolean) {
+    this.redirectToLoginIfTokenExpired()
+
     this.getNovelWithChapterInfo(novelUrl, isHotChapter).subscribe({
       next: (novel) => this.novelWithChapterInfo.set(novel),
       error: (error) => console.error(error),
@@ -102,6 +123,8 @@ export class ScribblehubCrawlerService {
   }
 
   public getChapterContent(chapterURL: string, novelUrl: string): Observable<INovelChapter> {
+    this.redirectToLoginIfTokenExpired()
+
     const encodedChapterURL = encodeURIComponent(chapterURL);
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders())
@@ -110,6 +133,8 @@ export class ScribblehubCrawlerService {
   }
 
   public getFetchNovelWithChapterContent(chapterURL: string, novelId: string) {
+    this.redirectToLoginIfTokenExpired()
+
     this.getChapterContent(chapterURL, novelId).subscribe({
       next: (novelWithChapterContent) => this.novelWithChapterContent.set(novelWithChapterContent),
       error: (error) => {
@@ -120,6 +145,8 @@ export class ScribblehubCrawlerService {
   }
 
   public getBookmarkedNovels() {
+    this.redirectToLoginIfTokenExpired()
+
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders())
     };
@@ -132,11 +159,14 @@ export class ScribblehubCrawlerService {
   }
 
   public deleteBookmark(novelId: string) {
+    this.redirectToLoginIfTokenExpired()
+
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders())
     };
-    this.httpClient.delete(`${this.ROOT_URL}/bookmarks/delete/${novelId}`, httpOptions)
-      .subscribe({
+
+    return this.httpClient.delete(`${this.ROOT_URL}/bookmarks/delete/${novelId}`, httpOptions)
+    .subscribe({
       next: () => {
         this.getBookmarkedNovels();
         this.hasErrorByBookmarking.set(false);
@@ -145,10 +175,12 @@ export class ScribblehubCrawlerService {
         this.hasErrorByBookmarking.set(true);
       },
       complete: () => console.log('Completed deleting bookmark')
-    })
+    });
   }
 
-  public bookmarkNovel(novelURL: string) {
+  public bookmarkNovel(novelURL: string): Observable<HttpResponse<Object>> {
+    this.redirectToLoginIfTokenExpired()
+
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders()),
       observe: 'response' as const // Typensicherheit für observe
@@ -171,13 +203,18 @@ export class ScribblehubCrawlerService {
   }
 
   public getPaginatorHotChapters(page: number, limit: number): Observable<PaginatedHotChapters> {
+    this.redirectToLoginIfTokenExpired()
+
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders())
     };
+
     return this.httpClient.get<PaginatedHotChapters>(`${this.ROOT_URL}/hot-chapters/get-paginated/${page}/${limit}`, httpOptions);
   }
 
   public getNovels(): Observable<Novel[]> {
+    this.redirectToLoginIfTokenExpired()
+
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders())
     };
@@ -202,6 +239,8 @@ export class ScribblehubCrawlerService {
   }
 
   public loginUserObservable(email: string, password: string): Observable<LoginResponse> {
+    this.redirectToLoginIfTokenExpired()
+
     return this.httpClient.post<LoginResponse>(`${this.ROOT_URL}/users/login`, {
       email: email,
       password: password
@@ -214,5 +253,24 @@ export class ScribblehubCrawlerService {
       return httpHeaders.set('Authorization', `Bearer ${token}`);
     }
     return httpHeaders;
+  }
+
+  private isTokenExpired(token: string): boolean {
+    try {
+      const payload: any = jwtDecode(token);
+      const currentTime = Math.floor(Date.now() / 1000);
+      return !payload.exp || payload.exp < currentTime;
+    } catch {
+      return true;
+    }
+  }
+
+  private redirectToLoginIfTokenExpired() {
+    const token = localStorage.getItem('token');
+    if (!token || this.isTokenExpired(token)) {
+      this.router.navigate(['/login']);
+      return true;
+    }
+    return false;
   }
 }

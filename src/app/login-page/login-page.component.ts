@@ -1,13 +1,21 @@
-import {Component, OnInit} from '@angular/core';
+import {Component, inject, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, FormsModule, ReactiveFormsModule, Validators} from '@angular/forms';
 import {MatSelectModule} from "@angular/material/select";
 import {MatInputModule} from "@angular/material/input";
 import {MatFormFieldModule} from "@angular/material/form-field";
-import {MatButton} from "@angular/material/button";
+import {MatButton, MatButtonModule} from "@angular/material/button";
 import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {Router} from "@angular/router";
 import {LoginResponse} from "../services/scribblehub-crawler.service";
 import CanvasShapeDrawer from "../../common/canvasShapes";
+import {
+  MatDialog,
+  MatDialogActions,
+  MatDialogClose,
+  MatDialogContent,
+  MatDialogRef,
+  MatDialogTitle,
+} from '@angular/material/dialog';
 
 @Component({
   selector: 'app-login-page',
@@ -19,12 +27,14 @@ import CanvasShapeDrawer from "../../common/canvasShapes";
     FormsModule,
     MatButton,
     ReactiveFormsModule,
-
+    MatButtonModule,
   ],
   templateUrl: './login-page.component.html',
   styleUrl: './login-page.component.css'
 })
-export class LoginPageComponent implements OnInit{
+export class LoginPageComponent implements OnInit {
+  readonly dialog = inject(MatDialog);
+
   loginForm: FormGroup = this.fb.group({
   email: ['', [Validators.required, Validators.email]],
   password: ['', Validators.required]
@@ -37,6 +47,17 @@ export class LoginPageComponent implements OnInit{
       this.adjustCanvasSize();
       window.addEventListener('resize', () => this.adjustCanvasSize());
     }
+  }
+
+  openDialog(enterAnimationDuration: string, exitAnimationDuration: string ): void {
+    // this.dialog.open()(
+    //   LoginPageComponent,
+    //   {
+    //     width: '300px',
+    //     enterAnimationDuration,
+    //     exitAnimationDuration,
+    //   }
+    // );
   }
 
   adjustCanvasSize() {

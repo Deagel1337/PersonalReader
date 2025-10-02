@@ -10,7 +10,7 @@
 /node_modules
 npm-debug.log
 yarn-error.log
-
+.env
 # Exclude environment production file
 /environments
 # IDEs and editors
