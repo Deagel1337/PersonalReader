@@ -4,9 +4,7 @@ import {MatSelectModule} from "@angular/material/select";
 import {MatInputModule} from "@angular/material/input";
 import {MatFormFieldModule} from "@angular/material/form-field";
 import {MatButton, MatButtonModule} from "@angular/material/button";
-import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
 import {Router} from "@angular/router";
-import {LoginResponse} from "../services/scribblehub-crawler.service";
 import CanvasShapeDrawer from "../../common/canvasShapes";
 import {
   MatDialog,
@@ -16,6 +14,7 @@ import {
   MatDialogRef,
   MatDialogTitle,
 } from '@angular/material/dialog';
+import {AuthService} from '../services/auth.service';
 
 @Component({
   selector: 'app-login-page',
@@ -40,7 +39,7 @@ export class LoginPageComponent implements OnInit {
   password: ['', Validators.required]
 });
 
-  constructor(private fb: FormBuilder, private scribblehubServiceCrawler: ScribblehubCrawlerService, private router: Router) {}
+  constructor(private fb: FormBuilder, private authService: AuthService, private router: Router) {}
 
   ngOnInit(): void {
     if(typeof document !== 'undefined') {
@@ -83,11 +82,11 @@ export class LoginPageComponent implements OnInit {
 
   onSubmit(): void {
     if (this.loginForm?.valid) {
-      this.scribblehubServiceCrawler
-        .loginUserObservable(this.loginForm.value.email, this.loginForm.value.password)
+      this.authService
+        .login(this.loginForm.value.email, this.loginForm.value.password)
         .subscribe({
-          next: (response: LoginResponse) => {
-            localStorage.setItem('token', response.token);
+          next: (response) => {
+            this.authService.setToken(response.token);
             this.router.navigate(['/home']).then(() => {});
           },
           error: (error) => {
@@ -95,10 +94,6 @@ export class LoginPageComponent implements OnInit {
             // Handle login error (e.g., show a message to the user)
           }
         });
-
-      if(localStorage.getItem('token')) {
-        this.router.navigate(['/home']);
-      }
     }
   }
 }

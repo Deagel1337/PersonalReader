@@ -2,7 +2,8 @@ import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
 import {CommonModule} from '@angular/common';
 import {ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
-import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
+import {NovelService} from "../services/novel.service";
+import {StateService} from "../services/state.service";
 import {INovelChapter} from "../model/NovelChapter";
 /* TODO:
     2. Einen Button, der die Kapitel des Novels anzeigt, die Kapitel können dann gefetched werden, vielleicht, die in
@@ -26,7 +27,8 @@ export class TextReaderComponent implements OnInit {
   loader = false;
 
   constructor(
-    private readonly scribblehubCrawlerService: ScribblehubCrawlerService,
+    private readonly novelService: NovelService,
+    private readonly stateService: StateService,
     private readonly route: ActivatedRoute,
     private readonly router: Router
   ) {}
@@ -123,11 +125,12 @@ export class TextReaderComponent implements OnInit {
 
   private fetchAndSetChapterContent(chapterUrl: string, novelUrl: string){
     this.loader = true;
-    this.scribblehubCrawlerService
+    this.novelService
     .getChapterContent(chapterUrl, novelUrl)
     .subscribe({
       next: (result: INovelChapter) => {
         this.novelChapter = result;
+        this.stateService.novelWithChapterContent.set(result);
         this.loader = false;
       },
       error: (err) => {

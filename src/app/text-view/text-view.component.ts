@@ -2,7 +2,8 @@ import { CommonModule } from '@angular/common';
 import { Component, effect, OnInit } from '@angular/core';
 import { TextPreviewCardComponent } from '../text-preview-card/text-preview-card.component';
 import { CustomLoaderComponent } from '../custom-loader/custom-loader.component';
-import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
+import { NovelService } from "../services/novel.service";
+import { StateService } from "../services/state.service";
 import { HotChapter } from "../model/HotChapter";
 import { MatDialog } from "@angular/material/dialog";
 import { SuccessNotificationModalComponent } from "../success-notification-modal/success-notification-modal.component";
@@ -39,10 +40,10 @@ export class TextViewComponent implements OnInit {
 
   pageEvent: PageEvent | undefined;
 
-  constructor(private scribbleHubWebCrawlerService: ScribblehubCrawlerService, public dialog: MatDialog) {
+  constructor(private novelService: NovelService, private stateService: StateService, public dialog: MatDialog) {
     effect(() => {
       // Es wird zum HotChapter-Signal abonniert. Wenn ein neuer Wert vorhanden ist, wird dieser in die Variable hotChapters gespeichert
-      const chapters = this.scribbleHubWebCrawlerService.hotChaptersSignal();
+      const chapters = this.stateService.hotChapters();
 
       // Wenn chapters nicht null ist, wird die Methode sortHotChaptersByDateAscending aufgerufen und der Loader wird versteckt
       if (chapters) {
@@ -53,10 +54,10 @@ export class TextViewComponent implements OnInit {
       }
 
       // Es wird noch darauf gehört, ob das setzten des Lesezeichens erfolgreich gewesen ist.
-      this.hasSuccessfullyBookmarked = this.scribbleHubWebCrawlerService.hasSuccessfullyBookmarked();
+      this.hasSuccessfullyBookmarked = this.stateService.hasSuccessfullyBookmarked();
 
       // Falls ein Error auftaucht beim Laden von Kapiteln
-      this.hasError = !!this.scribbleHubWebCrawlerService.scribblehubWebCrawlerError();
+      this.hasError = !!this.stateService.scribblehubWebCrawlerError();
     });
   }
 
@@ -76,9 +77,9 @@ export class TextViewComponent implements OnInit {
   }
 
   fetchPaginatedHotChapters(page: number, limit: number) {
-    this.scribbleHubWebCrawlerService.getPaginatorHotChapters(page, limit).subscribe({
+    this.novelService.getPaginatedHotChapters(page, limit).subscribe({
       next: (response: PaginatedHotChapters) => {
-        this.scribbleHubWebCrawlerService.hotChaptersSignal.set(response.hotChapters);
+        this.stateService.hotChapters.set(response.hotChapters);
         this.length = response.length
       },
       error: () => {
@@ -109,8 +110,8 @@ export class TextViewComponent implements OnInit {
       });
 
       dialogRef.afterClosed().subscribe(() => {
-        this.scribbleHubWebCrawlerService.hasSuccessfullyBookmarked.set(false);
-        this.scribbleHubWebCrawlerService.hasErrorByBookmarking.set(false);
+        this.stateService.hasSuccessfullyBookmarked.set(false);
+        this.stateService.hasErrorByBookmarking.set(false);
       });
 
     }

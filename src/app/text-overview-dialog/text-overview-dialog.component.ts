@@ -10,7 +10,8 @@ import { INovelChapter } from "../model/NovelChapter";
 import { SortChaptersPipe } from "../sort-chapters.pipe";
 import { SortingPreference } from "../sort-chapters.pipe";
 import { Novel} from "../model/Novel";
-import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
+import { NovelService } from "../services/novel.service";
+import { StateService } from "../services/state.service";
 import { MatProgressSpinnerModule }  from '@angular/material/progress-spinner';
 @Component({
   selector: 'app-text-overview-dialog',
@@ -38,11 +39,12 @@ export class TextOverviewDialogComponent implements OnInit {
       novelURL: string,
       isHotChapter: boolean
     },
-    private scribbleHubCrawlerService: ScribblehubCrawlerService) {
+    private novelService: NovelService,
+    private stateService: StateService) {
 
     effect(()=>{
       if(!this.data.isHotChapter) {
-        const novel = this.scribbleHubCrawlerService.novelWithChapterInfo();
+        const novel = this.stateService.novelWithChapterInfo();
 
         if(novel) {
           this.loadedChapters = (novel.chapters as INovelChapter[]) || [];
@@ -63,9 +65,9 @@ export class TextOverviewDialogComponent implements OnInit {
 
   ngOnInit() {
     if(this.data.isHotChapter) {
-      this.scribbleHubCrawlerService.getTempHotChapterInfo(this.data.novelURL).subscribe({
-        next: (info) => {
-          this.loadedChapters = info.chapters || [];
+      this.novelService.addNovel(this.data.novelURL, true).subscribe({
+        next: (novel) => {
+          this.loadedChapters = (novel.chapters as INovelChapter[]) || [];
           this.loader = false;
         },
         error: () => {
@@ -74,12 +76,21 @@ export class TextOverviewDialogComponent implements OnInit {
         }
       });
     } else {
-      this.scribbleHubCrawlerService.fetchAndSetNovelWitChapterInfo(this.data.novelURL, false);
+      this.novelService.getNovelWithChapterInfo(this.data.novelURL, false).subscribe({
+        next: (novel) => {
+          this.stateService.novelWithChapterInfo.set(novel);
+          this.loader = false;
+        },
+        error: () => {
+          this.loader = false;
+          this.hasError = true;
+        }
+      });
     }
   }
 
   onNoClick(): void {
-    this.scribbleHubCrawlerService.novelWithChapterInfo.set(null)
+    this.stateService.novelWithChapterInfo.set(null)
     this.dialogRef.close();
   }
 

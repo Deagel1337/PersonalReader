@@ -129,7 +129,7 @@ export class ScribblehubCrawlerService {
     const httpOptions = {
       headers: this.setTokenHeader(new HttpHeaders())
     };
-    return this.httpClient.get<INovelChapter>(`${this.ROOT_URL}/novel-chapters/chapter-with-content?novelUrl=${novelUrl}&chapterURL=${encodedChapterURL}`, httpOptions);
+    return this.httpClient.get<INovelChapter>(`${this.ROOT_URL}/novel-chapters/chapter-with-content?novelURL=${novelUrl}&chapterURL=${encodedChapterURL}`, httpOptions);
   }
 
   public getFetchNovelWithChapterContent(chapterURL: string, novelId: string) {

@@ -9,7 +9,8 @@ import { CommonModule } from '@angular/common';
 import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
 import { CustomLoaderComponent } from '../custom-loader/custom-loader.component';
 import { HotChapter } from "../model/HotChapter";
-import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
+import { NovelService } from "../services/novel.service";
+import { StateService } from "../services/state.service";
 
 @Component({
   selector: 'app-text-preview-card',
@@ -42,7 +43,11 @@ export class TextPreviewCardComponent {
   showLoader: boolean = false;
 
 
-  constructor(public dialog: MatDialog, private readonly scribbleHubCrawlerService: ScribblehubCrawlerService) {
+  constructor(
+    public dialog: MatDialog,
+    private readonly novelService: NovelService,
+    private readonly stateService: StateService
+  ) {
   }
 
   hideLoaderOnSite(): void {
@@ -80,7 +85,14 @@ export class TextPreviewCardComponent {
   }
 
   bookmarkChapter(): void {
-      this.scribbleHubCrawlerService.setBookmarkNovel(this.textSource.novelURL);
-      this.selectedNovelTitle.emit(this.textSource.novelTitle);
+      this.novelService.bookmarkNovel(this.textSource.novelURL).subscribe({
+        next: () => {
+          this.stateService.hasSuccessfullyBookmarked.set(true);
+          this.selectedNovelTitle.emit(this.textSource.novelTitle);
+        },
+        error: () => {
+          this.stateService.hasErrorByBookmarking.set(true);
+        }
+      });
   }
 }

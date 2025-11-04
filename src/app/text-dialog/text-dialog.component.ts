@@ -7,9 +7,9 @@ import {
   MatDialogTitle,
   MAT_DIALOG_DATA
 } from '@angular/material/dialog';
-import {ScribblehubCrawlerService, TempHotChapterInfo} from "../services/scribblehub-crawler.service";
+import { NovelService } from "../services/novel.service";
+import { StateService } from "../services/state.service";
 import {CommonModule} from "@angular/common";
-import {Observable} from "rxjs";
 
 @Component({
   selector: 'app-text-dialog',
@@ -36,11 +36,12 @@ export class TextDialogComponent implements OnInit {
       isHotChapterDescription?: boolean,
       novelChapterUrl?: string
     },
-    private scribbleHubCrawlerService: ScribblehubCrawlerService
+    private novelService: NovelService,
+    private stateService: StateService
   ) {
     effect(()=>{
       if(!this.data.isHotChapterDescription) {
-        const novel = this.scribbleHubCrawlerService.novelWithChapterInfo();
+        const novel = this.stateService.novelWithChapterInfo();
         if(novel) {
           this.description = novel.description || [];
           this.hasError = false;
@@ -52,19 +53,24 @@ export class TextDialogComponent implements OnInit {
   }
 
   ngOnInit(): void {
-    if(this.data.isHotChapterDescription) {
-      const tempHotChapterInfo: Observable<TempHotChapterInfo> = this.scribbleHubCrawlerService.getTempHotChapterInfo(this.data.novelUrl ? this.data.novelUrl : "");
-
-      tempHotChapterInfo.subscribe({
-        next: (info) => {
-          this.description = info.description ? info.description : [];
+    if(this.data.isHotChapterDescription && this.data.novelUrl) {
+      // Für Hot Chapters: Hole Novel-Info direkt
+      this.novelService.addNovel(this.data.novelUrl, true).subscribe({
+        next: (novel) => {
+          this.description = novel.description ? novel.description : [];
           this.hasError = false;
         },
         error: () => this.hasError = true,
       });
     }
-    else {
-      this.scribbleHubCrawlerService.fetchAndSetNovelWitChapterInfo(this.data.novelUrl ? this.data.novelUrl : "", false);
+    else if(this.data.novelUrl) {
+      // Für normale Novels: Hole Chapter-Info
+      this.novelService.getNovelWithChapterInfo(this.data.novelUrl, false).subscribe({
+        next: (novel) => {
+          this.stateService.novelWithChapterInfo.set(novel);
+        },
+        error: () => this.hasError = true
+      });
     }
   }
 }

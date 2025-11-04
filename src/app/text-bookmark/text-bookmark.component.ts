@@ -5,7 +5,8 @@ import { MatDialog } from '@angular/material/dialog';
 import { NovelOverview } from '../model/novelOverviewData';
 import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
-import { ScribblehubCrawlerService } from "../services/scribblehub-crawler.service";
+import { NovelService } from "../services/novel.service";
+import { StateService } from "../services/state.service";
 import { IBookmark } from "../model/Bookmark";
 import { Novel } from "../model/Novel";
 import { NovelCardComponent } from "../novel-card/novel-card.component";
@@ -21,8 +22,7 @@ import { MatTabsModule } from "@angular/material/tabs";
     MatTabsModule
   ],
   templateUrl: './text-bookmark.component.html',
-  styleUrl: './text-bookmark.component.css',
-  providers: [ScribblehubCrawlerService]
+  styleUrl: './text-bookmark.component.css'
 })
 // TO-DO: Diese Komponente soll noch in die TextNovelsComponent umbenannt werden.
 export class TextBookmarkComponent implements OnInit{
@@ -37,15 +37,16 @@ export class TextBookmarkComponent implements OnInit{
 
   constructor(
     public dialog: MatDialog,
-    private scribbleHubCrawlerService: ScribblehubCrawlerService,
+    private novelService: NovelService,
+    private stateService: StateService,
     private renderer: Renderer2
   ){
     effect(()=>{
       if(this.novels.length <= 0) {
-        this.hasError = this.scribbleHubCrawlerService.hasErrorByBookmarking();
+        this.hasError = this.stateService.hasErrorByBookmarking();
       }
       // Die markierten Novels werden geholt
-      const bookmarkedNovels: IBookmark[] | null = this.scribbleHubCrawlerService.bookmarkedNovels();
+      const bookmarkedNovels: IBookmark[] | null = this.stateService.bookmarkedNovels();
 
       if(bookmarkedNovels){
         this.bookmarkedChapters = bookmarkedNovels;
@@ -74,17 +75,19 @@ export class TextBookmarkComponent implements OnInit{
 
   deleteEntry(novelId: string): void {
     this.showLoaderOnSite();
-    this.scribbleHubCrawlerService.deleteBookmark(novelId);
-    window.location.reload();
+    this.novelService.deleteBookmark(novelId).subscribe(() => {
+      this.getAllNovels();
+      this.hideLoaderOnSite();
+    });
   }
 
   addEntry(novelId:string) {
     this.showLoaderOnSite();
-    this.scribbleHubCrawlerService
+    this.novelService
       .bookmarkNovel(novelId)
       .subscribe((response) => {
         if(response.status === 201 || response.status === 200) {
-          this.scribbleHubCrawlerService.getBookmarkedNovels();
+          this.getBookmarkedNovels();
           this.getAllNovels();
         }
       });
@@ -97,21 +100,42 @@ export class TextBookmarkComponent implements OnInit{
       const height = this.isActiveBookmark ? content.scrollHeight + 'px' : '0px';
       this.renderer.setStyle(content, 'height', height);
     }
-    this.scribbleHubCrawlerService.getBookmarkedNovels();
+    this.getBookmarkedNovels();
 
     // Alle Novels werden geholt, auch die markierten
     this.getAllNovels();
   }
 
+  getBookmarkedNovels(): void {
+    this.novelService.getBookmarkedNovels().subscribe({
+      next: (bookmarks: IBookmark[]) => {
+        this.stateService.bookmarkedNovels.set(bookmarks);
+      },
+      error: (err) => {
+        console.error('Error fetching bookmarked novels:', err);
+        this.stateService.hasErrorByBookmarking.set(true);
+      }
+    });
+  }
+
   getAllNovels(): void {
-    this.scribbleHubCrawlerService
-      .getNovels()
-      .subscribe((novels: Novel[]) => {
-        this.normalNovels = novels.filter((novel: Novel) => {
-          return !this.bookmarkedChapters[0]?.bookmarked
-            .some((bookmark: Novel | string) =>
-              typeof bookmark !== 'string' ? bookmark._id === novel._id : false);
+    // Da wir keine Novels direkt vom Service haben, filtern wir nur die bookmarkedNovels
+    // oder laden alle Hot Chapters und extrahieren die Novels daraus
+    this.novelService
+      .getBookmarkedNovels()
+      .subscribe((bookmarks) => {
+        // Extrahiere alle Novels aus Bookmarks
+        const allNovels: Novel[] = [];
+        bookmarks.forEach(bookmark => {
+          if (Array.isArray(bookmark.bookmarked)) {
+            bookmark.bookmarked.forEach(item => {
+              if (typeof item !== 'string') {
+                allNovels.push(item);
+              }
+            });
+          }
         });
+        this.normalNovels = allNovels;
       });
   }
 
@@ -123,7 +147,11 @@ export class TextBookmarkComponent implements OnInit{
   }
 
   openChapterDialog(novel: Novel): void {
-    this.scribbleHubCrawlerService.fetchAndSetUserSelectedNovel(novel.novelURL, false);
+    this.novelService.getNovelWithChapterInfo(novel.novelURL, false).subscribe({
+      next: (novelData) => {
+        this.stateService.userSelectedNovel.set(novelData);
+      }
+    });
 
     // Daten für die Übersicht aus dem Backend holen
     if(this.novels) this.hideLoaderOnSite();
@@ -136,8 +164,8 @@ export class TextBookmarkComponent implements OnInit{
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      this.scribbleHubCrawlerService.userSelectedNovel.set(null);
-      this.scribbleHubCrawlerService.hasErrorByBookmarking.set(false);
+      this.stateService.userSelectedNovel.set(null);
+      this.stateService.hasErrorByBookmarking.set(false);
       this.hideLoaderOnSite();
     });
   }
@@ -148,16 +176,9 @@ export class TextBookmarkComponent implements OnInit{
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      this.scribbleHubCrawlerService.userSelectedNovel.set(null);
-      this.scribbleHubCrawlerService.hasErrorByBookmarking.set(false);
+      this.stateService.userSelectedNovel.set(null);
+      this.stateService.hasErrorByBookmarking.set(false);
     });
-  }
-
-  bookmarkNovel(novelURL: string): void {
-
-  }
-
-  deleteNovel(novelURL: string): void {
 
   }
 }

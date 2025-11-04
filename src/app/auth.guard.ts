@@ -1,23 +1,13 @@
-import {ActivatedRouteSnapshot, CanActivateFn, Router, RouterStateSnapshot} from '@angular/router';
+import {CanActivateFn, Router} from '@angular/router';
 import {inject} from "@angular/core";
-import {jwtDecode} from "jwt-decode";
+import {AuthService} from './services/auth.service';
 
-function isTokenExpired(token: string): boolean {
-  try {
-    const payload = jwtDecode(token);
-    if (!payload.exp) return true;
-    const currentTime = Math.floor(Date.now() / 1000);
-    return payload.exp < currentTime;
-  } catch {
-    return true;
-  }
-}
-
-export const authGuard: CanActivateFn = (route: ActivatedRouteSnapshot, state: RouterStateSnapshot) => {
+export const authGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
   const router = inject(Router);
-  const token = typeof localStorage !== 'undefined' ? localStorage.getItem('token') : null;
+  const token = typeof localStorage !== 'undefined' ? auth.getToken() : null;
 
-  if (!token || isTokenExpired(token)) {
+  if (!token || auth.isTokenExpired(token)) {
     router.navigate(['/login']).then(_ => {
         console.log("Navigation to login successful");
     });
