@@ -1,3 +1,5 @@
+import { HotChapter } from "../app/model/HotChapter";
+
 export type ChapterDetails = [
     {
       chapterTitle:string,
@@ -5,8 +7,12 @@ export type ChapterDetails = [
     }
   ]
 
-
 export type ChapterDetail = {
   chapterTitle: string,
   chapterUrl: string,
+}
+
+export type PaginatedHotChapters = {
+  length: number;
+  hotChapters: HotChapter[];
 }

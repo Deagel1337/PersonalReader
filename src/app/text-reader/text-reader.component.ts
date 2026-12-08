@@ -1,43 +1,57 @@
 import {Component, ElementRef, OnInit, ViewChild} from '@angular/core';
 import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
 import {CommonModule} from '@angular/common';
-import {ActivatedRoute, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
-import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
+import {ActivatedRoute, Router, RouterLink, RouterLinkActive, RouterOutlet} from '@angular/router';
+import {NovelService} from "../services/novel.service";
+import {StateService} from "../services/state.service";
 import {INovelChapter} from "../model/NovelChapter";
-
+/* TODO:
+    2. Einen Button, der die Kapitel des Novels anzeigt, die Kapitel können dann gefetched werden, vielleicht, die in
+    den Redis-Cache speichern, um nicht dauerhaft aus der MongoDb zu holen. Diese liegen dort dann von einer halben
+    Stunde bis zur einer ganzen Stunde*/
 @Component({
   selector: 'app-text-reader',
   standalone: true,
   imports: [
     CustomLoaderComponent,
     CommonModule,
-    RouterLink,
-    RouterLinkActive,
-    RouterOutlet
   ],
   templateUrl: './text-reader.component.html',
   styleUrls: ['./text-reader.component.css']
 })
 export class TextReaderComponent implements OnInit {
   @ViewChild('paragraphContainer', { static: false }) paragraphContainer!: ElementRef;
-  novelId: string = "";
+  novelUrl: string = "";
   chapterURL: string = '';
   novelChapter: INovelChapter | null = null;
   loader = false;
+
   constructor(
-    private readonly scribblehubCrawlerService: ScribblehubCrawlerService,
+    private readonly novelService: NovelService,
+    private readonly stateService: StateService,
     private readonly route: ActivatedRoute,
+    private readonly router: Router
   ) {}
 
   ngOnInit() {
-    this.route.params.subscribe(this.handleRouteParams.bind(this));
+    if(!this.route.queryParams) {
+      this.route.params.subscribe(this.handleRouteParams.bind(this));
+    } else {
+      this.route.queryParams.subscribe(this.handleRouteParams.bind(this));
+
+      if(!this.chapterURL && !this.novelUrl) {
+        this.route.params.subscribe(this.handleRouteParams.bind(this));
+      }
+    }
   }
 
   private handleRouteParams(params: {[key: string]: any}) {
-    const { chapterURL, novelId } = params;
+    const { chapterURL, novelUrl } = params;
     this.chapterURL = chapterURL;
-    this.novelId = novelId;
-    this.fetchAndSetChapterContent(this.chapterURL, this.novelId);
+    this.novelUrl = novelUrl;
+    if(this.chapterURL && this.novelUrl) {
+      this.fetchAndSetChapterContent(this.chapterURL, this.novelUrl);
+    }
   }
 
   scrollToTop(): void {
@@ -80,8 +94,15 @@ export class TextReaderComponent implements OnInit {
 
   getNextChapterContent() {
     if(this.novelChapter?.nextChapterURL) {
-      this.fetchAndSetChapterContent(this.novelChapter?.nextChapterURL,this.novelId);
-      this.scrollToTop(); // Optional: Scrollen nach dem Laden
+      this.fetchAndSetChapterContent(this.novelChapter?.nextChapterURL,this.novelUrl);
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { chapterURL: this.novelChapter?.nextChapterURL, novelUrl: this.novelUrl },
+        queryParamsHandling: 'merge'
+      }).then(() => {
+        this.novelChapter = null;
+      });
+      this.scrollToTop();
     }
     else {
       alert("This is the newest chapter!");
@@ -90,27 +111,33 @@ export class TextReaderComponent implements OnInit {
 
   getPrevChapterContent() {
     if(this.novelChapter?.prevChapterURL) {
-      this.fetchAndSetChapterContent(this.novelChapter.prevChapterURL, this.novelId);
+      this.fetchAndSetChapterContent(this.novelChapter.prevChapterURL, this.novelUrl);
+      this.router.navigate([], {
+        relativeTo: this.route,
+        queryParams: { chapterURL: this.novelChapter?.prevChapterURL, novelUrl: this.novelUrl },
+        queryParamsHandling: 'merge'
+      });
       this.scrollToTop(); // Optional: Scrollen nach dem Laden
     } else {
       alert("This is the last chapter!")
     }
   }
 
-  private fetchAndSetChapterContent(novelURL: string, novelId: string){
+  private fetchAndSetChapterContent(chapterUrl: string, novelUrl: string){
     this.loader = true;
-    this.scribblehubCrawlerService
-    .getChapterContent(novelURL, novelId)
+    this.novelService
+    .getChapterContent(chapterUrl, novelUrl)
     .subscribe({
       next: (result: INovelChapter) => {
         this.novelChapter = result;
+        this.stateService.novelWithChapterContent.set(result);
         this.loader = false;
       },
       error: (err) => {
         console.error('Error fetching novel data:', err);
         if(!this.novelChapter) {
           this.novelChapter = {
-            chapterURL: "",
+            chapterUrl: "",
             chapterTitle: "Not Found",
             chapterContent:  ["Failed to fetch chapter data"]
           }

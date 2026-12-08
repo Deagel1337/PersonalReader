@@ -10,13 +10,11 @@ import { TextViewComponent } from './text-view/text-view.component';
   imports: [
     RouterOutlet,
     CommonModule,
-    TextPreviewCardComponent,
     ReaderToolbarComponent,
-    TextViewComponent
   ],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css'
 })
 export class AppComponent {
-  
+
 }

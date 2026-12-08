@@ -1,11 +1,26 @@
-
-<div class="chapter-scrapper-view-component">
-  <h2 class="chapter-scrapper-view-headline">Enter a ScribbleHub Novel URL to add the Webnovel to Bookmark!</h2>
-  <div class="chapter-scrapper-view-container">
-    <input id="chapterInput" name="href" [(ngModel)]="href" placeholder="Enter ScribbleHub URL" />
-    <p class="chapter-scrapper-view-paragraph">Write the direct Novel URL in the input to bookmark!</p>
-      <button name="yoinkChapterButton" class="yoink-button" (click)="scribbleHubCrawlerService.setBookmarkNovel(href)">
+@if(isScrapping) {
+  <app-custom-loader></app-custom-loader>
+} @else if (hasError) {
+  <div class="chapter-scrapper-view-component">
+    <h2 class="chapter-scrapper-view-headline">Error while fetching the Chapter!</h2>
+    <div class="chapter-scrapper-view-container">
+      <p class="chapter-scrapper-view-paragraph">There was an error while fetching the Chapter. Please try again later!</p>
+      <button name="goBackButton" class="yoink-button" (click)="goBackToStandardView()">
+        Go Back
+      </button>
+    </div>
+  </div>
+}
+@else {
+  <div class="chapter-scrapper-view-component">
+    <h2 class="chapter-scrapper-view-headline">Enter a ScribbleHub Novel URL to add the Webnovel to Bookmark!</h2>
+    <div class="chapter-scrapper-view-container">
+      <input id="chapterInput" name="href" [(ngModel)]="href" placeholder="Enter ScribbleHub URL" />
+      <p class="chapter-scrapper-view-paragraph">Write the direct Novel URL in the input to bookmark!</p>
+      <button name="yoinkChapterButton" class="yoink-button" (click)="scrapeChapter()">
         Yoink Chapter
       </button>
+    </div>
   </div>
-</div>
+
+}

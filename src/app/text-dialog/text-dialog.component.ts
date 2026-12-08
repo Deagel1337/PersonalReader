@@ -1,15 +1,14 @@
-import {Component, OnInit, Inject, effect} from '@angular/core';
-import {MatButtonModule} from '@angular/material/button';
+import { Component, OnInit, Inject, effect } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import {
-  MatDialogActions,
-  MatDialogClose,
   MatDialogContent,
   MatDialogRef,
   MatDialogTitle,
   MAT_DIALOG_DATA
 } from '@angular/material/dialog';
-import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
-import {CustomLoaderComponent} from "../custom-loader/custom-loader.component";
+import { NovelService } from "../services/novel.service";
+import { StateService } from "../services/state.service";
 import {CommonModule} from "@angular/common";
 
 @Component({
@@ -19,40 +18,59 @@ import {CommonModule} from "@angular/common";
   imports: [
     MatDialogTitle,
     MatDialogContent,
-    MatDialogActions,
-    MatDialogClose,
     MatButtonModule,
-    CustomLoaderComponent,
     CommonModule,
+    MatProgressSpinnerModule
   ],
   styleUrls: ['./text-dialog.component.scss']
 })
 export class TextDialogComponent implements OnInit {
   description: string[] = [];
+  hasError: boolean = false;
 
   constructor(
     public dialogRef: MatDialogRef<TextDialogComponent>,
     @Inject(MAT_DIALOG_DATA) public data: {
       novelDescription?: string[],
-      novelURL?: string,
+      novelUrl?: string,
+      isHotChapterDescription?: boolean,
+      novelChapterUrl?: string
     },
-    private scribbleHubCrawlerService: ScribblehubCrawlerService
+    private novelService: NovelService,
+    private stateService: StateService
   ) {
     effect(()=>{
-      const description = this.scribbleHubCrawlerService.userSelectedNovel();
-      if(description) {
-        this.description = description.description;
+      if(!this.data.isHotChapterDescription) {
+        const novel = this.stateService.novelWithChapterInfo();
+        if(novel) {
+          this.description = novel.description || [];
+          this.hasError = false;
+        } else {
+          this.hasError = true;
+        }
       }
     });
   }
 
   ngOnInit(): void {
-    if (this.data.novelDescription && this.data.novelDescription.length > 0) {
-      this.description = this.data.novelDescription;
-    } else if (this.data.novelURL) {
-      this.scribbleHubCrawlerService.fetchAndSetUserSelectedNovel(this.data.novelURL);
-    } else {
-      console.error("Neither novel description nor novel URL provided.");
+    if(this.data.isHotChapterDescription && this.data.novelUrl) {
+      // Für Hot Chapters: Hole Novel-Info direkt
+      this.novelService.addNovel(this.data.novelUrl, true).subscribe({
+        next: (novel) => {
+          this.description = novel.description ? novel.description : [];
+          this.hasError = false;
+        },
+        error: () => this.hasError = true,
+      });
+    }
+    else if(this.data.novelUrl) {
+      // Für normale Novels: Hole Chapter-Info
+      this.novelService.getNovelWithChapterInfo(this.data.novelUrl, false).subscribe({
+        next: (novel) => {
+          this.stateService.novelWithChapterInfo.set(novel);
+        },
+        error: () => this.hasError = true
+      });
     }
   }
 }

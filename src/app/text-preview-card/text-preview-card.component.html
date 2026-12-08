@@ -4,9 +4,17 @@
         <img [src]="textSource.imageURL" alt="Hier sollte ein Bild sein!" />
     </div>
     <div class="textStuff">
-        <h5 class="text-preivew-card-header">{{textSource.novelTitle | previewText: 50}}</h5>
-        <p>{{textSource.chapterTitle | previewText: 100}}</p>
-        <p>{{textSource.author}}</p>
+        <h5 class="text-preivew-card-header" [matTooltip]="textSource.novelTitle" matTooltipPosition="above" matTooltipShowDelay="500">{{textSource.novelTitle | previewText: 50}}</h5>
+        <p [matTooltip]="textSource.chapterTitle" matTooltipPosition="above" matTooltipShowDelay="500">
+          {{textSource.chapterTitle | previewText: 100}}
+        </p>
+        <p [matTooltip]="textSource.author" matTooltipPosition="above" matTooltipShowDelay="500">
+          {{textSource.author | previewText: 40}}
+          {{textSource.author}}
+        </p>
+        <p [matTooltip]="textSource.createdAt" matTooltipPosition="above" matTooltipShowDelay="500">
+          {{textSource.createdAt | date }}
+        </p>
     </div>
     <div class="card-action">
         <button class="custom-button" (click)="bookmarkChapter()">Bookmark</button>

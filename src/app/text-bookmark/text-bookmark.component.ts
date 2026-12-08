@@ -1,17 +1,16 @@
 import {Component, effect, ElementRef, OnInit, ViewChild, Renderer2} from '@angular/core';
 import { MatListModule } from '@angular/material/list';
-import {CommonModule, NgOptimizedImage} from '@angular/common';
+import { CommonModule } from '@angular/common';
 import { MatDialog } from '@angular/material/dialog';
 import { NovelOverview } from '../model/novelOverviewData';
 import { TextOverviewDialogComponent } from '../text-overview-dialog/text-overview-dialog.component';
-import { CustomLoaderComponent } from "../custom-loader/custom-loader.component";
 import { TextDialogComponent } from '../text-dialog/text-dialog.component';
-import {ScribblehubCrawlerService} from "../services/scribblehub-crawler.service";
-import {IBookmark} from "../model/Bookmark";
-import {Novel} from "../model/Novel";
-import {RouterLink} from "@angular/router";
-import {NovelCardComponent} from "../novel-card/novel-card.component";
-import {MatButton} from "@angular/material/button";
+import { NovelService } from "../services/novel.service";
+import { StateService } from "../services/state.service";
+import { IBookmark } from "../model/Bookmark";
+import { Novel } from "../model/Novel";
+import { NovelCardComponent } from "../novel-card/novel-card.component";
+import { MatTabsModule } from "@angular/material/tabs";
 
 @Component({
   selector: 'app-text-bookmark',
@@ -19,34 +18,45 @@ import {MatButton} from "@angular/material/button";
   imports: [
     MatListModule,
     CommonModule,
-    CustomLoaderComponent,
-    RouterLink,
-    NgOptimizedImage,
     NovelCardComponent,
-    MatButton,
+    MatTabsModule
   ],
   templateUrl: './text-bookmark.component.html',
-  styleUrl: './text-bookmark.component.css',
-  providers: [ScribblehubCrawlerService]
+  styleUrl: './text-bookmark.component.css'
 })
 // TO-DO: Diese Komponente soll noch in die TextNovelsComponent umbenannt werden.
 export class TextBookmarkComponent implements OnInit{
   novels: NovelOverview[] = [];
   showLoader: boolean = true;
   bookmarkedChapters: IBookmark[] = [];
+  normalNovels: Novel[] = [];
 
   @ViewChild('bookmarks',{static: false}) bookmarks!: ElementRef;
   isActiveBookmark: boolean = true;
+  hasError: boolean = false;
 
   constructor(
     public dialog: MatDialog,
-    private scribbleHubCrawlerService: ScribblehubCrawlerService,
+    private novelService: NovelService,
+    private stateService: StateService,
     private renderer: Renderer2
   ){
     effect(()=>{
-      const bookmarkedNovels = this.scribbleHubCrawlerService.bookmarkedNovels();
+      if(this.novels.length <= 0) {
+        this.hasError = this.stateService.hasErrorByBookmarking();
+      }
+      // Die markierten Novels werden geholt
+      const bookmarkedNovels: IBookmark[] | null = this.stateService.bookmarkedNovels();
+
       if(bookmarkedNovels){
         this.bookmarkedChapters = bookmarkedNovels;
+
+        this.normalNovels = this.normalNovels.filter((novel: Novel) => {
+            return !this.bookmarkedChapters[0]?.bookmarked
+              .some((bookmark: Novel | string) =>
+                typeof bookmark !== 'string' ? bookmark._id === novel._id : false);
+        });
+
         this.hideLoaderOnSite();
       } else if(bookmarkedNovels !== null) {
           this.hideLoaderOnSite();
@@ -54,37 +64,6 @@ export class TextBookmarkComponent implements OnInit{
     });
   }
 
-  toggleBookmarks() {
-    this.isActiveBookmark = !this.isActiveBookmark;
-    const content = this.bookmarks.nativeElement;
-
-    if (this.isActiveBookmark) {
-      // Zuerst Höhe auf 0px, dann scrollHeight setzen
-      this.renderer.setStyle(content, 'height', '0px');
-
-      // Timeout setzen, um die Änderungen korrekt anzuwenden
-      setTimeout(() => {
-        const scrollHeight = content.scrollHeight + 'px';
-        this.renderer.setStyle(content, 'height', scrollHeight);
-      }, 50);
-
-      // Klassen anpassen
-      this.renderer.removeClass(content, 'collapsed');
-      this.renderer.addClass(content, 'expanded');
-    } else {
-      // Höhe auf den aktuellen Wert setzen, bevor sie auf 0px reduziert wird
-      this.renderer.setStyle(content, 'height', content.scrollHeight + 'px');
-
-      // Timeout, um die Transition zu starten
-      setTimeout(() => {
-        this.renderer.setStyle(content, 'height', '0px');
-      }, 50);
-
-      // Klassen anpassen
-      this.renderer.removeClass(content, 'expanded');
-      this.renderer.addClass(content, 'collapsed');
-    }
-  }
 
   hideLoaderOnSite(): void {
     this.showLoader = false;
@@ -96,8 +75,22 @@ export class TextBookmarkComponent implements OnInit{
 
   deleteEntry(novelId: string): void {
     this.showLoaderOnSite();
-    this.scribbleHubCrawlerService.deleteBookmark(novelId);
-    this.scribbleHubCrawlerService.getBookmarkedNovels();
+    this.novelService.deleteBookmark(novelId).subscribe(() => {
+      this.getAllNovels();
+      this.hideLoaderOnSite();
+    });
+  }
+
+  addEntry(novelId:string) {
+    this.showLoaderOnSite();
+    this.novelService
+      .bookmarkNovel(novelId)
+      .subscribe((response) => {
+        if(response.status === 201 || response.status === 200) {
+          this.getBookmarkedNovels();
+          this.getAllNovels();
+        }
+      });
   }
 
   ngOnInit(): void {
@@ -107,7 +100,43 @@ export class TextBookmarkComponent implements OnInit{
       const height = this.isActiveBookmark ? content.scrollHeight + 'px' : '0px';
       this.renderer.setStyle(content, 'height', height);
     }
-    this.scribbleHubCrawlerService.getBookmarkedNovels();
+    this.getBookmarkedNovels();
+
+    // Alle Novels werden geholt, auch die markierten
+    this.getAllNovels();
+  }
+
+  getBookmarkedNovels(): void {
+    this.novelService.getBookmarkedNovels().subscribe({
+      next: (bookmarks: IBookmark[]) => {
+        this.stateService.bookmarkedNovels.set(bookmarks);
+      },
+      error: (err) => {
+        console.error('Error fetching bookmarked novels:', err);
+        this.stateService.hasErrorByBookmarking.set(true);
+      }
+    });
+  }
+
+  getAllNovels(): void {
+    // Da wir keine Novels direkt vom Service haben, filtern wir nur die bookmarkedNovels
+    // oder laden alle Hot Chapters und extrahieren die Novels daraus
+    this.novelService
+      .getBookmarkedNovels()
+      .subscribe((bookmarks) => {
+        // Extrahiere alle Novels aus Bookmarks
+        const allNovels: Novel[] = [];
+        bookmarks.forEach(bookmark => {
+          if (Array.isArray(bookmark.bookmarked)) {
+            bookmark.bookmarked.forEach(item => {
+              if (typeof item !== 'string') {
+                allNovels.push(item);
+              }
+            });
+          }
+        });
+        this.normalNovels = allNovels;
+      });
   }
 
   isNovelArray(arr: string[] | Novel[]): arr is Novel[] {
@@ -118,29 +147,38 @@ export class TextBookmarkComponent implements OnInit{
   }
 
   openChapterDialog(novel: Novel): void {
+    this.novelService.getNovelWithChapterInfo(novel.novelURL, false).subscribe({
+      next: (novelData) => {
+        this.stateService.userSelectedNovel.set(novelData);
+      }
+    });
+
     // Daten für die Übersicht aus dem Backend holen
     if(this.novels) this.hideLoaderOnSite();
     // Daten dem Dialog übergeben
     const dialogRef = this.dialog.open(TextOverviewDialogComponent, {
       data: {
         novelURL: novel.novelURL,
-        novel: novel,
+        isHotChapter: false,
       }
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      console.log('The dialog was closed');
+      this.stateService.userSelectedNovel.set(null);
+      this.stateService.hasErrorByBookmarking.set(false);
       this.hideLoaderOnSite();
     });
   }
 
   openDialog(novel:Novel): void {
     const dialogRef = this.dialog.open(TextDialogComponent, {
-      data: {novelDescription: novel.description,}
+      data: {novelUrl: novel.novelURL,}
     });
 
     dialogRef.afterClosed().subscribe(() => {
-      console.log('The dialog was closed');
+      this.stateService.userSelectedNovel.set(null);
+      this.stateService.hasErrorByBookmarking.set(false);
     });
+
   }
 }

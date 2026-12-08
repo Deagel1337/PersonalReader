@@ -1,0 +1,21 @@
+@if(showLoader) {
+  <app-custom-loader></app-custom-loader>
+}
+@else if(showError) {
+  <h1 mat-dialog-title>Fehler!</h1>
+  <div mat-dialog-content>
+    <p>Der Web Novel {{ data.novelTitle }} konnte nicht ein Lesezeichen gesetzt werden!</p>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-button (click)="onNoClick()">Schließen</button>
+  </div>
+}
+@else {
+  <h1 mat-dialog-title>Erfolg!</h1>
+  <div mat-dialog-content>
+    <p>Der Web Novel {{ data.novelTitle }} wurde erfolgreich ein Lesezeichen gesetzt!</p>
+  </div>
+  <div mat-dialog-actions>
+    <button mat-button (click)="onNoClick()">Schließen</button>
+  </div>
+}

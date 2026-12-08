@@ -22,7 +22,7 @@ COPY --from=build /app/dist/personal-reader/browser /usr/share/nginx/html
 COPY ./nginx/nginx.conf /etc/nginx/nginx.conf
 
 # Port exponieren
-EXPOSE 4200
+EXPOSE 80
 
 # Nginx starten
 CMD ["nginx", "-g", "daemon off;"]
